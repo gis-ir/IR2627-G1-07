@@ -13,7 +13,7 @@
       <trace target="4rUALYcRDsQ3" traceType=":Proteus-author"/>
     </traceProperty>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <markdownProperty name="description" category="detail"><![CDATA[Toda la información del turno: hermandad, acto, día, citación, lugar, uniformidad y compañeros, con el mapa de la ubicación. Permite: confirmar la recepción del turno; comunicar que no puede asistir (MOCK-016). Perfil: Trabajador (App móvil).]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Toda la información del turno: hermandad, acto, día, hora de llegada, lugar, uniformidad y compañeros, con el mapa de la ubicación. Permite: confirmar la recepción del turno; comunicar que no puede asistir (MOCK-016). Perfil: Trabajador (App móvil).]]></markdownProperty>
     <fileProperty name="diagram" category="detail" tooltip="file-info"><![CDATA[MOCK-014.png]]></fileProperty>
     <integerProperty name="width" category="detail" tooltip="width-info">35</integerProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">

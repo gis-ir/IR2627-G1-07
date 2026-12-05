@@ -13,7 +13,7 @@
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="description" category="detail"><![CDATA[Este caso de uso describe lo que ocurre cuando el trabajador recibe la comunicación de un turno y necesita confirmar que la ha recibido.]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[El trabajador tiene un turno comunicado y pendiente de confirmación.]]></markdownProperty>
-    <markdownProperty name="postcondition" category="pre-post"><![CDATA[La recepción del turno queda registrada y el Coordinador puede consultar el acuse.]]></markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post"><![CDATA[La recepción del turno queda registrada y el Coordinador puede consultar la confirmación.]]></markdownProperty>
     <enumProperty name="importance" category="priority" tooltip="importance" choices="tbd critical high medium low optional">high</enumProperty>
     <enumProperty name="urgency" category="priority" tooltip="urgency" choices="tbd high medium low">high</enumProperty>
     <enumProperty name="status" category="priority" tooltip="status" choices="tbd draft awaiting-qa awaiting-validation validated">draft</enumProperty>

@@ -31,7 +31,7 @@
 
 ## Solución acordada:
 
-- **Gestión de disponibilidad y perfiles**: Registro de trabajadores con sus capacitaciones validadas y calendario personal donde indicar su disponibilidad horaria.
+- **Gestión de disponibilidad y perfiles**: Registro de trabajadores con sus habilidades validadas y calendario personal donde indicar su disponibilidad horaria.
 - **Generador y validador de cuadrantes**: Herramienta interactiva para confeccionar turnos que bloquee automáticamente solapes e incompatibilidades de rol.
 - **Módulo de gestión de vacantes y sustituciones**: Alerta inmediata ante bajas de última hora con sugerencia automática de candidatos disponibles y capacitados.
 - **Canal oficial de comunicación**: Sustitución de los grupos de WhatsApp por notificaciones push individualizadas y un tablón de anuncios corporativo integrado.]]></markdownProperty>

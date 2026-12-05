@@ -25,9 +25,9 @@
 <ellipse cx="520.0" cy="230.0" rx="140.0" ry="30.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
 <text x="520.0" y="234.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000"><tspan x="520.0">CU-002 Validar habilitación para un rol</tspan></text>
 <ellipse cx="520.0" cy="320.0" rx="140.0" ry="30.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
-<text x="520.0" y="316.9" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000"><tspan x="520.0">CU-003 Consultar disponibilidad y</tspan><tspan x="520.0" dy="14.6">capacitaciones</tspan></text>
+<text x="520.0" y="316.9" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000"><tspan x="520.0">CU-003 Consultar disponibilidad y</tspan><tspan x="520.0" dy="14.6">habilidades</tspan></text>
 <ellipse cx="520.0" cy="410.0" rx="140.0" ry="30.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
 <text x="520.0" y="406.9" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000"><tspan x="520.0">CU-004 Marcar disponibilidad en el</tspan><tspan x="520.0" dy="14.6">calendario</tspan></text>
 <ellipse cx="520.0" cy="500.0" rx="140.0" ry="30.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
-<text x="520.0" y="496.9" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000"><tspan x="520.0">CU-005 Actualizar perfil, uniformidad y</tspan><tspan x="520.0" dy="14.6">capacitaciones</tspan></text>
+<text x="520.0" y="496.9" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000"><tspan x="520.0">CU-005 Actualizar perfil, uniformidad y</tspan><tspan x="520.0" dy="14.6">habilidades</tspan></text>
 </svg>

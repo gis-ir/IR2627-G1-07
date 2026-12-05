@@ -13,7 +13,7 @@
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="description" category="detail"><![CDATA[Este caso de uso describe lo que ocurre cuando el Coordinador necesita contactar con los candidatos para cubrir una vacante urgente.]]></markdownProperty>
     <markdownProperty name="precondition" category="pre-post"><![CDATA[Existe una lista de candidatos propuestos para el puesto vacante y el Coordinador ha seleccionado a los destinatarios.]]></markdownProperty>
-    <markdownProperty name="postcondition" category="pre-post"><![CDATA[Los candidatos reciben la alerta de cobertura y el sistema registra su envío y las respuestas.]]></markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post"><![CDATA[Los candidatos reciben el aviso de sustitución y el sistema registra su envío y las respuestas.]]></markdownProperty>
     <enumProperty name="importance" category="priority" tooltip="importance" choices="tbd critical high medium low optional">critical</enumProperty>
     <enumProperty name="urgency" category="priority" tooltip="urgency" choices="tbd high medium low">high</enumProperty>
     <enumProperty name="status" category="priority" tooltip="status" choices="tbd draft awaiting-qa awaiting-validation validated">draft</enumProperty>

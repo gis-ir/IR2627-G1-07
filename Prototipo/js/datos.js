@@ -1,9 +1,9 @@
 /* Chamorro Servicios Cofrades — datos simulados del prototipo.
-   Compartido por el portal web (coordinador, administrador, hermandades)
+   Compartido por el portal web (coordinador, hermandades y trabajadores)
    y la versión HTML de la app del trabajador. Se guarda en localStorage
    para que los cambios de un perfil se vean en el otro. */
 (function () {
-  const CLAVE = 'csc-prototipo-v3';
+  const CLAVE = 'csc-prototipo-v4';
   const HOY = '2027-03-15';
 
   /* Funciones de los trabajadores: enumeración TipoFuncion del modelo conceptual del ERS */
@@ -33,7 +33,7 @@
       },
       usuarios: [
         { id: 'u1', nombre: 'Luis Chamorro', correo: 'luis@chamorrocofrades.es', rol: 'Coordinador', activo: true, clave: 'demo' },
-        { id: 'u2', nombre: 'Marta Chamorro', correo: 'admin@chamorrocofrades.es', rol: 'Administrador', activo: true, clave: 'demo' },
+        { id: 'u2', nombre: 'Marta Chamorro', correo: 'marta@chamorrocofrades.es', rol: 'Coordinador', activo: true, clave: 'demo' },
         { id: 'u3', nombre: 'Rafael Ortega', correo: 'secretaria@hdadestrella.es', rol: 'Hermandad', hermandad: 'h1', activo: true, clave: 'demo' },
         { id: 'u4', nombre: 'Inmaculada Ríos', correo: 'mayordomia@sangonzalo.es', rol: 'Hermandad', hermandad: 'h2', activo: true, clave: 'demo' },
         { id: 'u5', nombre: 'Juan Pérez', correo: 'juan.perez@correo.es', rol: 'Trabajador', trabajador: 't1', activo: true, clave: 'demo' },
@@ -50,38 +50,38 @@
       ],
       trabajadores: [
         { id: 't1', nombre: 'Juan Pérez', telefono: '611 203 455', correo: 'juan.perez@correo.es', zona: 'Triana', talla: 'M', calzado: 43, alta: '2023-02-10',
-          capacitaciones: [{ rol: 'Acólito', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de cirial', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de incensario', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Pertiguero', estado: 'Pendiente', experiencia: 'Tres años de pertiguero en la Hdad. de la O.' }],
+          habilidades: [{ rol: 'Acólito', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de cirial', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de incensario', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Pertiguero', estado: 'Pendiente', experiencia: 'Tres años de pertiguero en la Hdad. de la O.' }],
           disponibilidad: { '2027-03-21': ['tarde', 'noche'], '2027-03-22': ['tarde', 'noche'], '2027-03-23': ['mañana'], '2027-03-24': ['tarde'], '2027-03-25': ['tarde', 'noche'], '2027-03-26': ['mañana', 'tarde', 'noche'] } },
         { id: 't2', nombre: 'Manuel Ruiz', telefono: '622 118 902', correo: 'manuel.ruiz@correo.es', zona: 'Los Remedios', talla: 'L', calzado: 44, alta: '2022-01-15',
-          capacitaciones: [{ rol: 'Acólito', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de cirial', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Encendedor', estado: 'Aprobada', por: 'Luis Chamorro' }],
+          habilidades: [{ rol: 'Acólito', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de cirial', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Encendedor', estado: 'Aprobada', por: 'Luis Chamorro' }],
           disponibilidad: { '2027-03-21': ['tarde'], '2027-03-22': ['tarde', 'noche'], '2027-03-25': ['noche'], '2027-03-26': ['noche'] } },
         { id: 't3', nombre: 'Carlos Benítez', telefono: '633 450 771', correo: 'carlos.b@correo.es', zona: 'Centro', talla: 'M', calzado: 42, alta: '2024-03-01',
-          capacitaciones: [{ rol: 'Acólito de incensario', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Aguador', estado: 'Aprobada', por: 'Luis Chamorro' }],
+          habilidades: [{ rol: 'Acólito de incensario', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Aguador', estado: 'Aprobada', por: 'Luis Chamorro' }],
           disponibilidad: { '2027-03-21': ['tarde', 'noche'], '2027-03-22': ['tarde', 'noche'], '2027-03-24': ['tarde', 'noche'] } },
         { id: 't4', nombre: 'Antonio Gómez', telefono: '644 909 120', correo: 'agomez@correo.es', zona: 'Triana', talla: 'XL', calzado: 45, alta: '2019-02-20',
-          capacitaciones: [{ rol: 'Pertiguero', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de cirial', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Portainsignia', estado: 'Aprobada', por: 'Luis Chamorro' }],
+          habilidades: [{ rol: 'Pertiguero', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de cirial', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Portainsignia', estado: 'Aprobada', por: 'Luis Chamorro' }],
           disponibilidad: { '2027-03-21': ['tarde', 'noche'], '2027-03-23': ['tarde', 'noche'], '2027-03-25': ['tarde', 'noche'] } },
         { id: 't5', nombre: 'Pablo Sanz', telefono: '655 321 004', correo: 'psanz@correo.es', zona: 'Triana', talla: 'S', calzado: 41, alta: '2025-01-12',
-          capacitaciones: [{ rol: 'Acólito de cirial', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Portainsignia', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de naveta', estado: 'Aprobada', por: 'Luis Chamorro' }],
+          habilidades: [{ rol: 'Acólito de cirial', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Portainsignia', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de naveta', estado: 'Aprobada', por: 'Luis Chamorro' }],
           disponibilidad: { '2027-03-21': ['tarde', 'noche'], '2027-03-22': ['tarde', 'noche'], '2027-03-26': ['tarde'] } },
         { id: 't6', nombre: 'Álvaro Moreno', telefono: '666 774 230', correo: 'amoreno@correo.es', zona: 'Nervión', talla: 'M', calzado: 42, alta: '2024-11-03',
-          capacitaciones: [{ rol: 'Acólito de cirial', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de incensario', estado: 'Pendiente', experiencia: 'Monaguillo en la parroquia de San Bernardo desde niño.' }],
+          habilidades: [{ rol: 'Acólito de cirial', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de incensario', estado: 'Pendiente', experiencia: 'Monaguillo en la parroquia de San Bernardo desde niño.' }],
           disponibilidad: { '2027-03-22': ['tarde', 'noche'], '2027-03-23': ['tarde', 'noche'], '2027-03-24': ['tarde', 'noche'] } },
         { id: 't7', nombre: 'Javier Torres', telefono: '677 002 918', correo: 'jtorres@correo.es', zona: 'Macarena', talla: 'L', calzado: 43, alta: '2021-03-08',
-          capacitaciones: [{ rol: 'Aguador', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Encendedor', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Escalera', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Pertiguero', estado: 'Rechazada', por: 'Luis Chamorro', motivo: 'Sin experiencia acreditada' }],
+          habilidades: [{ rol: 'Aguador', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Encendedor', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Escalera', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Pertiguero', estado: 'Rechazada', por: 'Luis Chamorro', motivo: 'Sin experiencia acreditada' }],
           disponibilidad: { '2027-03-21': ['noche'], '2027-03-22': ['noche'], '2027-03-26': ['mañana', 'noche'] } },
         { id: 't8', nombre: 'Sergio Navarro', telefono: '688 515 377', correo: 'snavarro@correo.es', zona: 'Cerro del Águila', talla: 'M', calzado: 42, alta: '2023-12-01',
-          capacitaciones: [{ rol: 'Auxiliar de carro', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Auxiliar vallas', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Aguador', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de cirial', estado: 'Pendiente', experiencia: 'Acólito en su hermandad durante cuatro años.' }],
+          habilidades: [{ rol: 'Auxiliar de carro', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Auxiliar vallas', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Aguador', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Acólito de cirial', estado: 'Pendiente', experiencia: 'Acólito en su hermandad durante cuatro años.' }],
           disponibilidad: { '2027-03-21': ['noche'], '2027-03-22': ['tarde'], '2027-03-23': ['tarde', 'noche'] } },
         { id: 't9', nombre: 'Pedro Lara', telefono: '699 230 115', correo: 'pedro.lara@correo.es', zona: 'Triana', talla: 'L', calzado: 44, alta: '2020-02-02', baja: true,
-          capacitaciones: [{ rol: 'Acólito de incensario', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Camarero', estado: 'Aprobada', por: 'Luis Chamorro' }],
+          habilidades: [{ rol: 'Acólito de incensario', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Camarero', estado: 'Aprobada', por: 'Luis Chamorro' }],
           disponibilidad: {} },
         { id: 't10', nombre: 'Diego Castaño', telefono: '610 884 562', correo: 'dcastano@correo.es', zona: 'Los Remedios', talla: 'M', calzado: 43, alta: '2022-02-19',
-          capacitaciones: [{ rol: 'Acólito de incensario', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Aguador', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Pertiguero', estado: 'Pendiente', experiencia: 'Pertiguero suplente en la Hdad. del Baratillo.' }],
+          habilidades: [{ rol: 'Acólito de incensario', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Aguador', estado: 'Aprobada', por: 'Luis Chamorro' }, { rol: 'Pertiguero', estado: 'Pendiente', experiencia: 'Pertiguero suplente en la Hdad. del Baratillo.' }],
           disponibilidad: { '2027-03-21': ['tarde', 'noche'], '2027-03-22': ['tarde', 'noche'] } }
       ],
       eventos: [
-        { id: 'e1', nombre: 'Domingo de Ramos', clase: 'Salida procesional', hermandad: 'h1', inicio: '2027-03-21', fin: '2027-03-21', franja: '14:00 – 01:30', situacion: 'Con servicio', notas: 'Citación en la capilla. Dalmática roja.' },
+        { id: 'e1', nombre: 'Domingo de Ramos', clase: 'Salida procesional', hermandad: 'h1', inicio: '2027-03-21', fin: '2027-03-21', franja: '14:00 – 01:30', situacion: 'Con servicio', notas: 'Llegada en la capilla. Dalmática roja.' },
         { id: 'e2', nombre: 'Lunes Santo', clase: 'Salida procesional', hermandad: 'h2', inicio: '2027-03-22', fin: '2027-03-22', franja: '14:00 – 23:30', situacion: 'Con servicio', notas: 'Dalmática blanca y cíngulo.' },
         { id: 'e3', nombre: 'Madrugá', clase: 'Salida procesional', hermandad: 'h3', inicio: '2027-03-26', fin: '2027-03-26', franja: '00:00 – 14:00', situacion: 'Presupuesto enviado', notas: '' },
         { id: 'e4', nombre: 'Besamanos de la Virgen', clase: 'Acto de culto', hermandad: 'h4', inicio: '2027-03-12', fin: '2027-03-13', franja: '10:00 – 21:00', situacion: 'Con servicio', notas: 'Turnos de mañana y tarde.' },
@@ -155,10 +155,10 @@
         { id: 'v3', titulo: 'Plazo para confirmar turnos', texto: 'Recordad confirmar la recepción de vuestros turnos de Domingo de Ramos antes del miércoles 17. Los turnos sin confirmar se reasignarán.', destinatarios: ['Todos'], fecha: '2027-03-12 18:00', autor: 'Luis Chamorro', push: true, leidos: [] }
       ],
       incidencias: [
-        { id: 'i1', hermandad: 'h4', cuadrante: '', tipo: 'Retraso en la citación', descripcion: 'Un auxiliar llegó 20 minutos tarde al turno de tarde del besamanos.', fecha: '2027-03-13', estado: 'Resuelta' }
+        { id: 'i1', hermandad: 'h4', cuadrante: '', tipo: 'Retraso en la hora de llegada', descripcion: 'Un auxiliar llegó 20 minutos tarde al turno de tarde del besamanos.', fecha: '2027-03-13', estado: 'Resuelta' }
       ],
       notificaciones: [
-        { id: 'n1', trabajador: 't1', titulo: 'Cobertura urgente', texto: 'Se busca acólito incensario para la Hdad. de Santa Genoveva el Lunes Santo.', tipo: 'urgente', ref: 'b2', fecha: '2027-03-15 09:40', leida: false },
+        { id: 'n1', trabajador: 't1', titulo: 'Sustitución urgente', texto: 'Se busca acólito incensario para la Hdad. de Santa Genoveva el Lunes Santo.', tipo: 'urgente', ref: 'b2', fecha: '2027-03-15 09:40', leida: false },
         { id: 'n2', trabajador: 't1', titulo: 'Cuadrante publicado', texto: 'Tienes turno el Domingo de Ramos con la Hdad. de la Estrella. Confirma la recepción.', tipo: 'turno', ref: 'a1', fecha: '2027-03-08 16:45', leida: true }
       ],
       auditoria: [
@@ -218,7 +218,7 @@
     notificar(trabajador, titulo, texto, tipo = 'info', ref = '') {
       estado.notificaciones.unshift({ id: DB.id('n'), trabajador, titulo, texto, tipo, ref, fecha: ahora(), leida: false });
     },
-    habilitado(t, funcion) { return t.capacitaciones.some(c => c.rol === funcion && c.estado === 'Aprobada'); },
+    habilitado(t, funcion) { return t.habilidades.some(c => c.rol === funcion && c.estado === 'Aprobada'); },
 
     /* ---------- Operaciones compartidas por el portal y la app (mismas reglas en los dos canales) ---------- */
     sol(c) { return DB.solicitud(DB.presupuesto(c.presupuesto).solicitud); },
@@ -229,7 +229,7 @@
     },
     avisosPara(tid) {
       const t = DB.trabajador(tid);
-      return estado.avisos.filter(v => v.destinatarios.includes('Todos') || t.capacitaciones.some(c => c.estado === 'Aprobada' && v.destinatarios.includes(c.rol)));
+      return estado.avisos.filter(v => v.destinatarios.includes('Todos') || t.habilidades.some(c => c.estado === 'Aprobada' && v.destinatarios.includes(c.rol)));
     },
     ofertasPara(tid) { return estado.bajas.filter(b => b.estado === 'Abierta' && b.ofertas.some(o => o.trabajador === tid && o.estado === 'Enviada')); },
     confirmarTurno(aid, quien) { const x = DB.buscarTurno(aid); x.a.acuse = 'Confirmado'; DB.auditar('Confirmar recepción de turno', `${x.a.puesto}, ${x.h.nombre}`, 'Correcto', quien); },
@@ -245,9 +245,9 @@
       ids.forEach(id => {
         b.ofertas = b.ofertas.filter(o => o.trabajador !== id);
         b.ofertas.push({ trabajador: id, estado: 'Enviada', enviada: env, caduca });
-        DB.notificar(id, 'Cobertura urgente', `Se busca ${a.funcion.toLowerCase()} para la ${DB.hermandad(so.hermandad).nombre} el ${so.fecha.split('-').reverse().join('/')}.`, 'urgente', b.id);
+        DB.notificar(id, 'Sustitución urgente', `Se busca ${a.funcion.toLowerCase()} para la ${DB.hermandad(so.hermandad).nombre} el ${so.fecha.split('-').reverse().join('/')}.`, 'urgente', b.id);
       });
-      DB.auditar('Enviar alerta de cobertura', `${a.puesto} (${ids.length} candidatos)`, 'Correcto', quien);
+      DB.auditar('Enviar aviso de sustitución', `${a.puesto} (${ids.length} candidatos)`, 'Correcto', quien);
     },
     cubrirBaja(b, tid, quien, accion = 'Registrar sustitución') {
       const c = DB.cuadrante(b.cuadrante); const a = c.puestos.find(x => x.id === b.puesto); const so = DB.sol(c);
@@ -261,19 +261,19 @@
     recordarAcuses(c, aids, quien) {
       const so = DB.sol(c); const lista = c.puestos.filter(a => aids ? aids.includes(a.id) : a.acuse === 'Pendiente');
       lista.forEach(a => { a.recordado = ahora(); DB.notificar(a.trabajador, 'Confirma tu turno', `Aún no has confirmado tu turno con la ${DB.hermandad(so.hermandad).nombre}.`, 'turno', a.id); });
-      DB.auditar('Enviar recordatorio de acuse', `${DB.servicioTexto(c)} (${lista.length})`, 'Correcto', quien);
+      DB.auditar('Enviar recordatorio de confirmación', `${DB.servicioTexto(c)} (${lista.length})`, 'Correcto', quien);
       return lista.length;
     },
     publicarAviso(titulo, texto, destinatarios, push, quien) {
       estado.avisos.unshift({ id: DB.id('v'), titulo, texto, destinatarios, fecha: ahora(), autor: quien, push, leidos: [] });
-      estado.trabajadores.filter(t => !t.baja && (destinatarios.includes('Todos') || t.capacitaciones.some(c => c.estado === 'Aprobada' && destinatarios.includes(c.rol))))
+      estado.trabajadores.filter(t => !t.baja && (destinatarios.includes('Todos') || t.habilidades.some(c => c.estado === 'Aprobada' && destinatarios.includes(c.rol))))
         .forEach(t => DB.notificar(t.id, 'Nuevo aviso', titulo, 'aviso'));
       DB.auditar('Publicar aviso', titulo, 'Correcto', quien);
     },
-    resolverCapacitacion(t, i, aprobar, motivo, quien) {
-      const c = t.capacitaciones[i]; c.estado = aprobar ? 'Aprobada' : 'Rechazada'; c.por = quien; if (!aprobar) c.motivo = motivo;
-      DB.notificar(t.id, aprobar ? 'Capacitación aprobada' : 'Capacitación rechazada', aprobar ? `Ya puedes ser asignado como ${c.rol.toLowerCase()}.` : `${c.rol}: ${motivo}`, 'info');
-      DB.auditar(aprobar ? 'Aprobar capacitación' : 'Rechazar capacitación', `${t.nombre}: ${c.rol}`, 'Correcto', quien);
+    resolverHabilidad(t, i, aprobar, motivo, quien) {
+      const c = t.habilidades[i]; c.estado = aprobar ? 'Aprobada' : 'Rechazada'; c.por = quien; if (!aprobar) c.motivo = motivo;
+      DB.notificar(t.id, aprobar ? 'Habilidad aprobada' : 'Habilidad rechazada', aprobar ? `Ya puedes ser asignado como ${c.rol.toLowerCase()}.` : `${c.rol}: ${motivo}`, 'info');
+      DB.auditar(aprobar ? 'Aprobar habilidad' : 'Rechazar habilidad', `${t.nombre}: ${c.rol}`, 'Correcto', quien);
     },
     responderPresupuesto(p, aceptar, motivo, quien) {
       const so = DB.solicitud(p.solicitud);

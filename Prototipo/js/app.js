@@ -22,7 +22,7 @@
   const yo = () => DB.trabajador(S().sesionApp.trabajador);
   const ses = () => S().sesionApp;
   const ofertasPendientes = () => S().bajas.filter(b => b.estado === 'Abierta' && b.ofertas.some(o => o.trabajador === yo().id && o.estado === 'Enviada'));
-  const avisosParaMi = () => S().avisos.filter(v => v.destinatarios.includes('Todos') || yo().capacitaciones.some(c => c.estado === 'Aprobada' && v.destinatarios.includes(c.rol)));
+  const avisosParaMi = () => S().avisos.filter(v => v.destinatarios.includes('Todos') || yo().habilidades.some(c => c.estado === 'Aprobada' && v.destinatarios.includes(c.rol)));
   const sinLeer = () => avisosParaMi().filter(v => !v.leidos.includes(yo().id)).length;
   const misNotif = () => S().notificaciones.filter(n => n.trabajador === yo().id);
 
@@ -30,9 +30,9 @@
   const TABS = {
     Trabajador: () => [['turnos', 'Turnos', ICON.turnos, DB.ofertasPara(yo().id).length], ['disponibilidad', 'Disponibilidad', ICON.disp], ['avisos', 'Avisos', ICON.avisos, sinLeer()], ['perfil', 'Perfil', ICON.perfil]],
     Gestion: () => [['c-hoy', 'Hoy', ICON.hoy], ['c-bajas', 'Bajas', ICON.bajas, S().bajas.filter(b => b.estado === 'Abierta').length], ['c-cuadrantes', 'Cuadrantes', ICON.cuadrante], ['c-mas', 'Más', ICON.mas]],
-    Hermandad: () => [['h-inicio', 'Inicio', ICON.hoy], ['h-cortejo', 'Cortejo', ICON.cuadrante], ['h-presupuestos', 'Presupuestos', ICON.presupuesto, S().presupuestos.filter(p => p.estado === 'Enviado' && DB.solicitud(p.solicitud).hermandad === ses().hermandad).length], ['h-mas', 'Más', ICON.mas]]
+    Hermandad: () => [['h-inicio', 'Inicio', ICON.hoy], ['h-servicio', 'Servicio', ICON.cuadrante], ['h-presupuestos', 'Presupuestos', ICON.presupuesto, S().presupuestos.filter(p => p.estado === 'Enviado' && DB.solicitud(p.solicitud).hermandad === ses().hermandad).length], ['h-mas', 'Más', ICON.mas]]
   };
-  const grupo = rol => (rol === 'Coordinador' || rol === 'Administrador') ? 'Gestion' : rol;
+  const grupo = rol => rol === 'Coordinador' ? 'Gestion' : rol;
 
   function marco({ titulo, sub = '', volver = '', tab = '', cuerpo, clase = '' }) {
     const s = ses(); const g = grupo(s.rol);
@@ -47,11 +47,11 @@
   }
 
   /* Rol que necesita cada pantalla; entrar directamente (p. ej. desde la presentación) abre una sesión de demostración */
-  const ROL = {}; const DEMO = { Trabajador: 'u5', Gestion: 'u1', Admin: 'u2', Hermandad: 'u3' };
+  const ROL = {}; const DEMO = { Trabajador: 'u5', Gestion: 'u1', Hermandad: 'u3' };
   const inicioDe = rol => ({ Trabajador: 'turnos', Gestion: 'c-hoy', Hermandad: 'h-inicio' })[grupo(rol)];
   function asegurar(req) {
     const s = ses();
-    const ok = s && (req === 'Admin' ? s.rol === 'Administrador' : grupo(s.rol) === req);
+    const ok = s && grupo(s.rol) === req;
     if (ok) return;
     const u = S().usuarios.find(x => x.id === DEMO[req]);
     S().sesionApp = { id: u.id, nombre: u.nombre, rol: u.rol, trabajador: u.trabajador || '', hermandad: u.hermandad || '' }; DB.guardar();
@@ -84,7 +84,7 @@
       <p class="error texto-urgente" id="err" role="alert"></p>
       <button class="btn btn-pri btn-bloque" type="submit">Entrar</button>
       <a href="#login" class="tenue" style="text-align:center">He olvidado mi contraseña</a>
-      <p class="demo">Cuentas de prueba (contraseña <b>demo</b>): ${[['juan.perez@correo.es', 'trabajador'], ['luis@chamorrocofrades.es', 'coordinador'], ['admin@chamorrocofrades.es', 'administrador'], ['secretaria@hdadestrella.es', 'hermandad']].map(([c, n]) => `<button type="button" data-act="demo" data-c="${c}">${n}</button>`).join(', ')}.<br><button type="button" data-act="reiniciar">Restablecer datos de demostración</button></p></form></div></div>`;
+      <p class="demo">Cuentas de prueba (contraseña <b>demo</b>): ${[['juan.perez@correo.es', 'trabajador'], ['luis@chamorrocofrades.es', 'coordinador'], ['secretaria@hdadestrella.es', 'hermandad']].map(([c, n]) => `<button type="button" data-act="demo" data-c="${c}">${n}</button>`).join(', ')}.<br><button type="button" data-act="reiniciar">Restablecer datos de demostración</button></p></form></div></div>`;
   acciones.demo = b => { const f = document.querySelector('[data-form="entrar"]'); f.correo.value = b.dataset.c; f.clave.value = 'demo'; };
   acciones.reiniciar = () => { DB.reiniciar(); UI.toast('Datos de demostración restablecidos'); pintar(); };
   acciones.entrar = f => {
@@ -103,12 +103,12 @@
     const ofertas = ofertasPendientes();
     const prox = turnos[0];
     const tarjetaOferta = b => { const c = DB.cuadrante(b.cuadrante); const a = c.puestos.find(x => x.id === b.puesto); const so = DB.solicitud(DB.presupuesto(c.presupuesto).solicitud);
-      return `<a class="urgente-banner" href="#alerta-${b.id}"><span>Cobertura urgente</span><b>${esc(a.funcion)}, ${esc(DB.hermandad(so.hermandad).nombre)}</b><span>${UI.fechaLarga(so.fecha)}, ${esc(a.horario.split(' – ')[0])}</span><br><span class="ir">Ver y responder</span></a>`; };
+      return `<a class="urgente-banner" href="#alerta-${b.id}"><span>Sustitución urgente</span><b>${esc(a.funcion)}, ${esc(DB.hermandad(so.hermandad).nombre)}</b><span>${UI.fechaLarga(so.fecha)}, ${esc(a.horario.split(' – ')[0])}</span><br><span class="ir">Ver y responder</span></a>`; };
     return marco({ titulo: `Hola, ${t.nombre.split(' ')[0]}`, sub: 'Semana Santa 2027', tab: 'turnos', cuerpo: `
       ${ofertas.map(tarjetaOferta).join('')}
       ${prox ? `<p class="seccion-t">Tu próximo turno</p>
         <div class="proximo"><a href="#detalle-${prox.asignacion.id}" style="color:inherit;text-decoration:none"><div class="cab"><div class="fecha-g"><b>${UI.diaCorto(prox.solicitud.fecha).dia}</b><span>${UI.diaCorto(prox.solicitud.fecha).mes}</span></div>
-          <div><h3>${esc(prox.asignacion.puesto)}</h3><p class="muted">${esc(prox.hermandad.nombre)}</p><p class="muted">Citación ${esc(prox.asignacion.horario.split(' – ')[0])} h</p></div></div></a>
+          <div><h3>${esc(prox.asignacion.puesto)}</h3><p class="muted">${esc(prox.hermandad.nombre)}</p><p class="muted">Llegada ${esc(prox.asignacion.horario.split(' – ')[0])} h</p></div></div></a>
           <div class="pie">${chip(prox.asignacion.acuse, prox.asignacion.acuse === 'Pendiente' ? 'Sin confirmar' : 'Confirmado')}${prox.asignacion.acuse === 'Pendiente' ? `<button class="btn btn-pri btn-peq" data-act="confirmar" data-a="${prox.asignacion.id}">Confirmar recepción</button>` : `<a class="btn btn-peq" href="#detalle-${prox.asignacion.id}">Ver detalle</a>`}</div></div>` : ''}
       ${turnos.length > 1 ? `<p class="seccion-t">Más turnos</p><ul class="lista">${turnos.slice(1).map(x => { const d = UI.diaCorto(x.solicitud.fecha); return `<li><a href="#detalle-${x.asignacion.id}"><div class="mini-fecha"><b>${d.dia}</b><span>${d.mes}</span></div><div><b>${esc(x.asignacion.puesto)}</b><div class="tenue">${esc(x.hermandad.nombre)}</div></div>${chip(x.asignacion.acuse, x.asignacion.acuse === 'Pendiente' ? 'Sin confirmar' : 'Confirmado')}</a></li>`; }).join('')}</ul>` : ''}
       ${!turnos.length && !ofertas.length ? `<div class="tarjeta vacia"><h3>Sin turnos asignados</h3><p>Cuando el coordinador publique un cuadrante en el que estés, te avisaremos. Mantén al día tu disponibilidad.</p><p style="margin-top:12px"><a class="btn" href="#disponibilidad">Marcar disponibilidad</a></p></div>` : ''}` });
@@ -126,7 +126,7 @@
         <div style="margin-top:10px">
           <div class="dato"><span>Acto</span><span>${esc(x.so.acto.replace('Estación de penitencia, ', ''))}</span></div>
           <div class="dato"><span>Día</span><span>${UI.fechaLarga(x.so.fecha)}</span></div>
-          <div class="dato"><span>Citación</span><span>${esc(x.a.horario.split(' – ')[0])} h</span></div>
+          <div class="dato"><span>Llegada</span><span>${esc(x.a.horario.split(' – ')[0])} h</span></div>
           <div class="dato"><span>Lugar</span><span>${esc(x.h.sede)}</span></div>
           <div class="dato"><span>Uniformidad</span><span>${esc(uniformidad)}</span></div>
           <div class="dato"><span>Compañeros</span><span>${esc(companeros.join(', ') || '—')}</span></div></div></div>
@@ -162,19 +162,19 @@
     UI.toast('Baja comunicada. El coordinador ya está avisado.'); ir('turnos');
   };
 
-  /* ---------- Alerta de cobertura urgente (MOCK-017, CU-014) ---------- */
+  /* ---------- Aviso de sustitución urgente (MOCK-017, CU-014) ---------- */
   rutas.alerta = () => {
     const b = S().bajas.find(x => x.id === param) || ofertasPendientes()[0];
-    if (!b) return marco({ titulo: 'Cobertura urgente', volver: 'turnos', cuerpo: '<div class="tarjeta vacia"><h3>Sin alertas</h3><p>No tienes ofertas de sustitución pendientes.</p></div>' });
+    if (!b) return marco({ titulo: 'Sustitución urgente', volver: 'turnos', cuerpo: '<div class="tarjeta vacia"><h3>Sin alertas</h3><p>No tienes ofertas de sustitución pendientes.</p></div>' });
     const c = DB.cuadrante(b.cuadrante); const a = c.puestos.find(x => x.id === b.puesto); const so = DB.solicitud(DB.presupuesto(c.presupuesto).solicitud); const h = DB.hermandad(so.hermandad);
     const o = b.ofertas.find(x => x.trabajador === yo().id);
     const cand = DB.candidatos(c, a).find(x => x.t.id === yo().id);
     const abierta = b.estado === 'Abierta' && o && o.estado === 'Enviada';
     A.despues = () => { const el = document.getElementById('reloj'); if (!el || !o) return; const fin = new Date(o.caduca.replace(' ', 'T')); const tick = () => { const ahora = new Date(); ahora.setFullYear(fin.getFullYear(), fin.getMonth(), fin.getDate()); let s = Math.round((((fin - ahora) / 1000) % 43200 + 43200) % 43200); el.textContent = `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}`; }; tick(); clearInterval(A.int); A.int = setInterval(tick, 15000); };
-    return marco({ titulo: 'Cobertura urgente', sub: 'Se busca sustituto', volver: 'turnos', clase: 'alerta-pant', cuerpo: `
+    return marco({ titulo: 'Sustitución urgente', sub: 'Se busca sustituto', volver: 'turnos', clase: 'alerta-pant', cuerpo: `
       <div class="tarjeta" style="color:var(--tinta)"><p class="tenue">${esc(h.nombre)}</p><h2 style="font-size:22px;margin:2px 0 8px">${esc(a.funcion)}</h2>
         <div class="dato"><span>Día</span><span>${UI.fechaLarga(so.fecha)}</span></div>
-        <div class="dato"><span>Citación</span><span>${esc(a.horario.split(' – ')[0])} h</span></div>
+        <div class="dato"><span>Llegada</span><span>${esc(a.horario.split(' – ')[0])} h</span></div>
         <div class="dato"><span>Lugar</span><span>${esc(h.sede)}</span></div>
         <div class="dato"><span>Distancia</span><span>${cand ? cand.km.toFixed(1) + ' km' : '—'}</span></div></div>
       ${abierta ? `<div style="text-align:center"><p style="color:#F6D9DD">La oferta caduca en</p><div class="reloj" id="reloj">--:--</div><p style="color:#F6D9DD;font-size:13px">horas : minutos. El primero en aceptar se queda el puesto.</p></div>
@@ -230,20 +230,20 @@
         <button class="btn btn-peq" style="margin-top:10px" data-act="editar-datos">Editar datos</button></div>
       <div class="tarjeta"><h2>Uniforme</h2><div style="margin-top:6px"><div class="dato"><span>Talla</span><span>${esc(t.talla)}</span></div><div class="dato"><span>Calzado</span><span>${esc(t.calzado)}</span></div></div>
         <button class="btn btn-peq" style="margin-top:10px" data-act="editar-tallas">Cambiar tallas</button></div>
-      <div class="tarjeta"><h2>Capacitaciones</h2><div style="margin-top:6px">${t.capacitaciones.map(c => `<div class="dato"><span>${esc(c.rol)}</span><span>${chip(c.estado)}</span></div>`).join('')}</div>
-        <button class="btn btn-pri btn-peq" style="margin-top:10px" data-act="solicitar-cap">Solicitar nueva capacitación</button></div>
+      <div class="tarjeta"><h2>Habilidades</h2><div style="margin-top:6px">${t.habilidades.map(c => `<div class="dato"><span>${esc(c.rol)}</span><span>${chip(c.estado)}</span></div>`).join('')}</div>
+        <button class="btn btn-pri btn-peq" style="margin-top:10px" data-act="solicitar-cap">Solicitar nueva habilidad</button></div>
       <button class="btn btn-bloque" data-act="salir">Cerrar sesión</button>` });
   };
   acciones['editar-datos'] = () => { const t = yo(); UI.modal({ titulo: 'Editar datos', cuerpo: `<div class="campo"><label for="pt">Teléfono</label><input id="pt" value="${esc(t.telefono)}" type="tel"></div><div class="campo"><label for="pc">Correo</label><input id="pc" value="${esc(t.correo)}" type="email"></div>`,
     acciones: [{ texto: 'Cancelar' }, { texto: 'Guardar', clase: 'btn-pri', fn: m => { t.telefono = m.querySelector('#pt').value; t.correo = m.querySelector('#pc').value; DB.auditar('Actualizar perfil', 'Datos de contacto', 'Correcto', t.nombre); DB.guardar(); UI.toast('Datos guardados'); pintar(); } }] }); };
   acciones['editar-tallas'] = () => { const t = yo(); UI.modal({ titulo: 'Tallas de uniforme', cuerpo: `<div class="campo"><label for="tt">Talla</label><select id="tt">${['XS', 'S', 'M', 'L', 'XL', 'XXL'].map(x => `<option ${x === t.talla ? 'selected' : ''}>${x}</option>`).join('')}</select></div><div class="campo"><label for="tc">Calzado</label><input id="tc" type="number" min="35" max="50" value="${t.calzado}"></div>`,
     acciones: [{ texto: 'Cancelar' }, { texto: 'Guardar', clase: 'btn-pri', fn: m => { t.talla = m.querySelector('#tt').value; t.calzado = +m.querySelector('#tc').value; DB.auditar('Actualizar perfil', 'Uniformidad', 'Correcto', t.nombre); DB.guardar(); UI.toast('Tallas guardadas'); pintar(); } }] }); };
-  acciones['solicitar-cap'] = () => { const t = yo(); const libres = DB.FUNCIONES.filter(f => !t.capacitaciones.some(c => c.rol === f && c.estado !== 'Rechazada'));
-    if (!libres.length) return UI.toast('Ya tienes todas las capacitaciones solicitadas');
-    UI.modal({ titulo: 'Solicitar capacitación', cuerpo: `<div class="campo"><label for="cr">Puesto</label><select id="cr" onchange="document.getElementById('crd').textContent=DB.DESCRIPCION_FUNCIONES[this.value]">${libres.map(f => `<option>${f}</option>`).join('')}</select><span class="tenue" id="crd">${esc(DB.DESCRIPCION_FUNCIONES[libres[0]])}</span></div><div class="campo"><label for="ce">Tu experiencia</label><textarea id="ce" placeholder="Dónde y cuánto tiempo lo has hecho"></textarea></div>`,
+  acciones['solicitar-cap'] = () => { const t = yo(); const libres = DB.FUNCIONES.filter(f => !t.habilidades.some(c => c.rol === f && c.estado !== 'Rechazada'));
+    if (!libres.length) return UI.toast('Ya tienes todas las habilidades solicitadas');
+    UI.modal({ titulo: 'Solicitar habilidad', cuerpo: `<div class="campo"><label for="cr">Puesto</label><select id="cr" onchange="document.getElementById('crd').textContent=DB.DESCRIPCION_FUNCIONES[this.value]">${libres.map(f => `<option>${f}</option>`).join('')}</select><span class="tenue" id="crd">${esc(DB.DESCRIPCION_FUNCIONES[libres[0]])}</span></div><div class="campo"><label for="ce">Tu experiencia</label><textarea id="ce" placeholder="Dónde y cuánto tiempo lo has hecho"></textarea></div>`,
       acciones: [{ texto: 'Cancelar' }, { texto: 'Enviar solicitud', clase: 'btn-pri', fn: m => { const e = m.querySelector('#ce').value.trim(); if (!e) { UI.toast('Cuenta tu experiencia', 'urg'); return false; }
-        const rol = m.querySelector('#cr').value; t.capacitaciones = t.capacitaciones.filter(c => c.rol !== rol); t.capacitaciones.push({ rol, estado: 'Pendiente', experiencia: e });
-        DB.auditar('Solicitar capacitación', rol, 'Correcto', t.nombre); DB.guardar(); UI.toast('Solicitud enviada al coordinador'); pintar(); } }] }); };
+        const rol = m.querySelector('#cr').value; t.habilidades = t.habilidades.filter(c => c.rol !== rol); t.habilidades.push({ rol, estado: 'Pendiente', experiencia: e });
+        DB.auditar('Solicitar habilidad', rol, 'Correcto', t.nombre); DB.guardar(); UI.toast('Solicitud enviada al coordinador'); pintar(); } }] }); };
 
   /* ---------- Notificaciones ---------- */
   acciones.notificaciones = () => {

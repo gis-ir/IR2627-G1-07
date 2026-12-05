@@ -29,8 +29,8 @@ export const SEMILLA = {
   {
    "id": "u2",
    "nombre": "Marta Chamorro",
-   "correo": "admin@chamorrocofrades.es",
-   "rol": "Administrador",
+   "correo": "marta@chamorrocofrades.es",
+   "rol": "Coordinador",
    "activo": true,
    "clave": "demo"
   },
@@ -134,7 +134,7 @@ export const SEMILLA = {
    "talla": "M",
    "calzado": 43,
    "alta": "2023-02-10",
-   "capacitaciones": [
+   "habilidades": [
     {
      "rol": "Acólito",
      "estado": "Aprobada",
@@ -191,7 +191,7 @@ export const SEMILLA = {
    "talla": "L",
    "calzado": 44,
    "alta": "2022-01-15",
-   "capacitaciones": [
+   "habilidades": [
     {
      "rol": "Acólito",
      "estado": "Aprobada",
@@ -233,7 +233,7 @@ export const SEMILLA = {
    "talla": "M",
    "calzado": 42,
    "alta": "2024-03-01",
-   "capacitaciones": [
+   "habilidades": [
     {
      "rol": "Acólito de incensario",
      "estado": "Aprobada",
@@ -269,7 +269,7 @@ export const SEMILLA = {
    "talla": "XL",
    "calzado": 45,
    "alta": "2019-02-20",
-   "capacitaciones": [
+   "habilidades": [
     {
      "rol": "Pertiguero",
      "estado": "Aprobada",
@@ -310,7 +310,7 @@ export const SEMILLA = {
    "talla": "S",
    "calzado": 41,
    "alta": "2025-01-12",
-   "capacitaciones": [
+   "habilidades": [
     {
      "rol": "Acólito de cirial",
      "estado": "Aprobada",
@@ -350,7 +350,7 @@ export const SEMILLA = {
    "talla": "M",
    "calzado": 42,
    "alta": "2024-11-03",
-   "capacitaciones": [
+   "habilidades": [
     {
      "rol": "Acólito de cirial",
      "estado": "Aprobada",
@@ -386,7 +386,7 @@ export const SEMILLA = {
    "talla": "L",
    "calzado": 43,
    "alta": "2021-03-08",
-   "capacitaciones": [
+   "habilidades": [
     {
      "rol": "Aguador",
      "estado": "Aprobada",
@@ -431,7 +431,7 @@ export const SEMILLA = {
    "talla": "M",
    "calzado": 42,
    "alta": "2023-12-01",
-   "capacitaciones": [
+   "habilidades": [
     {
      "rol": "Auxiliar de carro",
      "estado": "Aprobada",
@@ -476,7 +476,7 @@ export const SEMILLA = {
    "calzado": 44,
    "alta": "2020-02-02",
    "baja": true,
-   "capacitaciones": [
+   "habilidades": [
     {
      "rol": "Acólito de incensario",
      "estado": "Aprobada",
@@ -499,7 +499,7 @@ export const SEMILLA = {
    "talla": "M",
    "calzado": 43,
    "alta": "2022-02-19",
-   "capacitaciones": [
+   "habilidades": [
     {
      "rol": "Acólito de incensario",
      "estado": "Aprobada",
@@ -538,7 +538,7 @@ export const SEMILLA = {
    "fin": "2027-03-21",
    "franja": "14:00 – 01:30",
    "situacion": "Con servicio",
-   "notas": "Citación en la capilla. Dalmática roja."
+   "notas": "Llegada en la capilla. Dalmática roja."
   },
   {
    "id": "e2",
@@ -1270,7 +1270,7 @@ export const SEMILLA = {
    "id": "i1",
    "hermandad": "h4",
    "cuadrante": "",
-   "tipo": "Retraso en la citación",
+   "tipo": "Retraso en la hora de llegada",
    "descripcion": "Un auxiliar llegó 20 minutos tarde al turno de tarde del besamanos.",
    "fecha": "2027-03-13",
    "estado": "Resuelta"
@@ -1280,7 +1280,7 @@ export const SEMILLA = {
   {
    "id": "n1",
    "trabajador": "t1",
-   "titulo": "Cobertura urgente",
+   "titulo": "Sustitución urgente",
    "texto": "Se busca acólito incensario para la Hdad. de Santa Genoveva el Lunes Santo.",
    "tipo": "urgente",
    "ref": "b2",

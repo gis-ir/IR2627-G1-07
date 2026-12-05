@@ -1,5 +1,5 @@
 /* Chamorro Servicios Cofrades — app móvil (prototipo funcional)
-   Todos los perfiles entran en la app: trabajadores, coordinador, administrador y hermandades.
+   Todos los perfiles entran en la app: trabajadores, coordinador y hermandades.
    Cada perfil tiene su barra inferior de pestañas. */
 import React from 'react';
 import { ActivityIndicator, View } from 'react-native';
@@ -21,11 +21,11 @@ import AlertaScreen from './src/pantallas/AlertaScreen';
 import DisponibilidadScreen from './src/pantallas/DisponibilidadScreen';
 import { AvisosScreen, AvisoScreen, NotificacionesScreen } from './src/pantallas/AvisosScreen';
 import PerfilScreen from './src/pantallas/PerfilScreen';
-/* Coordinador y administrador */
+/* Coordinador */
 import { HoyScreen, BajasScreen, BajaScreen2, CuadrantesScreen, CuadranteScreen } from './src/pantallas/GestionScreens';
-import { MasScreen, TablonGScreen, PresupuestosScreen, PresupuestoScreen, PersonalScreen, FichaScreen, CapacitacionesScreen, EventosScreen, UsuariosScreen, AuditoriaScreen, SistemaScreen } from './src/pantallas/GestionMasScreens';
+import { MasScreen, TablonGScreen, PresupuestosScreen, PresupuestoScreen, PersonalScreen, FichaScreen, HabilidadesScreen, EventosScreen, UsuariosScreen, AuditoriaScreen, SistemaScreen } from './src/pantallas/GestionMasScreens';
 /* Hermandad */
-import { HermInicioScreen, CortejoScreen, SolicitarScreen, HermMasScreen, HistorialScreen } from './src/pantallas/HermandadScreens';
+import { HermInicioScreen, ServicioScreen, SolicitarScreen, HermMasScreen, HistorialScreen } from './src/pantallas/HermandadScreens';
 
 const Pila = createNativeStackNavigator();
 const Tabs = createBottomTabNavigator();
@@ -73,7 +73,7 @@ function PestanasHermandad() {
   return (
     <Tabs.Navigator screenOptions={opcionesTabs(puntos)}>
       <Tabs.Screen name="Inicio" component={HermInicioScreen} />
-      <Tabs.Screen name="Cortejo" component={CortejoScreen} />
+      <Tabs.Screen name="Servicio" component={ServicioScreen} />
       <Tabs.Screen name="Presupuestos" component={PresupuestosScreen} />
       <Tabs.Screen name="Más" component={HermMasScreen} />
     </Tabs.Navigator>
@@ -97,7 +97,7 @@ function Raiz() {
           <Pila.Screen name="Aviso" component={AvisoScreen} />
           <Pila.Screen name="Notificaciones" component={NotificacionesScreen} />
         </>}
-        {(rol === 'Coordinador' || rol === 'Administrador') && <>
+        {rol === 'Coordinador' && <>
           <Pila.Screen name="InicioGestion" component={PestanasGestion} />
           <Pila.Screen name="BajaDetalle" component={BajaScreen2} />
           <Pila.Screen name="Cuadrante" component={CuadranteScreen} />
@@ -106,7 +106,7 @@ function Raiz() {
           <Pila.Screen name="Presupuesto" component={PresupuestoScreen} />
           <Pila.Screen name="Personal" component={PersonalScreen} />
           <Pila.Screen name="Ficha" component={FichaScreen} />
-          <Pila.Screen name="Capacitaciones" component={CapacitacionesScreen} />
+          <Pila.Screen name="Habilidades" component={HabilidadesScreen} />
           <Pila.Screen name="Eventos" component={EventosScreen} />
           <Pila.Screen name="Usuarios" component={UsuariosScreen} />
           <Pila.Screen name="Auditoria" component={AuditoriaScreen} />

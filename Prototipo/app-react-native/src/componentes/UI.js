@@ -15,7 +15,7 @@ export function Boton({ titulo, onPress, tipo = 'sec', peq, disabled, style }) {
 }
 
 const CHIP = { Confirmado: 'ok', Aprobada: 'ok', Aceptada: 'ok', Aceptado: 'ok', Publicado: 'ok', Cubierta: 'ok', Activa: 'ok', Correcto: 'ok', 'Con servicio': 'ok', 'Cuadrante publicado': 'ok', Operativo: 'ok',
-  Pendiente: 'aviso', 'Pendiente de presupuesto': 'aviso', 'En revisión': 'aviso', Degradado: 'aviso', Enviada: 'info', Enviado: 'info', 'Presupuesto enviado': 'info', 'Presupuesto aceptado': 'info',
+  Pendiente: 'aviso', 'Pendiente de presupuesto': 'aviso', 'En revisión': 'aviso', Con problemas: 'aviso', Enviada: 'info', Enviado: 'info', 'Presupuesto enviado': 'info', 'Presupuesto aceptado': 'info',
   Rechazada: 'urg', Rechazado: 'urg', Baja: 'urg', Abierta: 'urg', Cancelado: 'urg', Fallido: 'urg', 'Presupuesto rechazado': 'urg', Caducada: 'neutro', Borrador: 'neutro', Inactiva: 'neutro', Finalizado: 'neutro' };
 export function Chip({ estado, texto }) {
   const k = CHIP[estado] || 'neutro';

@@ -1,7 +1,7 @@
 /* Detalle del servicio (MOCK-014, CU-016, CU-017) */
 import React from 'react';
 import { View, Text, Linking } from 'react-native';
-import { useAlmacen, fechaLarga, citacion } from '../datos/Almacen';
+import { useAlmacen, fechaLarga, horaLlegada } from '../datos/Almacen';
 import { Pantalla, Cabecera, Tarjeta, Chip, Dato, Boton, Vacio } from '../componentes/UI';
 import { C } from '../tema';
 
@@ -24,7 +24,7 @@ export default function DetalleScreen({ route, navigation }) {
         <View style={{ marginTop: 10 }}>
           <Dato etiqueta="Acto" valor={x.so.acto.replace('Estación de penitencia, ', '')} />
           <Dato etiqueta="Día" valor={fechaLarga(x.so.fecha)} />
-          <Dato etiqueta="Citación" valor={`${citacion(x.a.horario)} h`} />
+          <Dato etiqueta="Llegada" valor={`${horaLlegada(x.a.horario)} h`} />
           <Dato etiqueta="Lugar" valor={x.h.sede} />
           <Dato etiqueta="Uniformidad" valor={uniformidad} />
           <Dato etiqueta="Compañeros" valor={companeros.join(', ') || '—'} ultimo />

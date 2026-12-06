@@ -4,7 +4,7 @@
     <stringProperty name=":Proteus-name" category="general"><![CDATA[Paso actor-sistema]]></stringProperty>
     <markdownProperty name="condition" category="general" tooltip="step-condition"><![CDATA[]]></markdownProperty>
     <traceProperty name="actor" category="general" acceptedTargets="system-actor" traceType=":Proteus-dependency" maxTargetsNumber="1">
-      <trace target="4xxbU22BWdfA" traceType=":Proteus-dependency"/>
+      <trace target="6WR2Hb8nQrXy" traceType=":Proteus-dependency"/>
     </traceProperty>
     <markdownProperty name="description" category="general" tooltip="actor-action-description"><![CDATA[introduce los filtros.]]></markdownProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>

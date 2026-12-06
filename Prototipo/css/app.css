@@ -84,7 +84,7 @@ body { background: #E9E6EC; }
 .acceso-app .demo { font-size: 13px; color: var(--tinta-2); background: #fff; border: 1px dashed var(--linea-2); border-radius: 10px; padding: 10px 12px; }
 .acceso-app .demo button { border: 0; background: none; color: var(--morado-2); font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline; }
 
-/* Gestión desde el móvil (coordinador, administrador, hermandad) */
+/* Gestión desde el móvil (coordinador y hermandad) */
 .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .kpi { background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 14px; text-decoration: none; color: var(--tinta); display: flex; flex-direction: column; gap: 2px; }
 .kpi b { font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }

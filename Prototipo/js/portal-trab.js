@@ -4,7 +4,7 @@
   const S = () => DB.s;
   const R = ['Trabajador'];
   const yo = () => DB.trabajador(P.sesion().trabajador);
-  const citacion = h => h.split(' – ')[0];
+  const horaLlegada = h => h.split(' – ')[0];
   const textoAcuse = a => (a === 'Pendiente' ? 'Sin confirmar' : a);
   const DIAS = [['2027-03-21', 'Domingo de Ramos'], ['2027-03-22', 'Lunes Santo'], ['2027-03-23', 'Martes Santo'], ['2027-03-24', 'Miércoles Santo'], ['2027-03-25', 'Jueves Santo'], ['2027-03-26', 'Madrugá y Viernes Santo'], ['2027-03-27', 'Sábado Santo'], ['2027-03-28', 'Domingo de Resurrección']];
   const FRANJAS = ['mañana', 'tarde', 'noche'];
@@ -14,7 +14,7 @@
     return DB.ofertasPara(yo().id).map(b => {
       const x = DB.buscarTurno(b.puesto); const o = b.ofertas.find(y => y.trabajador === yo().id);
       return `<div class="nota nota-urg" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
-        <div><b>Cobertura urgente:</b> se busca ${esc(x.a.funcion.toLowerCase())} para la ${esc(x.h.nombre)} el ${UI.fechaLarga(x.so.fecha)} a las ${esc(citacion(x.a.horario))}. La oferta caduca a las ${esc(UI.hora(o.caduca))}.</div>
+        <div><b>Sustitución urgente:</b> se busca ${esc(x.a.funcion.toLowerCase())} para la ${esc(x.h.nombre)} el ${UI.fechaLarga(x.so.fecha)} a las ${esc(horaLlegada(x.a.horario))}. La oferta caduca a las ${esc(UI.hora(o.caduca))}.</div>
         <div style="display:flex;gap:8px"><button class="btn btn-peq" data-act="t-rechazar" data-b="${b.id}">No puedo</button><button class="btn btn-peq btn-urg" data-act="t-aceptar" data-b="${b.id}">Aceptar sustitución</button></div></div>`;
     }).join('');
   }
@@ -35,8 +35,8 @@
       return P.cabecera({ titulo: `Hola, ${t.nombre.split(' ')[0]}`, sub: pend ? `Tienes ${pend} turno${pend > 1 ? 's' : ''} sin confirmar.` : 'Todos tus turnos están confirmados.' }) + `<div class="cuerpo">
         ${bannerOfertas()}
         <section class="bloque"><div class="bloque-cab"><h2>Mis turnos</h2><span class="tenue">Semana Santa 2027</span></div>
-        ${turnos.length ? `<div class="tabla-scroll"><table class="tabla"><thead><tr><th>Día</th><th>Hermandad y acto</th><th>Puesto</th><th>Citación</th><th>Estado</th><th></th></tr></thead><tbody>
-          ${turnos.map(x => { const a = x.asignacion; const baja = a.acuse === 'Baja'; return `<tr class="${baja ? 'fila-urgente' : ''}"><td class="num">${UI.fechaLarga(x.solicitud.fecha)}</td><td><b>${esc(x.hermandad.nombre)}</b><div class="tenue">${esc(x.solicitud.acto)}</div></td><td>${esc(a.puesto)}</td><td class="num">${esc(citacion(a.horario))} h<div class="tenue">${esc(x.hermandad.sede)}</div></td><td>${chip(a.acuse, textoAcuse(a.acuse))}</td>
+        ${turnos.length ? `<div class="tabla-scroll"><table class="tabla"><thead><tr><th>Día</th><th>Hermandad y acto</th><th>Puesto</th><th>Llegada</th><th>Estado</th><th></th></tr></thead><tbody>
+          ${turnos.map(x => { const a = x.asignacion; const baja = a.acuse === 'Baja'; return `<tr class="${baja ? 'fila-urgente' : ''}"><td class="num">${UI.fechaLarga(x.solicitud.fecha)}</td><td><b>${esc(x.hermandad.nombre)}</b><div class="tenue">${esc(x.solicitud.acto)}</div></td><td>${esc(a.puesto)}</td><td class="num">${esc(horaLlegada(a.horario))} h<div class="tenue">${esc(x.hermandad.sede)}</div></td><td>${chip(a.acuse, textoAcuse(a.acuse))}</td>
             <td class="acciones-celda"><a class="btn btn-peq" href="#trab-cuadrante-${x.cuadrante.id}">Ver cuadrante</a> ${a.acuse === 'Pendiente' ? `<button class="btn btn-peq btn-pri" data-act="t-confirmar" data-a="${a.id}">Confirmar</button>` : ''} ${!baja ? `<button class="btn btn-peq btn-txt" style="color:var(--burdeos)" data-act="t-baja" data-a="${a.id}">No puedo asistir</button>` : ''}</td></tr>`; }).join('')}
           </tbody></table></div>` : P.vacia('Sin turnos asignados', 'Cuando el coordinador publique un cuadrante en el que estés, aparecerá aquí. Mantén al día tu disponibilidad.', '<a class="btn" href="#trab-disponibilidad">Marcar disponibilidad</a>')}</section></div>`;
     }
@@ -44,7 +44,7 @@
   P.accion('t-confirmar', b => { DB.confirmarTurno(b.dataset.a, yo().nombre); DB.guardar(); UI.toast('Turno confirmado'); P.pintar(); });
   P.accion('t-baja', b => {
     const x = DB.buscarTurno(b.dataset.a);
-    UI.modal({ titulo: 'Comunicar baja', cuerpo: `<p><b>${esc(x.a.puesto)}</b>, ${esc(x.h.nombre)}, ${UI.fechaLarga(x.so.fecha)} a las ${esc(citacion(x.a.horario))}.</p>
+    UI.modal({ titulo: 'Comunicar baja', cuerpo: `<p><b>${esc(x.a.puesto)}</b>, ${esc(x.h.nombre)}, ${UI.fechaLarga(x.so.fecha)} a las ${esc(horaLlegada(x.a.horario))}.</p>
       <div class="campo"><label for="bm">Motivo</label><select id="bm"><option>Enfermedad</option><option>Motivos familiares</option><option>Trabajo o estudios</option><option>Otro motivo</option></select></div>
       <div class="campo"><label for="be">Explicación</label><textarea id="be" placeholder="Cuéntale al coordinador qué ha pasado"></textarea></div>
       <div class="campo"><label for="bj">Justificante (opcional)</label><input id="bj" type="file" accept="image/*,.pdf"></div>
@@ -69,12 +69,12 @@
       return P.cabecera({ titulo: 'Cuadrante del servicio', sub: `${esc(h.nombre)}. ${esc(so.acto)}, ${UI.fechaLarga(so.fecha)}.`, acciones: `<button class="btn" data-act="t-pdf" data-id="${c.id}">Descargar PDF</button>` }) + `<div class="cuerpo">
         ${mios.length > 1 ? `<div class="filtros"><select data-cambio="t-elegir" aria-label="Servicio">${mios.map(o => `<option value="${o.id}" ${o.id === c.id ? 'selected' : ''}>${esc(DB.servicioTexto(o))} (${fecha(DB.sol(o).fecha)})</option>`).join('')}</select></div>` : ''}
         <div class="rejilla-2" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)">
-          <section class="bloque"><div class="bloque-cab"><h2>Personal del cortejo</h2><span class="tenue">${c.puestos.length} puestos</span></div>
-            <div class="tabla-scroll"><table class="tabla"><thead><tr><th>Puesto</th><th>Persona</th><th>Citación</th><th>Confirmación</th></tr></thead><tbody>
-            ${c.puestos.map(a => { const w = DB.trabajador(a.trabajador); const soyYo = a.trabajador === t.id; return `<tr style="${soyYo ? 'background:var(--morado-claro)' : ''}"><td><b>${esc(a.puesto)}</b></td><td>${a.acuse === 'Baja' ? '<span class="muted">Buscando sustituto</span>' : esc(w ? w.nombre : 'Por asignar')}${soyYo ? ' <b style="color:var(--morado)">(tú)</b>' : ''}</td><td class="num">${esc(citacion(a.horario))}</td><td>${a.acuse === 'Baja' ? chip('Pendiente', 'Sustitución en curso') : chip(a.acuse, textoAcuse(a.acuse))}</td></tr>`; }).join('')}
+          <section class="bloque"><div class="bloque-cab"><h2>Personal del servicio</h2><span class="tenue">${c.puestos.length} puestos</span></div>
+            <div class="tabla-scroll"><table class="tabla"><thead><tr><th>Puesto</th><th>Persona</th><th>Llegada</th><th>Confirmación</th></tr></thead><tbody>
+            ${c.puestos.map(a => { const w = DB.trabajador(a.trabajador); const soyYo = a.trabajador === t.id; return `<tr style="${soyYo ? 'background:var(--morado-claro)' : ''}"><td><b>${esc(a.puesto)}</b></td><td>${a.acuse === 'Baja' ? '<span class="muted">Buscando sustituto</span>' : esc(w ? w.nombre : 'Por asignar')}${soyYo ? ' <b style="color:var(--morado)">(tú)</b>' : ''}</td><td class="num">${esc(horaLlegada(a.horario))}</td><td>${a.acuse === 'Baja' ? chip('Pendiente', 'Sustitución en curso') : chip(a.acuse, textoAcuse(a.acuse))}</td></tr>`; }).join('')}
             </tbody></table></div></section>
           <section class="bloque"><div class="bloque-cab"><h2>Datos del servicio</h2></div><div class="bloque-cuerpo"><dl class="datos">
-            <dt>Día</dt><dd>${UI.fechaLarga(so.fecha)}</dd><dt>Horario</dt><dd class="num">${esc(so.horario)}</dd><dt>Citación</dt><dd>${esc(h.sede)}</dd>${notas ? `<dt>Indicaciones</dt><dd>${esc(notas)}</dd>` : ''}<dt>Contacto</dt><dd>${esc(h.contacto)}, ${esc(h.telefono)}</dd></dl>
+            <dt>Día</dt><dd>${UI.fechaLarga(so.fecha)}</dd><dt>Horario</dt><dd class="num">${esc(so.horario)}</dd><dt>Llegada</dt><dd>${esc(h.sede)}</dd>${notas ? `<dt>Indicaciones</dt><dd>${esc(notas)}</dd>` : ''}<dt>Contacto</dt><dd>${esc(h.contacto)}, ${esc(h.telefono)}</dd></dl>
             <p style="margin-top:14px"><a class="btn btn-peq" href="https://www.google.com/maps/search/${encodeURIComponent(h.sede + ', Sevilla')}" target="_blank" rel="noopener">Ver ubicación en el mapa</a></p></div></section>
         </div></div>`;
     }
@@ -116,8 +116,8 @@
       const t = yo();
       return P.cabecera({ titulo: t.nombre, sub: `${esc(t.zona)}. En la plantilla desde ${fecha(t.alta)}.`, acciones: `<button class="btn" data-act="t-editar">Editar datos y tallas</button>` }) + `<div class="cuerpo"><div class="rejilla-2-igual">
         <section class="bloque"><div class="bloque-cab"><h2>Datos y uniforme</h2></div><div class="bloque-cuerpo"><dl class="datos"><dt>Teléfono</dt><dd class="num">${esc(t.telefono)}</dd><dt>Correo</dt><dd>${esc(t.correo)}</dd><dt>Talla</dt><dd>${esc(t.talla)}</dd><dt>Calzado</dt><dd>${esc(t.calzado)}</dd></dl></div></section>
-        <section class="bloque"><div class="bloque-cab"><h2>Capacitaciones</h2><button class="btn btn-pri btn-peq" data-act="t-cap">Solicitar capacitación</button></div><table class="tabla"><tbody>
-          ${t.capacitaciones.map(c => `<tr><td><b>${esc(c.rol)}</b><div class="tenue">${esc(DB.DESCRIPCION_FUNCIONES[c.rol] || '')}</div></td><td>${chip(c.estado)}${c.motivo ? `<div class="tenue">${esc(c.motivo)}</div>` : ''}</td></tr>`).join('')}</tbody></table></section>
+        <section class="bloque"><div class="bloque-cab"><h2>Habilidades</h2><button class="btn btn-pri btn-peq" data-act="t-cap">Solicitar habilidad</button></div><table class="tabla"><tbody>
+          ${t.habilidades.map(c => `<tr><td><b>${esc(c.rol)}</b><div class="tenue">${esc(DB.DESCRIPCION_FUNCIONES[c.rol] || '')}</div></td><td>${chip(c.estado)}${c.motivo ? `<div class="tenue">${esc(c.motivo)}</div>` : ''}</td></tr>`).join('')}</tbody></table></section>
       </div></div>`;
     }
   });
@@ -125,10 +125,10 @@
       <div class="campo"><label for="pt">Teléfono</label><input id="pt" value="${esc(t.telefono)}"></div><div class="campo"><label for="pc">Correo</label><input id="pc" type="email" value="${esc(t.correo)}"></div>
       <div class="campo"><label for="tt">Talla</label><select id="tt">${['XS', 'S', 'M', 'L', 'XL', 'XXL'].map(x => `<option ${x === t.talla ? 'selected' : ''}>${x}</option>`).join('')}</select></div><div class="campo"><label for="tc">Calzado</label><input id="tc" type="number" min="35" max="50" value="${t.calzado}"></div></div>`,
     acciones: [{ texto: 'Cancelar' }, { texto: 'Guardar', clase: 'btn-pri', fn: m => { t.telefono = m.querySelector('#pt').value; t.correo = m.querySelector('#pc').value; t.talla = m.querySelector('#tt').value; t.calzado = +m.querySelector('#tc').value; DB.auditar('Actualizar perfil', 'Datos y tallas', 'Correcto', t.nombre); DB.guardar(); UI.toast('Datos guardados'); P.pintar(); } }] }); });
-  P.accion('t-cap', () => { const t = yo(); const libres = DB.FUNCIONES.filter(f => !t.capacitaciones.some(c => c.rol === f && c.estado !== 'Rechazada'));
-    if (!libres.length) return UI.toast('Ya tienes todas las capacitaciones solicitadas');
-    UI.modal({ titulo: 'Solicitar capacitación', cuerpo: `<div class="campo"><label for="cr">Función</label><select id="cr">${libres.map(f => `<option>${f}</option>`).join('')}</select></div><div class="campo"><label for="ce">Tu experiencia</label><textarea id="ce" placeholder="Dónde y cuánto tiempo lo has hecho"></textarea></div>`,
+  P.accion('t-cap', () => { const t = yo(); const libres = DB.FUNCIONES.filter(f => !t.habilidades.some(c => c.rol === f && c.estado !== 'Rechazada'));
+    if (!libres.length) return UI.toast('Ya tienes todas las habilidades solicitadas');
+    UI.modal({ titulo: 'Solicitar habilidad', cuerpo: `<div class="campo"><label for="cr">Función</label><select id="cr">${libres.map(f => `<option>${f}</option>`).join('')}</select></div><div class="campo"><label for="ce">Tu experiencia</label><textarea id="ce" placeholder="Dónde y cuánto tiempo lo has hecho"></textarea></div>`,
       acciones: [{ texto: 'Cancelar' }, { texto: 'Enviar solicitud', clase: 'btn-pri', fn: m => { const e = m.querySelector('#ce').value.trim(); if (!e) { UI.toast('Cuenta tu experiencia', 'urg'); return false; }
-        const rol = m.querySelector('#cr').value; t.capacitaciones = t.capacitaciones.filter(c => c.rol !== rol); t.capacitaciones.push({ rol, estado: 'Pendiente', experiencia: e });
-        DB.auditar('Solicitar capacitación', rol, 'Correcto', t.nombre); DB.guardar(); UI.toast('Solicitud enviada al coordinador'); P.pintar(); } }] }); });
+        const rol = m.querySelector('#cr').value; t.habilidades = t.habilidades.filter(c => c.rol !== rol); t.habilidades.push({ rol, estado: 'Pendiente', experiencia: e });
+        DB.auditar('Solicitar habilidad', rol, 'Correcto', t.nombre); DB.guardar(); UI.toast('Solicitud enviada al coordinador'); P.pintar(); } }] }); });
 })();

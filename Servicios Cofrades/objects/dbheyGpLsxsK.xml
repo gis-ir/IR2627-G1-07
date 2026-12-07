@@ -12,7 +12,7 @@ El sistema propuesto abarcará el ciclo completo de la prestación del servicio 
 
 * **Portal de Clientes (Hermandades):** Creación de un entorno web seguro donde las hermandades puedan visualizar la oferta, realizar peticiones directas de efectivos por rol y gestionar la aceptación de sus presupuestos.
 * **Módulo Financiero y de Presupuestación:** Herramienta integrada para la elaboración, envío, seguimiento y control de los presupuestos asociados a las solicitudes de los clientes.
-* **Gestión de Personal y Base de Datos Centralizada:** Registro de los trabajadores y sus capacitaciones habilitadas (acólito, pertiguero, aguador, etc.), así como un calendario personal en la app donde cada empleado actualizará su disponibilidad en tiempo real.
+* **Gestión de Personal y Base de Datos Centralizada:** Registro de los trabajadores y sus habilidades aprobadas (acólito, pertiguero, aguador, etc.), así como un calendario personal en la app donde cada empleado actualizará su disponibilidad en tiempo real.
 * **Automatización de Cuadrantes:** Motor de generación y asignación de turnos de trabajo que cruce automáticamente las peticiones de la hermandad con la disponibilidad y roles del personal, bloqueando solapes horarios.
 * **Sistema de Comunicación Interna:** Reemplazo de las comunicaciones informales (WhatsApp) por un tablón de anuncios oficial y un sistema de notificaciones push individuales para el envío de horarios, puestos y alertas de sustitución urgente.
 

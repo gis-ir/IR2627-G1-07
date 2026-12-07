@@ -1,4 +1,4 @@
-/* Mi perfil (MOCK-018, CU-005) y solicitud de capacitación (CU-002) */
+/* Mi perfil (MOCK-018, CU-005) y solicitud de habilidad (CU-002) */
 import React, { useState } from 'react';
 import { View, Text, TextInput, Modal, Pressable, Alert, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 import { useAlmacen } from '../datos/Almacen';
@@ -29,7 +29,7 @@ export default function PerfilScreen({ navigation }) {
   const [form, setForm] = useState({});
 
   const abrir = (h, valores) => { setForm(valores); setHoja(h); };
-  const libres = api.s.funciones.filter(f => !t.capacitaciones.some(c => c.rol === f && c.estado !== 'Rechazada'));
+  const libres = api.s.funciones.filter(f => !t.habilidades.some(c => c.rol === f && c.estado !== 'Rechazada'));
 
   return (
     <Pantalla cabecera={<Cabecera titulo={t.nombre} sub={t.zona} derecha={<BotonNotificaciones navigation={navigation} />} />}>
@@ -46,11 +46,11 @@ export default function PerfilScreen({ navigation }) {
         <Boton peq titulo="Cambiar tallas" style={est.btn} onPress={() => abrir('tallas', { talla: t.talla, calzado: String(t.calzado) })} />
       </Tarjeta>
       <Tarjeta>
-        <Text style={est.h2}>Capacitaciones</Text>
-        {t.capacitaciones.map((c, i) => (
-          <View key={c.rol} style={[est.cap, i === t.capacitaciones.length - 1 && { borderBottomWidth: 0 }]}><Text style={{ color: C.tinta, fontSize: 15 }}>{c.rol}</Text><Chip estado={c.estado} /></View>
+        <Text style={est.h2}>Habilidades</Text>
+        {t.habilidades.map((c, i) => (
+          <View key={c.rol} style={[est.cap, i === t.habilidades.length - 1 && { borderBottomWidth: 0 }]}><Text style={{ color: C.tinta, fontSize: 15 }}>{c.rol}</Text><Chip estado={c.estado} /></View>
         ))}
-        <Boton peq tipo="pri" titulo="Solicitar nueva capacitación" style={est.btn} disabled={!libres.length} onPress={() => abrir('cap', { rol: libres[0], experiencia: '' })} />
+        <Boton peq tipo="pri" titulo="Solicitar nueva habilidad" style={est.btn} disabled={!libres.length} onPress={() => abrir('cap', { rol: libres[0], experiencia: '' })} />
       </Tarjeta>
       <Boton titulo="Cerrar sesión" onPress={() => api.salir()} />
 
@@ -69,7 +69,7 @@ export default function PerfilScreen({ navigation }) {
         <Boton tipo="pri" titulo="Guardar" style={{ marginTop: 12 }} onPress={() => { api.actualizarPerfil({ talla: form.talla, calzado: parseInt(form.calzado, 10) || t.calzado }); setHoja(null); }} />
       </Hoja>
 
-      <Hoja visible={hoja === 'cap'} titulo="Solicitar capacitación" onCerrar={() => setHoja(null)}>
+      <Hoja visible={hoja === 'cap'} titulo="Solicitar habilidad" onCerrar={() => setHoja(null)}>
         <Text style={est.etq}>Puesto</Text>
         <View style={est.tallas}>{libres.map(f => (
           <Pressable key={f} onPress={() => setForm({ ...form, rol: f })} style={[est.talla, { paddingHorizontal: 12 }, form.rol === f && est.tallaOn]} accessibilityRole="radio" accessibilityState={{ checked: form.rol === f }}><Text style={{ fontWeight: '600', color: form.rol === f ? '#fff' : C.tinta }}>{f}</Text></Pressable>
@@ -79,7 +79,7 @@ export default function PerfilScreen({ navigation }) {
         <TextInput style={[est.input, { minHeight: 90, textAlignVertical: 'top' }]} multiline placeholder="Dónde y cuánto tiempo lo has hecho" placeholderTextColor={C.tinta3} value={form.experiencia} onChangeText={v => setForm({ ...form, experiencia: v })} />
         <Boton tipo="pri" titulo="Enviar solicitud" style={{ marginTop: 12 }} onPress={() => {
           if (!form.experiencia?.trim()) return Alert.alert('Falta la experiencia', 'Cuéntale al coordinador dónde y cuánto tiempo lo has hecho.');
-          api.solicitarCapacitacion(form.rol, form.experiencia.trim()); setHoja(null); Alert.alert('Solicitud enviada', 'Recibirás el resultado por notificación.');
+          api.solicitarHabilidad(form.rol, form.experiencia.trim()); setHoja(null); Alert.alert('Solicitud enviada', 'Recibirás el resultado por notificación.');
         }} />
       </Hoja>
     </Pantalla>

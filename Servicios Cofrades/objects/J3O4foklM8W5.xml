@@ -13,7 +13,7 @@
       <trace target="4rUALYcRDsQ3" traceType=":Proteus-author"/>
     </traceProperty>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <markdownProperty name="description" category="detail"><![CDATA[Solo la ve el administrador, desde el menú Más. Permite consultar el registro de auditoría del día, el estado del sistema y de sus servicios, y activar o desactivar cuentas fuera de la oficina. Perfil: Administrador (App móvil).]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[La ve el coordinador, en la sección Administración del menú Más. Permite consultar el historial de actividad del día, el estado del sistema y de sus servicios, y activar o desactivar cuentas fuera de la oficina. Perfil: Coordinador (App móvil).]]></markdownProperty>
     <fileProperty name="diagram" category="detail" tooltip="file-info"><![CDATA[MOCK-038.png]]></fileProperty>
     <integerProperty name="width" category="detail" tooltip="width-info">60</integerProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">

@@ -14,7 +14,7 @@
       <trace target="WAzr6R2fLUkx" traceType=":Proteus-information-source"/>
     </traceProperty>
     <stringProperty name="as-role" category="detail"><![CDATA[Trabajador]]></stringProperty>
-    <markdownProperty name="i-want-to" category="detail"><![CDATA[Recibir mi horario y mi puesto de cada servicio de forma privada en la aplicación, con un aviso cuando haya novedades y con acuse de recepción registrado.]]></markdownProperty>
+    <markdownProperty name="i-want-to" category="detail"><![CDATA[Recibir mi horario y mi puesto de cada servicio de forma privada en la aplicación, con un aviso cuando haya novedades y con confirmación de recepción registrada.]]></markdownProperty>
     <markdownProperty name="so-that" category="detail"><![CDATA[No perder información importante entre los mensajes del grupo de WhatsApp y cada trabajador vea solo lo que es suyo.]]></markdownProperty>
     <enumProperty name="importance" category="detail" tooltip="importance" choices="tbd critical high medium low optional">high</enumProperty>
     <enumProperty name="priority" category="detail" tooltip="priority" choices="tbd high medium low">high</enumProperty>
@@ -22,7 +22,7 @@
       <trace target="9xaksjxhhy6W" traceType=":Proteus-dependency"/>
     </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[Objetivo de negocio de origen: OBJ-NEG-03, versión 1.0 (07/10/2026).
-- Subobjetivos: Entregar a cada trabajador su horario y puesto de forma privada, con acuse de recepción registrado.
+- Subobjetivos: Entregar a cada trabajador su horario y puesto de forma privada, con confirmación de recepción registrada.
 - Comentarios: Mejora la privacidad y evita que la información importante se pierda entre mensajes ajenos.]]></markdownProperty>
   </properties>
   <children/>

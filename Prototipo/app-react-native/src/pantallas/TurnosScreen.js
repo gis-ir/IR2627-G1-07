@@ -1,7 +1,7 @@
-/* Mis turnos (CU-016) con el aviso de cobertura urgente (CU-014) */
+/* Mis turnos (CU-016) con el aviso de sustitución urgente (CU-014) */
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { useAlmacen, fechaLarga, diaCorto, citacion } from '../datos/Almacen';
+import { useAlmacen, fechaLarga, diaCorto, horaLlegada } from '../datos/Almacen';
 import { Pantalla, Cabecera, Tarjeta, Chip, Boton, SeccionT, MiniFecha, Vacio } from '../componentes/UI';
 import BotonNotificaciones from '../componentes/BotonNotificaciones';
 import { C } from '../tema';
@@ -20,9 +20,9 @@ export default function TurnosScreen({ navigation }) {
         const x = api.turno(b.puesto);
         return (
           <Pressable key={b.id} style={est.urgente} onPress={() => navigation.navigate('Alerta', { baja: b.id })} accessibilityRole="button">
-            <Text style={est.urgSub}>Cobertura urgente</Text>
+            <Text style={est.urgSub}>Sustitución urgente</Text>
             <Text style={est.urgT}>{x.a.funcion}, {x.h.nombre}</Text>
-            <Text style={est.urgSub}>{fechaLarga(x.so.fecha)}, {citacion(x.a.horario)}</Text>
+            <Text style={est.urgSub}>{fechaLarga(x.so.fecha)}, {horaLlegada(x.a.horario)}</Text>
             <View style={est.urgIr}><Text style={{ color: C.burdeos, fontWeight: '700' }}>Ver y responder</Text></View>
           </Pressable>
         );
@@ -37,7 +37,7 @@ export default function TurnosScreen({ navigation }) {
               <View style={{ flex: 1 }}>
                 <Text style={est.proxT}>{prox.a.puesto}</Text>
                 <Text style={est.muted}>{prox.h.nombre}</Text>
-                <Text style={est.muted}>Citación {citacion(prox.a.horario)} h</Text>
+                <Text style={est.muted}>Llegada {horaLlegada(prox.a.horario)} h</Text>
               </View>
             </Pressable>
             <View style={est.proxPie}>

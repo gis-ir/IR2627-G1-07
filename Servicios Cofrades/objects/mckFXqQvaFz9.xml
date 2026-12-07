@@ -13,7 +13,7 @@
       <trace target="4rUALYcRDsQ3" traceType=":Proteus-author"/>
     </traceProperty>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <markdownProperty name="description" category="detail"><![CDATA[Listado de trabajadores con su teléfono, capacitaciones, talla, zona y disponibilidad del día elegido. Permite: buscar y filtrar por función y día; abrir la ficha del trabajador (MOCK-024); dar de alta un trabajador; abrir la matriz de disponibilidad (MOCK-029). Perfil: Coordinador (Portal web).]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Listado de trabajadores con su teléfono, habilidades, talla, zona y disponibilidad del día elegido. Permite: buscar y filtrar por función y día; abrir la ficha del trabajador (MOCK-024); dar de alta un trabajador; abrir el cuadro de disponibilidad (MOCK-029). Perfil: Coordinador (Portal web).]]></markdownProperty>
     <fileProperty name="diagram" category="detail" tooltip="file-info"><![CDATA[MOCK-009.png]]></fileProperty>
     <integerProperty name="width" category="detail" tooltip="width-info">100</integerProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">

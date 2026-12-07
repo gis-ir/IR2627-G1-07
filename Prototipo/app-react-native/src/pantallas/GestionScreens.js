@@ -1,7 +1,7 @@
-/* Coordinador y administrador en el móvil: lo urgente durante la Semana Santa en la calle */
+/* Coordinador en el móvil: lo urgente durante la Semana Santa en la calle */
 import React, { useState } from 'react';
 import { View, Text, Pressable, StyleSheet, Alert } from 'react-native';
-import { useAlmacen, fechaLarga, diaCorto, citacion } from '../datos/Almacen';
+import { useAlmacen, fechaLarga, diaCorto, horaLlegada } from '../datos/Almacen';
 import { Pantalla, Cabecera, Tarjeta, Chip, Dato, Boton, SeccionT, MiniFecha, Vacio, Fila, Lista, Telefono, SoloWeb } from '../componentes/UI';
 import { C } from '../tema';
 
@@ -12,7 +12,7 @@ export function HoyScreen({ navigation }) {
   const pub = s.cuadrantes.filter(c => c.estado === 'Publicado').sort((a, b) => api.sol(a).fecha.localeCompare(api.sol(b).fecha));
   const sinConf = pub.reduce((n, c) => n + c.puestos.filter(a => a.acuse === 'Pendiente').length, 0);
   const presup = s.presupuestos.filter(p => p.estado === 'Enviado').length;
-  const capac = s.trabajadores.reduce((n, t) => n + t.capacitaciones.filter(c => c.estado === 'Pendiente').length, 0);
+  const capac = s.trabajadores.reduce((n, t) => n + t.habilidades.filter(c => c.estado === 'Pendiente').length, 0);
   const kpi = (n, txt, destino, alerta) => (
     <Pressable onPress={() => navigation.navigate(destino)} style={[est.kpi, alerta && est.kpiAlerta]} accessibilityRole="button" accessibilityLabel={`${n} ${txt}`}>
       <Text style={[est.kpiN, alerta && { color: '#fff' }]}>{n}</Text><Text style={[est.kpiT, alerta && { color: '#F6D9DD' }]}>{txt}</Text>
@@ -23,11 +23,11 @@ export function HoyScreen({ navigation }) {
         {kpi(bajas, 'Bajas urgentes abiertas', 'Bajas', bajas > 0)}
         {kpi(sinConf, 'Turnos sin confirmar', 'Cuadrantes')}
         {kpi(presup, 'Presupuestos sin respuesta', 'PresupuestosG')}
-        {kpi(capac, 'Capacitaciones por validar', 'Capacitaciones')}
+        {kpi(capac, 'Habilidades por validar', 'Habilidades')}
       </View>
       <SeccionT>Próximos servicios</SeccionT>
       <Lista>{pub.map((c, i) => { const so = api.sol(c); const conf = c.puestos.filter(a => a.acuse === 'Confirmado').length; const baja = c.puestos.some(a => a.acuse === 'Baja');
-        return <Fila key={c.id} ultimo={i === pub.length - 1} izquierda={<MiniFecha {...diaCorto(so.fecha)} />} titulo={api.hermandad(so.hermandad).nombre} detalle={`${citacion(so.horario)} h, ${conf} de ${c.puestos.length} confirmados`} derecha={<Chip estado={baja ? 'Baja' : conf === c.puestos.length ? 'Confirmado' : 'Pendiente'} texto={baja ? 'Baja' : conf === c.puestos.length ? 'Completo' : 'Pendiente'} />} onPress={() => navigation.navigate('Cuadrante', { id: c.id })} />; })}</Lista>
+        return <Fila key={c.id} ultimo={i === pub.length - 1} izquierda={<MiniFecha {...diaCorto(so.fecha)} />} titulo={api.hermandad(so.hermandad).nombre} detalle={`${horaLlegada(so.horario)} h, ${conf} de ${c.puestos.length} confirmados`} derecha={<Chip estado={baja ? 'Baja' : conf === c.puestos.length ? 'Confirmado' : 'Pendiente'} texto={baja ? 'Baja' : conf === c.puestos.length ? 'Completo' : 'Pendiente'} />} onPress={() => navigation.navigate('Cuadrante', { id: c.id })} />; })}</Lista>
       <Boton titulo="Publicar un aviso a la plantilla" onPress={() => navigation.navigate('TablonG')} />
     </Pantalla>
   );
@@ -58,7 +58,7 @@ export function BajaScreen2({ route, navigation }) {
     <Pantalla cabecera={<Cabecera titulo={x.a.puesto} sub={x.h.nombre} onVolver={() => navigation.goBack()} />}>
       <Tarjeta>
         <Dato etiqueta="Día" valor={fechaLarga(x.so.fecha)} />
-        <Dato etiqueta="Citación" valor={`${citacion(x.a.horario)} h, ${x.h.sede}`} />
+        <Dato etiqueta="Llegada" valor={`${horaLlegada(x.a.horario)} h, ${x.h.sede}`} />
         <Dato etiqueta="Baja de" valor={api.trabajador(b.trabajador).nombre} />
         <Dato etiqueta="Motivo" valor={`${b.motivo}${b.explicacion ? `. ${b.explicacion}` : ''}`} ultimo={!b.sustituto} />
         {b.sustituto ? <Dato etiqueta="Cubierta por" valor={api.trabajador(b.sustituto).nombre} ultimo /> : null}
@@ -81,7 +81,7 @@ export function BajaScreen2({ route, navigation }) {
   );
 }
 
-/* Cuadrantes y acuses (CU-016, CU-018) */
+/* Cuadrantes y confirmaciones (CU-016, CU-018) */
 export function CuadrantesScreen({ navigation }) {
   const api = useAlmacen();
   const cs = [...api.s.cuadrantes].sort((a, b) => api.sol(a).fecha.localeCompare(api.sol(b).fecha));
@@ -99,7 +99,7 @@ export function CuadranteScreen({ route, navigation }) {
   const c = api.cuadrante(route.params?.id); const so = api.sol(c); const pub = c.estado === 'Publicado';
   const pend = c.puestos.filter(a => a.acuse === 'Pendiente').length;
   return (
-    <Pantalla cabecera={<Cabecera titulo={api.hermandad(so.hermandad).nombre} sub={`${fechaLarga(so.fecha)}, ${citacion(so.horario)} h`} onVolver={() => navigation.goBack()} />}>
+    <Pantalla cabecera={<Cabecera titulo={api.hermandad(so.hermandad).nombre} sub={`${fechaLarga(so.fecha)}, ${horaLlegada(so.horario)} h`} onVolver={() => navigation.goBack()} />}>
       <Lista>{c.puestos.map((a, i) => { const t = api.trabajador(a.trabajador); const baja = a.acuse === 'Baja';
         return (
           <Fila key={a.id} ultimo={i === c.puestos.length - 1} titulo={a.puesto} detalle={baja ? 'Buscando sustituto' : t ? t.nombre : 'Sin cubrir'} derecha={pub ? <Chip estado={a.acuse} texto={a.acuse === 'Pendiente' ? 'Sin confirmar' : a.acuse} /> : null}>

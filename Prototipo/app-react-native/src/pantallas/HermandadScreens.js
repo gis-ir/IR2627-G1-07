@@ -1,7 +1,7 @@
-/* Hermandades en el móvil: solicitudes, cortejo, presupuestos y nuevas solicitudes */
+/* Hermandades en el móvil: solicitudes, servicio, presupuestos y nuevas solicitudes */
 import React, { useState } from 'react';
 import { View, Text, TextInput, Pressable, Alert } from 'react-native';
-import { useAlmacen, fecha, fechaLarga, diaCorto, citacion, euros } from '../datos/Almacen';
+import { useAlmacen, fecha, fechaLarga, diaCorto, horaLlegada, euros } from '../datos/Almacen';
 import { Pantalla, Cabecera, Boton, SeccionT, MiniFecha, Vacio, Fila, Lista, Hoja, Telefono, est as estUI, Chip } from '../componentes/UI';
 import { C } from '../tema';
 
@@ -13,7 +13,7 @@ export function HermInicioScreen({ navigation }) {
   const sol = api.s.solicitudes.filter(x => x.hermandad === hid && x.estado !== 'Finalizado').sort((a, b) => a.fecha.localeCompare(b.fecha));
   const pend = api.s.presupuestos.filter(p => p.estado === 'Enviado' && api.solicitud(p.solicitud).hermandad === hid);
   const abrir = x => { const p = api.presupuestoDeSolicitud(x.id); const c = p && api.cuadranteDePresupuesto(p.id);
-    if (c && c.estado === 'Publicado') navigation.navigate('Cortejo', { id: c.id }); else if (p) navigation.navigate('Presupuesto', { id: p.id }); };
+    if (c && c.estado === 'Publicado') navigation.navigate('Personal', { id: c.id }); else if (p) navigation.navigate('Presupuesto', { id: p.id }); };
   return (
     <Pantalla cabecera={<Cabecera titulo={h.nombre} sub="Mis solicitudes" />}>
       {pend.length > 0 && <Pressable onPress={() => navigation.navigate('Presupuesto', { id: pend[0].id })} style={{ backgroundColor: C.morado, borderRadius: 14, padding: 16 }} accessibilityRole="button">
@@ -28,21 +28,21 @@ export function HermInicioScreen({ navigation }) {
   );
 }
 
-/* Cuadrante del cortejo e incidencias (CU-028, CU-024) */
-export function CortejoScreen({ route, navigation }) {
+/* Personal del servicio e incidencias (CU-028, CU-024) */
+export function ServicioScreen({ route, navigation }) {
   const api = useAlmacen(); const hid = api.sesion.hermandad;
   const mios = api.s.cuadrantes.filter(c => c.estado === 'Publicado' && api.sol(c).hermandad === hid);
   const [sel, setSel] = useState(route.params?.id);
   const c = mios.find(x => x.id === sel) || mios[0];
   const [inc, setInc] = useState(null);
-  const TIPOS = ['Retraso en la citación', 'Falta de personal', 'Uniformidad incorrecta', 'Comportamiento', 'Otra'];
-  if (!c) return <Pantalla cabecera={<Cabecera titulo="Cortejo" />}><Vacio titulo="Sin cuadrante publicado" texto="Cuando Chamorro publique el cuadrante de un servicio aceptado, veréis aquí el personal asignado." /></Pantalla>;
+  const TIPOS = ['Retraso en la hora de llegada', 'Falta de personal', 'Uniformidad incorrecta', 'Comportamiento', 'Otra'];
+  if (!c) return <Pantalla cabecera={<Cabecera titulo="Servicio" />}><Vacio titulo="Sin cuadrante publicado" texto="Cuando Chamorro publique el cuadrante de un servicio aceptado, veréis aquí el personal asignado." /></Pantalla>;
   const so = api.sol(c); const conf = c.puestos.filter(a => a.acuse === 'Confirmado').length;
   return (
-    <Pantalla cabecera={<Cabecera titulo="Cuadrante del cortejo" sub={`${fechaLarga(so.fecha)}, ${conf} de ${c.puestos.length} confirmados`} onVolver={route.params?.id ? () => navigation.goBack() : undefined} />}>
+    <Pantalla cabecera={<Cabecera titulo="Personal del servicio" sub={`${fechaLarga(so.fecha)}, ${conf} de ${c.puestos.length} confirmados`} onVolver={route.params?.id ? () => navigation.goBack() : undefined} />}>
       {mios.length > 1 && <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>{mios.map(o => <Boton key={o.id} peq tipo={o.id === c.id ? 'pri' : 'sec'} titulo={fecha(api.sol(o).fecha)} onPress={() => setSel(o.id)} />)}</View>}
       <Lista>{c.puestos.map((a, i) => { const t = api.trabajador(a.trabajador); const baja = a.acuse === 'Baja';
-        return <Fila key={a.id} ultimo={i === c.puestos.length - 1} titulo={a.puesto} detalle={`${baja ? 'Buscando sustituto' : t ? t.nombre : 'Por asignar'}, citación ${citacion(a.horario)}`} derecha={<Chip estado={baja ? 'Pendiente' : a.acuse} texto={baja ? 'Sustitución en curso' : a.acuse === 'Pendiente' ? 'Sin confirmar' : a.acuse} />} />; })}</Lista>
+        return <Fila key={a.id} ultimo={i === c.puestos.length - 1} titulo={a.puesto} detalle={`${baja ? 'Buscando sustituto' : t ? t.nombre : 'Por asignar'}, citación ${horaLlegada(a.horario)}`} derecha={<Chip estado={baja ? 'Pendiente' : a.acuse} texto={baja ? 'Sustitución en curso' : a.acuse === 'Pendiente' ? 'Sin confirmar' : a.acuse} />} />; })}</Lista>
       <Boton titulo="Comunicar una incidencia" onPress={() => setInc({ tipo: TIPOS[0], texto: '' })} />
       <Text style={{ textAlign: 'center', color: C.tinta2 }}>Coordinación de Chamorro: <Telefono numero="600 000 000" /></Text>
       <Hoja visible={!!inc} titulo="Comunicar incidencia" onCerrar={() => setInc(null)}>
@@ -76,7 +76,7 @@ export function SolicitarScreen({ navigation }) {
   return (
     <Pantalla cabecera={<Cabecera titulo="Solicitar un servicio" onVolver={() => navigation.goBack()} />}>
       <View>{campo('acto', 'Acto', 'Estación de penitencia, besamanos…')}{campo('fecha', 'Fecha (AAAA-MM-DD)', '2027-04-10')}
-        <View style={{ flexDirection: 'row', gap: 10 }}><View style={{ flex: 1 }}>{campo('inicio', 'Citación', '14:00')}</View><View style={{ flex: 1 }}>{campo('fin', 'Fin', '23:30')}</View></View></View>
+        <View style={{ flexDirection: 'row', gap: 10 }}><View style={{ flex: 1 }}>{campo('inicio', 'Llegada', '14:00')}</View><View style={{ flex: 1 }}>{campo('fin', 'Fin', '23:30')}</View></View></View>
       <SeccionT>Personal que necesitáis</SeccionT>
       <Lista>{funciones.map((f, i) => (
         <Fila key={f.funcion} ultimo={i === funciones.length - 1} titulo={f.funcion} detalle={api.s.descripcionFunciones[f.funcion]}

@@ -2,7 +2,7 @@
 (function () {
   const { esc, chip, fecha, euros } = UI;
   const S = () => DB.s;
-  const R = ['Coordinador', 'Administrador'];
+  const R = ['Coordinador'];
   const nombreT = id => (DB.trabajador(id) || {}).nombre || '';
   const servicioTexto = c => { const p = DB.presupuesto(c.presupuesto); const s = DB.solicitud(p.solicitud); return `${DB.hermandad(s.hermandad).nombre}, ${s.acto.replace('Estación de penitencia, ', '')} ${fecha(s.fecha)}`; };
   const solDe = c => DB.solicitud(DB.presupuesto(c.presupuesto).solicitud);
@@ -17,7 +17,7 @@
       const bajas = s.bajas.filter(b => b.estado === 'Abierta').length;
       const acuses = s.cuadrantes.filter(c => c.estado === 'Publicado').reduce((n, c) => n + c.puestos.filter(a => a.acuse === 'Pendiente').length, 0);
       const presup = s.presupuestos.filter(p => p.estado === 'Enviado').length;
-      const capac = s.trabajadores.reduce((n, t) => n + t.capacitaciones.filter(c => c.estado === 'Pendiente').length, 0);
+      const capac = s.trabajadores.reduce((n, t) => n + t.habilidades.filter(c => c.estado === 'Pendiente').length, 0);
       const faltan = diasHasta('2027-03-21');
       const proximos = s.eventos.filter(e => diasHasta(e.fin) >= 0).sort((a, b) => a.inicio.localeCompare(b.inicio)).slice(0, 6);
       return P.cabecera({
@@ -28,9 +28,9 @@
         <section class="hoy" aria-label="Qué necesita atención">
           <a href="#coord-cuadrantes"><span class="valor">${semana}</span><span class="etiqueta">Servicios en los próximos 7 días</span><span class="accion">Ver cuadrantes</span></a>
           <a href="#coord-bajas" class="${bajas ? 'alerta' : ''}"><span class="valor">${bajas}</span><span class="etiqueta">Bajas urgentes abiertas</span><span class="accion">Cubrir vacante</span></a>
-          <a href="#coord-acuses"><span class="valor">${acuses}</span><span class="etiqueta">Turnos sin confirmar</span><span class="accion">Enviar recordatorio</span></a>
+          <a href="#coord-confirmaciones"><span class="valor">${acuses}</span><span class="etiqueta">Turnos sin confirmar</span><span class="accion">Enviar recordatorio</span></a>
           <a href="#coord-presupuestos"><span class="valor">${presup}</span><span class="etiqueta">Presupuestos sin respuesta</span><span class="accion">Ver presupuestos</span></a>
-          <a href="#coord-capacitaciones"><span class="valor">${capac}</span><span class="etiqueta">Capacitaciones por validar</span><span class="accion">Revisar</span></a>
+          <a href="#coord-habilidades"><span class="valor">${capac}</span><span class="etiqueta">Habilidades por validar</span><span class="accion">Revisar</span></a>
         </section>
         <div class="rejilla-2">
           <section class="bloque"><div class="bloque-cab"><h2>Próximos eventos</h2><a class="btn btn-txt btn-peq" href="#coord-eventos">Todos los eventos</a></div>
@@ -64,7 +64,7 @@
             <div class="campo"><label for="ev4">Primer día</label><input id="ev4" name="inicio" type="date" value="2027-03-24"></div>
             <div class="campo"><label for="ev5">Último día</label><input id="ev5" name="fin" type="date" value="2027-03-24"></div>
             <div class="campo ancho"><label for="ev6">Horario aproximado</label><input id="ev6" name="franja" placeholder="15:00 – 00:30"></div>
-            <div class="campo ancho"><label for="ev7">Notas</label><textarea id="ev7" name="notas" placeholder="Lugar de citación, uniformidad…"></textarea></div>
+            <div class="campo ancho"><label for="ev7">Notas</label><textarea id="ev7" name="notas" placeholder="Lugar de encuentro, uniformidad…"></textarea></div>
             <div class="ancho" style="display:flex;justify-content:flex-end"><button class="btn btn-pri" type="submit">Guardar evento</button></div>
           </form></section></div></div>`;
     }
@@ -96,7 +96,7 @@
       const sinCuadrante = s.presupuestos.filter(p => p.estado === 'Aceptado' && !DB.cuadranteDePresupuesto(p.id));
       return P.cabecera({ titulo: 'Cuadrantes', sub: 'Asignación de personal a cada servicio con presupuesto aceptado.' }) + pestanasCuadrante('v') + `<div class="cuerpo" style="padding-top:0">
         ${sinCuadrante.length ? `<div class="nota">${sinCuadrante.length} servicio${sinCuadrante.length > 1 ? 's' : ''} con presupuesto aceptado sin cuadrante. <a href="#coord-generar">Generar cuadrante</a></div>` : ''}
-        <section class="bloque"><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Servicio</th><th>Fecha</th><th>Cubiertos</th><th>Acuses</th><th>Estado</th><th></th></tr></thead><tbody>
+        <section class="bloque"><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Servicio</th><th>Fecha</th><th>Cubiertos</th><th>Confirmaciones</th><th>Estado</th><th></th></tr></thead><tbody>
         ${cs.map(c => { const so = solDe(c); const cub = c.puestos.filter(a => a.trabajador && a.acuse !== 'Baja').length; const conf = c.puestos.filter(a => a.acuse === 'Confirmado').length;
           return `<tr class="clicable" data-ir="coord-generar-${c.id}"><td><b>${esc(DB.hermandad(so.hermandad).nombre)}</b><div class="tenue">${esc(so.acto)}</div></td><td class="num">${fecha(so.fecha)}<div class="tenue">${esc(so.horario)}</div></td>
             <td class="num ${cub < c.puestos.length || !c.puestos.length ? 'texto-urgente' : ''}">${cub}/${c.puestos.length}</td><td class="num">${c.estado === 'Publicado' ? `${conf}/${c.puestos.length}` : '—'}</td><td>${chip(c.estado)}</td>
@@ -123,11 +123,11 @@
         <section class="bloque"><div class="bloque-cuerpo" style="display:flex;flex-direction:column;gap:14px">
           <div class="campo" style="max-width:560px"><label for="gsel">Servicio (presupuesto aceptado)</label>
             <select id="gsel" data-cambio="elegir-cuadrante">${opciones.map(o => `<option value="${o.id}" ${o.id === c.id ? 'selected' : ''}>${esc(servicioTexto(o))}${o.estado === 'Publicado' ? ' (publicado)' : ''}</option>`).join('')}</select></div>
-          <p>Puestos solicitados: ${so.funciones.map(f => `<b>${f.cantidad}</b> ${esc(f.funcion.toLowerCase())}`).join(', ')}. Citación ${esc(so.horario)}.</p>
+          <p>Puestos solicitados: ${so.funciones.map(f => `<b>${f.cantidad}</b> ${esc(f.funcion.toLowerCase())}`).join(', ')}. Llegada ${esc(so.horario)}.</p>
           ${publicado ? '' : `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" data-act="proponer" data-id="${c.id}">Generar propuesta automática</button><button class="btn" data-act="validar" data-id="${c.id}">Validar solapes</button></div>`}
         </div></section>
         <section class="bloque">
-          ${c.puestos.length ? `<div class="tabla-scroll"><table class="tabla"><thead><tr><th>Puesto</th><th>Horario</th><th>Trabajador</th><th>Validación</th>${publicado ? '<th>Acuse</th>' : ''}</tr></thead><tbody>
+          ${c.puestos.length ? `<div class="tabla-scroll"><table class="tabla"><thead><tr><th>Puesto</th><th>Horario</th><th>Trabajador</th><th>Validación</th>${publicado ? '<th>Confirmación</th>' : ''}</tr></thead><tbody>
           ${c.puestos.map(a => { const pr = problemas[a.id];
             return `<tr class="${pr ? 'fila-urgente' : ''}"><td><b>${esc(a.puesto)}</b></td><td class="num">${esc(a.horario)}</td>
             <td>${publicado ? (a.trabajador ? esc(nombreT(a.trabajador)) : '<span class="texto-urgente">Sin cubrir</span>') : `<select class="input" style="max-width:220px" data-cambio="asignar" data-c="${c.id}" data-a="${a.id}"><option value="">Sin cubrir</option>${habilitados(a.funcion).map(t => `<option value="${t.id}" ${t.id === a.trabajador ? 'selected' : ''}>${esc(t.nombre)}</option>`).join('')}</select>`}</td>
@@ -161,15 +161,15 @@
   /* Exportar cuadrante (CU-009) — pantalla nueva */
   P.cuadranteCSV = (c, contacto) => {
     const so = solDe(c);
-    const filas = [['Hermandad', 'Acto', 'Fecha', 'Puesto', 'Horario', 'Trabajador', ...(contacto ? ['Teléfono'] : []), 'Acuse']];
+    const filas = [['Hermandad', 'Acto', 'Fecha', 'Puesto', 'Horario', 'Trabajador', ...(contacto ? ['Teléfono'] : []), 'Confirmación']];
     c.puestos.forEach(a => { const t = DB.trabajador(a.trabajador); filas.push([DB.hermandad(so.hermandad).nombre, so.acto, fecha(so.fecha), a.puesto, a.horario, t ? t.nombre : 'Sin cubrir', ...(contacto ? [t ? t.telefono : ''] : []), a.acuse]); });
     return filas.map(f => f.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
   };
   P.cuadranteDoc = (c, contacto) => {
     const so = solDe(c); const h = DB.hermandad(so.hermandad);
     return `<div class="doc-pdf"><div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--oro);padding-bottom:10px;margin-bottom:12px"><div><div class="titulo-serif" style="font-size:22px">Cuadrante de servicio</div><div class="tenue">${esc(h.nombre)}, ${esc(so.acto)}</div></div><div style="text-align:right">${P.CIRIO(26)}<div class="tenue">Chamorro Servicios Cofrades</div></div></div>
-      <p style="margin-bottom:10px">${UI.fechaLarga(so.fecha)}, citación ${esc(so.horario)} en ${esc(h.sede)}</p>
-      <table class="tabla"><thead><tr><th>Puesto</th><th>Trabajador</th>${contacto ? '<th>Teléfono</th>' : ''}<th>Acuse</th></tr></thead><tbody>${c.puestos.map(a => { const t = DB.trabajador(a.trabajador); return `<tr><td>${esc(a.puesto)}</td><td>${esc(t ? t.nombre : 'Sin cubrir')}</td>${contacto ? `<td>${esc(t ? t.telefono : '')}</td>` : ''}<td>${esc(a.acuse)}</td></tr>`; }).join('')}</tbody></table></div>`;
+      <p style="margin-bottom:10px">${UI.fechaLarga(so.fecha)}, horario ${esc(so.horario)} en ${esc(h.sede)}</p>
+      <table class="tabla"><thead><tr><th>Puesto</th><th>Trabajador</th>${contacto ? '<th>Teléfono</th>' : ''}<th>Confirmación</th></tr></thead><tbody>${c.puestos.map(a => { const t = DB.trabajador(a.trabajador); return `<tr><td>${esc(a.puesto)}</td><td>${esc(t ? t.nombre : 'Sin cubrir')}</td>${contacto ? `<td>${esc(t ? t.telefono : '')}</td>` : ''}<td>${esc(a.acuse)}</td></tr>`; }).join('')}</tbody></table></div>`;
   };
   P.accion('exportar-cuadrante', b => {
     const c = DB.cuadrante(b.dataset.id);
@@ -202,13 +202,13 @@
         const c = DB.cuadrante(b.cuadrante); const a = c.puestos.find(x => x.id === b.puesto); const so = solDe(c); const h = DB.hermandad(so.hermandad);
         const cands = DB.candidatos(c, a);
         const oferta = tid => b.ofertas.find(o => o.trabajador === tid);
-        detalle = `<section class="bloque"><div class="bloque-cab"><div><h2>${esc(a.puesto)}, ${esc(h.nombre)}</h2><span class="tenue">${UI.fechaLarga(so.fecha)}, citación ${esc(so.horario)} en ${esc(h.sede)}</span></div>${chip(b.estado)}</div>
+        detalle = `<section class="bloque"><div class="bloque-cab"><div><h2>${esc(a.puesto)}, ${esc(h.nombre)}</h2><span class="tenue">${UI.fechaLarga(so.fecha)}, horario ${esc(so.horario)} en ${esc(h.sede)}</span></div>${chip(b.estado)}</div>
           <div class="bloque-cuerpo"><dl class="datos"><dt>Baja de</dt><dd>${esc(nombreT(b.trabajador))}</dd><dt>Motivo</dt><dd>${esc(b.motivo)}${b.explicacion ? `. ${esc(b.explicacion)}` : ''}</dd><dt>Comunicada</dt><dd class="num">${fecha(b.fecha)} a las ${UI.hora(b.fecha)}</dd>${b.sustituto ? `<dt>Cubierta por</dt><dd class="texto-ok">${esc(nombreT(b.sustituto))}</dd>` : ''}</dl></div></section>
           ${b.estado === 'Abierta' ? `<section class="bloque"><div class="bloque-cab"><div><h2>Candidatos propuestos</h2><span class="tenue">Habilitados para ${esc(a.funcion.toLowerCase())}, ordenados por disponibilidad y cercanía</span></div></div>
           ${cands.length ? `<div class="tabla-scroll"><table class="tabla tabla-compacta"><thead><tr><th><span class="sr">Elegir</span></th><th>Trabajador</th><th>Disponible ese día</th><th class="der">Distancia</th><th class="der">Prioridad</th><th>Oferta</th><th></th></tr></thead><tbody>
           ${cands.map(x => { const o = oferta(x.t.id); return `<tr><td><input type="checkbox" class="sel-cand" value="${x.t.id}" aria-label="Elegir a ${esc(x.t.nombre)}" ${o && o.estado !== 'Rechazada' ? 'disabled' : ''}></td><td class="nw"><b>${esc(x.t.nombre)}</b><div class="tenue">${esc(x.t.zona)}</div></td><td>${x.disp ? '<span class="texto-ok">Sí</span>' : '<span class="muted">No declarada</span>'}</td><td class="der num">${x.km.toFixed(1)} km</td><td class="der num">${x.puntos}</td><td class="nw">${o ? chip(o.estado) + `<div class="tenue">caduca ${UI.hora(o.caduca)}</div>` : '<span class="tenue">Sin enviar</span>'}</td>
             <td class="acciones-celda"><button class="btn btn-txt btn-peq" data-act="sustituir" data-b="${b.id}" data-t="${x.t.id}">Asignar</button></td></tr>`; }).join('')}</tbody></table></div>
-          <div class="bloque-pie"><span class="resumen">La alerta llega como notificación push y caduca a las 12 horas.</span><button class="btn" data-act="alerta" data-b="${b.id}" data-todos="1">Enviar a todos</button><button class="btn btn-urg" data-act="alerta" data-b="${b.id}">Enviar alerta a los elegidos</button></div>`
+          <div class="bloque-pie"><span class="resumen">La alerta llega como aviso en el móvil y caduca a las 12 horas.</span><button class="btn" data-act="alerta" data-b="${b.id}" data-todos="1">Enviar a todos</button><button class="btn btn-urg" data-act="alerta" data-b="${b.id}">Enviar alerta a los elegidos</button></div>`
           : P.vacia('Sin candidatos', 'No hay trabajadores habilitados libres ese día. Puedes publicar un aviso en el tablón.', '<a class="btn" href="#coord-tablon">Publicar aviso</a>')}</section>` : ''}`;
       }
       return P.cabecera({ titulo: 'Bajas urgentes', sub: 'Cobertura de vacantes de última hora.' }) + `<div class="cuerpo"><div class="rejilla-2" style="grid-template-columns:minmax(0,320px) minmax(0,1fr)">
@@ -230,9 +230,9 @@
     ids.forEach(id => {
       b.ofertas = b.ofertas.filter(o => o.trabajador !== id);
       b.ofertas.push({ trabajador: id, estado: 'Enviada', enviada: env, caduca });
-      DB.notificar(id, 'Cobertura urgente', `Se busca ${a.funcion.toLowerCase()} para la ${DB.hermandad(so.hermandad).nombre} el ${UI.fechaLarga(so.fecha)}.`, 'urgente', b.id);
+      DB.notificar(id, 'Sustitución urgente', `Se busca ${a.funcion.toLowerCase()} para la ${DB.hermandad(so.hermandad).nombre} el ${UI.fechaLarga(so.fecha)}.`, 'urgente', b.id);
     });
-    DB.auditar('Enviar alerta de cobertura', `${a.puesto} (${ids.length} candidatos)`); DB.guardar();
+    DB.auditar('Enviar aviso de sustitución', `${a.puesto} (${ids.length} candidatos)`); DB.guardar();
     UI.toast(`Alerta enviada a ${ids.length} candidato${ids.length > 1 ? 's' : ''}`); P.pintar();
   });
   P.cubrirBaja = (b, tid, quien) => DB.cubrirBaja(b, tid, quien || P.sesion().nombre);
@@ -242,33 +242,33 @@
       acciones: [{ texto: 'Volver' }, { texto: 'Registrar sustitución', clase: 'btn-pri', fn: () => { P.cubrirBaja(b, t.id); DB.guardar(); UI.toast('Sustitución registrada y cuadrante actualizado'); P.pintar(); } }] });
   });
 
-  /* ================= Acuses de turno (MOCK-011, CU-018) ================= */
-  P.ruta('coord-acuses', {
-    roles: R, nav: 'coord-acuses', titulo: 'Acuses de turno',
+  /* ================= Confirmaciones de turno (MOCK-011, CU-018) ================= */
+  P.ruta('coord-confirmaciones', {
+    roles: R, nav: 'coord-confirmaciones', titulo: 'Confirmaciones de turno',
     render() {
       const pubs = S().cuadrantes.filter(c => c.estado === 'Publicado');
       const c = DB.cuadrante(P.param) || pubs.find(x => x.puestos.some(a => a.acuse === 'Pendiente')) || pubs[0];
-      if (!c) return P.cabecera({ titulo: 'Acuses de turno' }) + `<div class="cuerpo">${P.vacia('Sin cuadrantes publicados', 'Publica un cuadrante para seguir quién ha confirmado su turno.')}</div>`;
+      if (!c) return P.cabecera({ titulo: 'Confirmaciones de turno' }) + `<div class="cuerpo">${P.vacia('Sin cuadrantes publicados', 'Publica un cuadrante para seguir quién ha confirmado su turno.')}</div>`;
       const pend = c.puestos.filter(a => a.acuse === 'Pendiente');
       const conf = c.puestos.filter(a => a.acuse === 'Confirmado').length;
       const vence = diasHasta(c.plazoAcuse);
-      return P.cabecera({ titulo: 'Acuses de turno', sub: 'Quién ha confirmado la recepción de su turno y quién no.' }) + `<div class="cuerpo">
-        <div class="filtros"><select data-cambio="elegir-acuses" aria-label="Cuadrante">${pubs.map(o => `<option value="${o.id}" ${o.id === c.id ? 'selected' : ''}>${esc(servicioTexto(o))}</option>`).join('')}</select></div>
+      return P.cabecera({ titulo: 'Confirmaciones de turno', sub: 'Quién ha confirmado la recepción de su turno y quién no.' }) + `<div class="cuerpo">
+        <div class="filtros"><select data-cambio="elegir-confirmaciones" aria-label="Cuadrante">${pubs.map(o => `<option value="${o.id}" ${o.id === c.id ? 'selected' : ''}>${esc(servicioTexto(o))}</option>`).join('')}</select></div>
         <section class="bloque"><div class="bloque-cab"><div><h2>${conf} de ${c.puestos.length} confirmados</h2><span class="tenue">Plazo para confirmar: ${fecha(c.plazoAcuse)}${vence >= 0 ? ` (quedan ${vence} día${vence !== 1 ? 's' : ''})` : ' (vencido)'}</span></div>
           <div style="min-width:200px"><div class="barra ${conf < c.puestos.length ? 'aviso' : ''}"><i style="width:${c.puestos.length ? conf / c.puestos.length * 100 : 0}%"></i></div></div></div>
-          <div class="tabla-scroll"><table class="tabla"><thead><tr><th>Puesto</th><th>Trabajador</th><th>Teléfono</th><th>Acuse</th><th></th></tr></thead><tbody>
+          <div class="tabla-scroll"><table class="tabla"><thead><tr><th>Puesto</th><th>Trabajador</th><th>Teléfono</th><th>Confirmación</th><th></th></tr></thead><tbody>
           ${c.puestos.map(a => { const t = DB.trabajador(a.trabajador); return `<tr><td>${esc(a.puesto)}</td><td><b>${esc(t ? t.nombre : 'Sin cubrir')}</b></td><td class="num">${esc(t ? t.telefono : '')}</td><td>${chip(a.acuse)}${a.recordado ? `<div class="tenue">Recordado ${UI.hora(a.recordado)}</div>` : ''}</td>
             <td class="acciones-celda">${a.acuse === 'Pendiente' ? `<button class="btn btn-peq" data-act="recordar" data-c="${c.id}" data-a="${a.id}">Recordar</button>` : a.acuse === 'Baja' ? `<a class="btn btn-txt btn-peq" href="#coord-bajas">Ver baja</a>` : ''}</td></tr>`; }).join('')}
           </tbody></table></div>
           <div class="bloque-pie"><span class="resumen">${pend.length} pendiente${pend.length !== 1 ? 's' : ''}</span><button class="btn btn-pri" data-act="recordar" data-c="${c.id}" ${pend.length ? '' : 'disabled'}>Recordar a todos los pendientes</button></div></section></div>`;
     }
   });
-  P.accion('elegir-acuses', el => P.ir('coord-acuses-' + el.value));
+  P.accion('elegir-confirmaciones', el => P.ir('coord-confirmaciones-' + el.value));
   P.accion('recordar', b => {
     const c = DB.cuadrante(b.dataset.c); const so = solDe(c);
     const lista = b.dataset.a ? c.puestos.filter(a => a.id === b.dataset.a) : c.puestos.filter(a => a.acuse === 'Pendiente');
     lista.forEach(a => { a.recordado = DB.ahora(); DB.notificar(a.trabajador, 'Confirma tu turno', `Aún no has confirmado tu turno con la ${DB.hermandad(so.hermandad).nombre} del ${UI.fechaLarga(so.fecha)}.`, 'turno', a.id); });
-    DB.auditar('Enviar recordatorio de acuse', `${servicioTexto(c)} (${lista.length})`); DB.guardar();
+    DB.auditar('Enviar recordatorio de confirmación', `${servicioTexto(c)} (${lista.length})`); DB.guardar();
     UI.toast(`Recordatorio enviado a ${lista.length} trabajador${lista.length !== 1 ? 'es' : ''}`); P.pintar();
   });
 
@@ -285,11 +285,11 @@
             <div class="campo"><span class="etq">Destinatarios</span><div style="display:flex;flex-wrap:wrap;gap:8px 16px">
               <label class="check"><input type="checkbox" name="dest" value="Todos" checked> Toda la plantilla</label>
               ${DB.FUNCIONES.map(f => `<label class="check"><input type="checkbox" name="dest" value="${f}"> ${f}</label>`).join('')}</div></div>
-            <label class="check"><input type="checkbox" name="push" checked> Enviar también como notificación push</label>
+            <label class="check"><input type="checkbox" name="push" checked> Enviar también como aviso en el móvil</label>
             <div style="display:flex;justify-content:flex-end"><button class="btn btn-pri" type="submit">Publicar aviso</button></div>
           </form></section>
         <section class="bloque"><div class="bloque-cab"><h2>Avisos publicados</h2><span class="tenue">${s.avisos.length}</span></div>
-          <ul class="aviso-lista">${s.avisos.map(v => `<li><b>${esc(v.titulo)}</b><p class="muted" style="margin:4px 0">${esc(v.texto)}</p><span class="tenue">${fecha(v.fecha)} ${UI.hora(v.fecha)}, para ${esc(v.destinatarios.join(', ').toLowerCase())}${v.push ? ', con push' : ''}. Leído por ${v.leidos.length} de ${activos}.</span></li>`).join('')}</ul></section>
+          <ul class="aviso-lista">${s.avisos.map(v => `<li><b>${esc(v.titulo)}</b><p class="muted" style="margin:4px 0">${esc(v.texto)}</p><span class="tenue">${fecha(v.fecha)} ${UI.hora(v.fecha)}, para ${esc(v.destinatarios.join(', ').toLowerCase())}${v.push ? ', también en el móvil' : ''}. Leído por ${v.leidos.length} de ${activos}.</span></li>`).join('')}</ul></section>
       </div></div>`;
     }
   });
@@ -302,7 +302,7 @@
     if (!ok) return;
     const destinatarios = dest.includes('Todos') ? ['Todos'] : dest;
     S().avisos.unshift({ id: DB.id('v'), titulo: d.titulo.trim(), texto: d.texto.trim(), destinatarios, fecha: DB.ahora(), autor: P.sesion().nombre, push: !!d.push, leidos: [] });
-    S().trabajadores.filter(t => !t.baja && (destinatarios.includes('Todos') || t.capacitaciones.some(c => c.estado === 'Aprobada' && destinatarios.includes(c.rol))))
+    S().trabajadores.filter(t => !t.baja && (destinatarios.includes('Todos') || t.habilidades.some(c => c.estado === 'Aprobada' && destinatarios.includes(c.rol))))
       .forEach(t => DB.notificar(t.id, 'Nuevo aviso', d.titulo.trim(), 'aviso'));
     DB.auditar('Publicar aviso', d.titulo.trim()); DB.guardar();
     UI.toast('Aviso publicado'); P.pintar();
@@ -423,7 +423,7 @@
   let filtroT = { q: '', rol: '', dia: '2027-03-22' };
   const DIAS_SS = ['2027-03-21', '2027-03-22', '2027-03-23', '2027-03-24', '2027-03-25', '2027-03-26'];
   const NOMBRES_DIA = { '2027-03-21': 'Domingo de Ramos', '2027-03-22': 'Lunes Santo', '2027-03-23': 'Martes Santo', '2027-03-24': 'Miércoles Santo', '2027-03-25': 'Jueves Santo', '2027-03-26': 'Madrugá y Viernes' };
-  const pestanasPersonal = a => `<nav class="pestanas"><a href="#coord-personal" class="${a === 'c' ? 'activo' : ''}">Catálogo</a><a href="#coord-disponibilidad" class="${a === 'd' ? 'activo' : ''}">Matriz de disponibilidad</a></nav>`;
+  const pestanasPersonal = a => `<nav class="pestanas"><a href="#coord-personal" class="${a === 'c' ? 'activo' : ''}">Catálogo</a><a href="#coord-disponibilidad" class="${a === 'd' ? 'activo' : ''}">Cuadro de disponibilidad</a></nav>`;
   P.ruta('coord-personal', {
     roles: R, nav: 'coord-personal', titulo: 'Personal',
     render() {
@@ -431,11 +431,11 @@
         .sort((a, b) => (a.baja ? 1 : 0) - (b.baja ? 1 : 0) || a.nombre.localeCompare(b.nombre));
       return P.cabecera({ titulo: 'Personal', sub: `${S().trabajadores.filter(t => !t.baja).length} trabajadores en activo.`, acciones: `<button class="btn btn-pri" data-act="alta-trabajador">+ Dar de alta</button>` }) + pestanasPersonal('c') + `<div class="cuerpo" style="padding-top:0">
         <div class="filtros"><input class="input buscar" type="search" placeholder="Buscar por nombre" value="${esc(filtroT.q)}" data-cambio="filtro-t" data-k="q" aria-label="Buscar">
-          <select data-cambio="filtro-t" data-k="rol" aria-label="Capacitación"><option value="">Cualquier capacitación</option>${DB.FUNCIONES.map(f => `<option ${filtroT.rol === f ? 'selected' : ''}>${f}</option>`).join('')}</select>
+          <select data-cambio="filtro-t" data-k="rol" aria-label="Habilidad"><option value="">Cualquier habilidad</option>${DB.FUNCIONES.map(f => `<option ${filtroT.rol === f ? 'selected' : ''}>${f}</option>`).join('')}</select>
           <select data-cambio="filtro-t" data-k="dia" aria-label="Día">${DIAS_SS.map(d => `<option value="${d}" ${filtroT.dia === d ? 'selected' : ''}>Disponibilidad: ${NOMBRES_DIA[d]}</option>`).join('')}</select></div>
-        <section class="bloque"><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Trabajador</th><th>Capacitaciones</th><th>Talla</th><th>Zona</th><th>${NOMBRES_DIA[filtroT.dia]}</th><th></th></tr></thead><tbody>
+        <section class="bloque"><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Trabajador</th><th>Habilidades</th><th>Talla</th><th>Zona</th><th>${NOMBRES_DIA[filtroT.dia]}</th><th></th></tr></thead><tbody>
         ${lista.map(t => { const d = t.disponibilidad[filtroT.dia] || []; return `<tr class="clicable" data-ir="coord-ficha-${t.id}"><td><b>${esc(t.nombre)}</b>${t.baja ? ' ' + chip('Baja', 'De baja') : ''}<div class="tenue num">${esc(t.telefono)}</div></td>
-          <td>${t.capacitaciones.filter(c => c.estado === 'Aprobada').map(c => esc(c.rol)).join(', ')}${t.capacitaciones.some(c => c.estado === 'Pendiente') ? ' ' + chip('Pendiente', '1 pendiente') : ''}</td><td>${esc(t.talla)}</td><td>${esc(t.zona)}</td>
+          <td>${t.habilidades.filter(c => c.estado === 'Aprobada').map(c => esc(c.rol)).join(', ')}${t.habilidades.some(c => c.estado === 'Pendiente') ? ' ' + chip('Pendiente', '1 pendiente') : ''}</td><td>${esc(t.talla)}</td><td>${esc(t.zona)}</td>
           <td>${d.length ? `<span class="texto-ok">${d.join(', ')}</span>` : '<span class="tenue">No disponible</span>'}</td><td class="acciones-celda"><a class="btn btn-peq" href="#coord-ficha-${t.id}">Ver ficha</a></td></tr>`; }).join('')}
         </tbody></table></div></section></div>`;
     }
@@ -443,7 +443,7 @@
   P.accion('filtro-t', el => { filtroT[el.dataset.k] = el.value; P.pintar(); });
 
   P.ruta('coord-disponibilidad', {
-    roles: R, nav: 'coord-personal', titulo: 'Matriz de disponibilidad',
+    roles: R, nav: 'coord-personal', titulo: 'Cuadro de disponibilidad',
     render() {
       const ts = S().trabajadores.filter(t => !t.baja);
       const celda = (t, d) => { const f = t.disponibilidad[d] || []; return `<td style="text-align:center">${['mañana', 'tarde', 'noche'].map(x => `<span title="${x}" style="display:inline-block;width:14px;height:14px;margin:0 1px;border-radius:3px;background:${f.includes(x) ? 'var(--romero)' : '#E8E5EB'}"></span>`).join('')}</td>`; };
@@ -462,8 +462,8 @@
         acciones: t.baja ? '' : `<button class="btn" data-act="editar-trabajador" data-id="${t.id}">Editar ficha</button><button class="btn btn-txt" data-act="baja-trabajador" data-id="${t.id}" style="color:var(--burdeos)">Dar de baja</button>` }) + `<div class="cuerpo"><div class="rejilla-2-igual">
         <section class="bloque"><div class="bloque-cab"><h2>Datos de contacto</h2></div><div class="bloque-cuerpo"><dl class="datos">
           <dt>Teléfono</dt><dd class="num">${esc(t.telefono)}</dd><dt>Correo</dt><dd>${esc(t.correo)}</dd><dt>Zona</dt><dd>${esc(t.zona)}</dd><dt>Talla de uniforme</dt><dd>${esc(t.talla)}</dd><dt>Calzado</dt><dd>${esc(t.calzado)}</dd></dl></div></section>
-        <section class="bloque"><div class="bloque-cab"><h2>Capacitaciones</h2></div><table class="tabla"><tbody>
-          ${t.capacitaciones.map(c => `<tr class="${c.estado === 'Rechazada' ? 'fila-urgente' : ''}"><td><b>${esc(c.rol)}</b></td><td>${chip(c.estado)}</td><td class="tenue">${c.por ? `Resuelta por ${esc(c.por)}` : esc(c.experiencia || '')}${c.motivo ? `. ${esc(c.motivo)}` : ''}</td></tr>`).join('')}</tbody></table></section>
+        <section class="bloque"><div class="bloque-cab"><h2>Habilidades</h2></div><table class="tabla"><tbody>
+          ${t.habilidades.map(c => `<tr class="${c.estado === 'Rechazada' ? 'fila-urgente' : ''}"><td><b>${esc(c.rol)}</b></td><td>${chip(c.estado)}</td><td class="tenue">${c.por ? `Resuelta por ${esc(c.por)}` : esc(c.experiencia || '')}${c.motivo ? `. ${esc(c.motivo)}` : ''}</td></tr>`).join('')}</tbody></table></section>
         <section class="bloque"><div class="bloque-cab"><h2>Disponibilidad declarada</h2></div><div class="bloque-cuerpo"><div class="disp"><span></span><span class="h" style="text-align:center">Mañana</span><span class="h" style="text-align:center">Tarde</span><span class="h" style="text-align:center">Noche</span>
           ${DIAS_SS.map(d => `<span class="h">${NOMBRES_DIA[d]}</span>${['mañana', 'tarde', 'noche'].map(f => `<span class="c ${(t.disponibilidad[d] || []).includes(f) ? 'si' : ''}">${(t.disponibilidad[d] || []).includes(f) ? 'Sí' : '—'}</span>`).join('')}`).join('')}</div></div></section>
         <section class="bloque"><div class="bloque-cab"><h2>Próximos turnos</h2></div>${turnos.length ? `<ul class="agenda">${turnos.map(x => { const d = UI.diaCorto(x.solicitud.fecha); return `<li><div class="dia"><b>${d.dia}</b><span>${d.mes}</span></div><div><b>${esc(x.asignacion.puesto)}</b><div class="tenue">${esc(x.hermandad.nombre)}, ${esc(x.asignacion.horario)}</div></div>${chip(x.asignacion.acuse)}</li>`; }).join('')}</ul>` : P.vacia('Sin turnos', 'No tiene turnos en cuadrantes publicados.')}</section>
@@ -476,12 +476,12 @@
     <div class="campo"><label for="ft3">Correo</label><input id="ft3" name="correo" type="email" value="${esc(t.correo || '')}"></div>
     <div class="campo"><label for="ft4">Zona</label><select id="ft4" name="zona">${['Triana', 'Los Remedios', 'Centro', 'Macarena', 'Nervión', 'Cerro del Águila'].map(z => `<option ${t.zona === z ? 'selected' : ''}>${z}</option>`).join('')}</select></div>
     <div class="campo"><label for="ft5">Talla</label><select id="ft5" name="talla">${['XS', 'S', 'M', 'L', 'XL', 'XXL'].map(z => `<option ${t.talla === z ? 'selected' : ''}>${z}</option>`).join('')}</select></div>
-    ${t.id ? '' : `<div class="campo ancho"><span class="etq">Capacitaciones iniciales</span><div style="display:flex;flex-wrap:wrap;gap:6px 14px">${DB.FUNCIONES.map(f => `<label class="check"><input type="checkbox" name="cap" value="${f}"> ${f}</label>`).join('')}</div></div>`}</div>`;
+    ${t.id ? '' : `<div class="campo ancho"><span class="etq">Habilidades iniciales</span><div style="display:flex;flex-wrap:wrap;gap:6px 14px">${DB.FUNCIONES.map(f => `<label class="check"><input type="checkbox" name="cap" value="${f}"> ${f}</label>`).join('')}</div></div>`}</div>`;
   const leerTrabajador = m => { const g = n => m.querySelector(`[name=${n}]`).value.trim(); return { nombre: g('nombre'), telefono: g('telefono'), correo: g('correo'), zona: g('zona'), talla: g('talla') }; };
   P.accion('alta-trabajador', () => UI.modal({ titulo: 'Dar de alta a un trabajador', ancho: 600, cuerpo: formTrabajador(),
     acciones: [{ texto: 'Cancelar' }, { texto: 'Dar de alta', clase: 'btn-pri', fn: m => {
       const d = leerTrabajador(m); if (!d.nombre || !d.telefono) { UI.toast('Nombre y teléfono son obligatorios', 'urg'); return false; }
-      const t = { id: DB.id('t'), ...d, calzado: 42, alta: S().hoy, capacitaciones: [...m.querySelectorAll('[name=cap]:checked')].map(i => ({ rol: i.value, estado: 'Aprobada', por: P.sesion().nombre })), disponibilidad: {} };
+      const t = { id: DB.id('t'), ...d, calzado: 42, alta: S().hoy, habilidades: [...m.querySelectorAll('[name=cap]:checked')].map(i => ({ rol: i.value, estado: 'Aprobada', por: P.sesion().nombre })), disponibilidad: {} };
       S().trabajadores.push(t); S().usuarios.push({ id: DB.id('u'), nombre: t.nombre, correo: t.correo, rol: 'Trabajador', trabajador: t.id, activo: true, clave: 'demo' });
       DB.auditar('Dar de alta trabajador', t.nombre); DB.guardar(); UI.toast(`${t.nombre} dado de alta`); P.ir('coord-ficha-' + t.id); } }] }));
   P.accion('editar-trabajador', b => { const t = DB.trabajador(b.dataset.id); UI.modal({ titulo: 'Editar ficha', ancho: 600, cuerpo: formTrabajador(t),
@@ -489,26 +489,26 @@
   P.accion('baja-trabajador', b => { const t = DB.trabajador(b.dataset.id); UI.modal({ titulo: `Dar de baja a ${t.nombre}`, cuerpo: '<p>Dejará de aparecer como candidato en cuadrantes y sustituciones. Su historial se conserva.</p>',
     acciones: [{ texto: 'Cancelar' }, { texto: 'Dar de baja', clase: 'btn-urg', fn: () => { t.baja = true; DB.auditar('Dar de baja trabajador', t.nombre); DB.guardar(); UI.toast(`${t.nombre} dado de baja`); P.pintar(); } }] }); });
 
-  /* Validar capacitaciones (MOCK-010, CU-002) */
-  P.ruta('coord-capacitaciones', {
-    roles: R, nav: 'coord-capacitaciones', titulo: 'Capacitaciones',
+  /* Validar habilidades (MOCK-010, CU-002) */
+  P.ruta('coord-habilidades', {
+    roles: R, nav: 'coord-habilidades', titulo: 'Habilidades',
     render() {
       const pend = []; const res = [];
-      S().trabajadores.forEach(t => t.capacitaciones.forEach((c, i) => (c.estado === 'Pendiente' ? pend : res).push({ t, c, i })));
-      return P.cabecera({ titulo: 'Validar capacitaciones', sub: 'Solicitudes de los trabajadores para habilitarse en un nuevo puesto.' }) + `<div class="cuerpo">
+      S().trabajadores.forEach(t => t.habilidades.forEach((c, i) => (c.estado === 'Pendiente' ? pend : res).push({ t, c, i })));
+      return P.cabecera({ titulo: 'Validar habilidades', sub: 'Solicitudes de los trabajadores para habilitarse en un nuevo puesto.' }) + `<div class="cuerpo">
         <section class="bloque"><div class="bloque-cab"><h2>Pendientes</h2><span class="tenue">${pend.length}</span></div>
         ${pend.length ? `<div class="tabla-scroll"><table class="tabla"><thead><tr><th>Trabajador</th><th>Puesto solicitado</th><th>Experiencia aportada</th><th></th></tr></thead><tbody>
-          ${pend.map(x => `<tr><td><b>${esc(x.t.nombre)}</b><div class="tenue">${esc(x.t.capacitaciones.filter(c => c.estado === 'Aprobada').map(c => c.rol).join(', '))}</div></td><td>${esc(x.c.rol)}</td><td style="max-width:360px">${esc(x.c.experiencia || '')}</td>
+          ${pend.map(x => `<tr><td><b>${esc(x.t.nombre)}</b><div class="tenue">${esc(x.t.habilidades.filter(c => c.estado === 'Aprobada').map(c => c.rol).join(', '))}</div></td><td>${esc(x.c.rol)}</td><td style="max-width:360px">${esc(x.c.experiencia || '')}</td>
             <td class="acciones-celda"><button class="btn btn-peq" data-act="rechazar-cap" data-t="${x.t.id}" data-i="${x.i}">Rechazar</button> <button class="btn btn-peq btn-ok" data-act="aprobar-cap" data-t="${x.t.id}" data-i="${x.i}">Aprobar</button></td></tr>`).join('')}</tbody></table></div>`
-          : P.vacia('Todo al día', 'No hay solicitudes de capacitación pendientes.')}</section>
+          : P.vacia('Todo al día', 'No hay solicitudes de habilidad pendientes.')}</section>
         <section class="bloque"><div class="bloque-cab"><h2>Resueltas</h2></div><div class="tabla-scroll"><table class="tabla"><tbody>
           ${res.filter(x => x.c.por).slice(0, 12).map(x => `<tr><td>${esc(x.t.nombre)}</td><td>${esc(x.c.rol)}</td><td>${chip(x.c.estado)}</td><td class="tenue">${esc(x.c.por)}${x.c.motivo ? `: ${esc(x.c.motivo)}` : ''}</td></tr>`).join('')}</tbody></table></div></section></div>`;
     }
   });
-  P.accion('aprobar-cap', b => { const t = DB.trabajador(b.dataset.t); const c = t.capacitaciones[+b.dataset.i]; c.estado = 'Aprobada'; c.por = P.sesion().nombre;
-    DB.notificar(t.id, 'Capacitación aprobada', `Ya puedes ser asignado como ${c.rol.toLowerCase()}.`, 'info'); DB.auditar('Aprobar capacitación', `${t.nombre}: ${c.rol}`); DB.guardar(); UI.toast(`${t.nombre} habilitado como ${c.rol.toLowerCase()}`); P.pintar(); });
-  P.accion('rechazar-cap', b => { const t = DB.trabajador(b.dataset.t); const c = t.capacitaciones[+b.dataset.i];
+  P.accion('aprobar-cap', b => { const t = DB.trabajador(b.dataset.t); const c = t.habilidades[+b.dataset.i]; c.estado = 'Aprobada'; c.por = P.sesion().nombre;
+    DB.notificar(t.id, 'Habilidad aprobada', `Ya puedes ser asignado como ${c.rol.toLowerCase()}.`, 'info'); DB.auditar('Aprobar habilidad', `${t.nombre}: ${c.rol}`); DB.guardar(); UI.toast(`${t.nombre} habilitado como ${c.rol.toLowerCase()}`); P.pintar(); });
+  P.accion('rechazar-cap', b => { const t = DB.trabajador(b.dataset.t); const c = t.habilidades[+b.dataset.i];
     UI.modal({ titulo: `Rechazar ${c.rol.toLowerCase()}`, cuerpo: `<p>${esc(t.nombre)} recibirá el motivo en la app.</p><div class="campo"><label for="mr">Motivo</label><input id="mr" placeholder="Sin experiencia acreditada"></div>`,
       acciones: [{ texto: 'Cancelar' }, { texto: 'Rechazar', clase: 'btn-urg', fn: m => { const mot = m.querySelector('#mr').value.trim(); if (!mot) { UI.toast('Indica el motivo', 'urg'); return false; }
-        c.estado = 'Rechazada'; c.por = P.sesion().nombre; c.motivo = mot; DB.notificar(t.id, 'Capacitación rechazada', `${c.rol}: ${mot}`, 'info'); DB.auditar('Rechazar capacitación', `${t.nombre}: ${c.rol}`); DB.guardar(); UI.toast('Solicitud rechazada'); P.pintar(); } }] }); });
+        c.estado = 'Rechazada'; c.por = P.sesion().nombre; c.motivo = mot; DB.notificar(t.id, 'Habilidad rechazada', `${c.rol}: ${mot}`, 'info'); DB.auditar('Rechazar habilidad', `${t.nombre}: ${c.rol}`); DB.guardar(); UI.toast('Solicitud rechazada'); P.pintar(); } }] }); });
 })();

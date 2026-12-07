@@ -11,7 +11,7 @@
     <fileProperty name="file" category="detail" tooltip="file-info"><![CDATA[navegacion_operario.png]]></fileProperty>
     <urlProperty name="url" category="detail"><![CDATA[]]></urlProperty>
     <integerProperty name="width" category="detail" tooltip="width-info">80</integerProperty>
-    <markdownProperty name="description" category="detail"><![CDATA[Flujo de pantallas de la app móvil del trabajador: turnos, detalle del servicio y confirmación, baja, alerta de cobertura urgente, disponibilidad, tablón de avisos y perfil.]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Flujo de pantallas de la app móvil del trabajador: turnos, detalle del servicio y confirmación, baja, aviso de sustitución urgente, disponibilidad, tablón de avisos y perfil.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency">
       <trace target="24Qgovtvraz4" traceType=":Proteus-dependency"/>
       <trace target="o9DpQjmJwn42" traceType=":Proteus-dependency"/>

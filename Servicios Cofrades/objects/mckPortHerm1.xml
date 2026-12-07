@@ -13,7 +13,7 @@
       <trace target="4rUALYcRDsQ3" traceType=":Proteus-author"/>
     </traceProperty>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
-    <markdownProperty name="description" category="detail"><![CDATA[La hermandad da de alta una solicitud indicando el acto, la fecha, la citación, el fin previsto y el lugar. Las funciones que necesita se eligen en un desplegable con las 12 funciones y, al pulsar «+ Añadir», pasan a una lista donde se fija la cantidad con − y + o se quitan. Debajo se muestra el total de personal solicitado. Perfil: Hermandad (Portal web).]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[La hermandad da de alta una solicitud indicando el acto, la fecha, la hora de llegada, el fin previsto y el lugar. Las funciones que necesita se eligen en un desplegable con las 12 funciones y, al pulsar «+ Añadir», pasan a una lista donde se fija la cantidad con − y + o se quitan. Debajo se muestra el total de personal solicitado. Perfil: Hermandad (Portal web).]]></markdownProperty>
     <fileProperty name="diagram" category="detail" tooltip="file-info"><![CDATA[MOCK-005.png]]></fileProperty>
     <integerProperty name="width" category="detail" tooltip="width-info">100</integerProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">

@@ -55,12 +55,12 @@
     return {
       bajas: s.bajas.filter(b => b.estado === 'Abierta').length,
       acuses: s.cuadrantes.filter(c => c.estado === 'Publicado').reduce((n, c) => n + c.puestos.filter(a => a.acuse === 'Pendiente').length, 0),
-      capac: s.trabajadores.reduce((n, t) => n + t.capacitaciones.filter(c => c.estado === 'Pendiente').length, 0),
+      capac: s.trabajadores.reduce((n, t) => n + t.habilidades.filter(c => c.estado === 'Pendiente').length, 0),
       presup: s.presupuestos.filter(p => p.estado === 'Enviado').length,
       solic: s.solicitudes.filter(x => x.estado === 'Pendiente de presupuesto').length
     };
   }
-  function navCoordinador(activo, esAdmin) {
+  function navCoordinador(activo) {
     const k = contadores();
     const l = (h, t, n, urg) => `<a href="#${h}" class="${activo === h ? 'activo' : ''}">${t}${n ? `<span class="cuenta ${urg ? '' : 'suave'}">${n}</span>` : ''}</a>`;
     return `<span class="nav-grupo">Planificación</span>
@@ -68,17 +68,17 @@
       ${l('coord-eventos', 'Eventos')}
       ${l('coord-cuadrantes', 'Cuadrantes')}
       ${l('coord-bajas', 'Bajas urgentes', k.bajas, true)}
-      ${l('coord-acuses', 'Acuses de turno', k.acuses)}
+      ${l('coord-confirmaciones', 'Confirmaciones de turno', k.acuses)}
       <span class="nav-grupo">Clientes</span>
       ${l('coord-presupuestos', 'Presupuestos', k.solic)}
       <span class="nav-grupo">Plantilla</span>
       ${l('coord-personal', 'Personal')}
-      ${l('coord-capacitaciones', 'Capacitaciones', k.capac)}
+      ${l('coord-habilidades', 'Habilidades', k.capac)}
       ${l('coord-tablon', 'Tablón de avisos')}
-      ${esAdmin ? `<span class="nav-grupo">Administración</span>
-      ${l('admin-usuarios', 'Usuarios y permisos')}
-      ${l('admin-auditoria', 'Registro de auditoría')}
-      ${l('admin-sistema', 'Estado del sistema')}` : ''}`;
+      <span class="nav-grupo">Administración</span>
+      ${l('coord-usuarios', 'Usuarios y permisos')}
+      ${l('coord-historial', 'Historial de actividad')}
+      ${l('coord-sistema', 'Estado del sistema')}`;
   }
   function navHermandad(activo) {
     const l = (h, t) => `<a href="#${h}" class="${activo === h ? 'activo' : ''}">${t}</a>`;
@@ -86,7 +86,7 @@
       ${l('herm-panel', 'Mis solicitudes')}
       ${l('herm-solicitud', 'Solicitar un servicio')}
       ${l('herm-presupuesto', 'Presupuestos')}
-      ${l('herm-cuadrante', 'Cuadrante del cortejo')}
+      ${l('herm-cuadrante', 'Personal del servicio')}
       ${l('herm-historial', 'Historial de servicios')}`;
   }
 
@@ -105,7 +105,7 @@
   function maquetar(def, contenido) {
     const s = P.sesion();
     const sub = s.rol === 'Hermandad' ? (DB.hermandad(s.hermandad) || {}).nombre : s.rol;
-    const nav = s.rol === 'Hermandad' ? navHermandad(def.nav) : s.rol === 'Trabajador' ? navTrabajador(def.nav) : navCoordinador(def.nav, s.rol === 'Administrador');
+    const nav = s.rol === 'Hermandad' ? navHermandad(def.nav) : s.rol === 'Trabajador' ? navTrabajador(def.nav) : navCoordinador(def.nav);
     return `<div class="app">
       <aside class="lateral">
         <div class="marca">${CIRIO(32)}<div><div class="marca-nombre">Chamorro</div><div class="marca-sub">Servicios Cofrades</div></div></div>
@@ -118,7 +118,7 @@
   }
 
   /* Sesión de demostración: si se entra directamente a una pantalla (p. ej. desde la presentación) */
-  const DEMO = { Coordinador: 'u1', Administrador: 'u2', Hermandad: 'u3', Trabajador: 'u5' };
+  const DEMO = { Coordinador: 'u1', Hermandad: 'u3', Trabajador: 'u5' };
   function asegurarSesion(roles) {
     const s = P.sesion();
     if (s && roles.includes(s.rol)) return true;
@@ -188,7 +188,6 @@
         <div style="display:flex;justify-content:space-between;font-size:14px"><a href="#recuperar">He olvidado mi contraseña</a><a href="#registro">Registrar una hermandad</a></div>
         <div class="demo">Cuentas de prueba (contraseña <b>demo</b>):
           <button type="button" data-act="demo" data-correo="luis@chamorrocofrades.es">coordinador</button>,
-          <button type="button" data-act="demo" data-correo="admin@chamorrocofrades.es">administrador</button>,
           <button type="button" data-act="demo" data-correo="secretaria@hdadestrella.es">hermandad</button>,
           <button type="button" data-act="demo" data-correo="juan.perez@correo.es">trabajador</button>.
           <br><button type="button" data-act="reiniciar">Restablecer datos de demostración</button></div>
@@ -225,7 +224,7 @@
   /* Registro de hermandad (CU-026) */
   P.ruta('registro', {
     publica: true, titulo: 'Registrar una hermandad',
-    render: () => `<div class="acceso">${arte('Alta de hermandad', 'Con la cuenta podréis solicitar servicios, revisar presupuestos y ver qué personal acompañará a vuestro cortejo.')}
+    render: () => `<div class="acceso">${arte('Alta de hermandad', 'Con la cuenta podréis solicitar servicios, revisar presupuestos y ver qué personal acompañará a vuestro servicio.')}
       <section class="acceso-form"><form class="acceso-caja" style="max-width:460px" data-form="registro" novalidate>
         <h2>Registrar una hermandad</h2>
         <div class="form-rejilla">

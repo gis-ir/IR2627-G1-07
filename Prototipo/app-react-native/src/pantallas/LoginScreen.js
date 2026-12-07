@@ -38,7 +38,7 @@ export default function LoginScreen() {
         <View style={est.demo}>
           <Text style={{ color: C.tinta2, fontSize: 13 }}>Cuentas de prueba (contraseña demo):</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 4 }}>
-            {[['juan.perez@correo.es', 'Trabajador'], ['luis@chamorrocofrades.es', 'Coordinador'], ['admin@chamorrocofrades.es', 'Administrador'], ['secretaria@hdadestrella.es', 'Hermandad']].map(([c, n]) => (
+            {[['juan.perez@correo.es', 'Trabajador'], ['luis@chamorrocofrades.es', 'Coordinador'], ['secretaria@hdadestrella.es', 'Hermandad']].map(([c, n]) => (
               <Pressable key={c} onPress={() => demo(c)} accessibilityRole="button" hitSlop={6}><Text style={{ color: C.morado2, fontWeight: '700', fontSize: 13, textDecorationLine: 'underline' }}>{n}</Text></Pressable>))}
           </View>
           <Pressable onPress={() => api.reiniciar()} style={{ marginTop: 8 }}><Text style={{ color: C.tinta3, fontSize: 13 }}>Restablecer datos de demostración</Text></Pressable>

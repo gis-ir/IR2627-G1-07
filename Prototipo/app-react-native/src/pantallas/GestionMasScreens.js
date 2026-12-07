@@ -1,4 +1,4 @@
-/* Coordinador y administrador en el móvil: sección «Más» */
+/* Coordinador en el móvil: sección «Más» */
 import React, { useState } from 'react';
 import { View, Text, TextInput, Pressable, Switch, Alert } from 'react-native';
 import { useAlmacen, fecha, fechaLarga, diaCorto, hora, euros } from '../datos/Almacen';
@@ -8,7 +8,7 @@ import { C } from '../tema';
 const Flecha = () => <Text style={{ color: C.tinta3, fontSize: 20 }}>›</Text>;
 
 export function MasScreen({ navigation }) {
-  const api = useAlmacen(); const adm = api.rol === 'Administrador';
+  const api = useAlmacen();
   const it = (dest, t, d, ultimo) => <Fila key={dest} ultimo={ultimo} titulo={t} detalle={d} derecha={<Flecha />} onPress={() => navigation.navigate(dest)} />;
   return (
     <Pantalla cabecera={<Cabecera titulo="Más" sub={`${api.sesion.nombre}, ${api.rol.toLowerCase()}`} />}>
@@ -16,14 +16,14 @@ export function MasScreen({ navigation }) {
         {it('TablonG', 'Tablón de avisos', 'Publicar y consultar avisos')}
         {it('PresupuestosG', 'Presupuestos', 'Estado y desglose')}
         {it('Personal', 'Personal', 'Fichas y teléfonos')}
-        {it('Capacitaciones', 'Capacitaciones', 'Aprobar o rechazar')}
+        {it('Habilidades', 'Habilidades', 'Aprobar o rechazar')}
         {it('Eventos', 'Eventos', 'Días con trabajo', true)}
       </Lista>
-      {adm && <><SeccionT>Administración</SeccionT><Lista>
+      <SeccionT>Administración</SeccionT><Lista>
         {it('Usuarios', 'Usuarios y permisos', 'Activar o desactivar cuentas')}
-        {it('Auditoria', 'Registro de auditoría', 'Últimas acciones')}
+        {it('Auditoria', 'Historial de actividad', 'Últimas acciones')}
         {it('Sistema', 'Estado del sistema', 'Disponibilidad y rendimiento', true)}
-      </Lista></>}
+      </Lista>
       <SoloWeb>Generar cuadrantes, elaborar presupuestos y dar de alta trabajadores o usuarios se hace desde el portal web.</SoloWeb>
       <Boton titulo="Cerrar sesión" onPress={() => api.salir()} />
     </Pantalla>
@@ -50,7 +50,7 @@ export function TablonGScreen({ navigation }) {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>{['Todos', ...api.s.funciones].map(d => (
           <Pressable key={d} onPress={() => setF({ ...f, dest: d })} accessibilityRole="radio" accessibilityState={{ checked: f.dest === d }} style={{ borderWidth: 1, borderColor: f.dest === d ? C.morado : C.linea2, backgroundColor: f.dest === d ? C.morado : '#fff', borderRadius: 8, paddingVertical: 6, paddingHorizontal: 10 }}>
             <Text style={{ color: f.dest === d ? '#fff' : C.tinta, fontWeight: '600', fontSize: 13 }}>{d}</Text></Pressable>))}</View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 }}><Text style={{ color: C.tinta }}>Enviar también como notificación push</Text><Switch value={f.push} onValueChange={v => setF({ ...f, push: v })} /></View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 }}><Text style={{ color: C.tinta }}>Enviar también como aviso en el móvil</Text><Switch value={f.push} onValueChange={v => setF({ ...f, push: v })} /></View>
         <Boton tipo="pri" titulo="Publicar" onPress={publicar} style={{ marginTop: 8 }} />
       </Hoja>
     </Pantalla>
@@ -107,7 +107,7 @@ export function PersonalScreen({ navigation }) {
   return (
     <Pantalla cabecera={<Cabecera titulo="Personal" onVolver={() => navigation.goBack()} />}>
       <TextInput style={estUI.input} placeholder="Buscar por nombre" placeholderTextColor={C.tinta3} value={q} onChangeText={setQ} accessibilityLabel="Buscar" />
-      <Lista>{ts.map((t, i) => <Fila key={t.id} ultimo={i === ts.length - 1} titulo={t.nombre} detalle={t.capacitaciones.filter(c => c.estado === 'Aprobada').map(c => c.rol).join(', ')} derecha={<Flecha />} onPress={() => navigation.navigate('Ficha', { id: t.id })} />)}</Lista>
+      <Lista>{ts.map((t, i) => <Fila key={t.id} ultimo={i === ts.length - 1} titulo={t.nombre} detalle={t.habilidades.filter(c => c.estado === 'Aprobada').map(c => c.rol).join(', ')} derecha={<Flecha />} onPress={() => navigation.navigate('Ficha', { id: t.id })} />)}</Lista>
     </Pantalla>
   );
 }
@@ -117,8 +117,8 @@ export function FichaScreen({ route, navigation }) {
   return (
     <Pantalla cabecera={<Cabecera titulo={t.nombre} sub={t.zona} onVolver={() => navigation.goBack()} />}>
       <Tarjeta><Dato etiqueta="Teléfono" valor={<Telefono numero={t.telefono} />} /><Dato etiqueta="Correo" valor={t.correo} /><Dato etiqueta="Talla y calzado" valor={`${t.talla}, ${t.calzado}`} ultimo /></Tarjeta>
-      <SeccionT>Capacitaciones</SeccionT>
-      <Tarjeta>{t.capacitaciones.map((c, i) => <View key={c.rol} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8, borderBottomWidth: i === t.capacitaciones.length - 1 ? 0 : 1, borderBottomColor: C.linea }}><Text style={{ color: C.tinta }}>{c.rol}</Text><Chip estado={c.estado} /></View>)}</Tarjeta>
+      <SeccionT>Habilidades</SeccionT>
+      <Tarjeta>{t.habilidades.map((c, i) => <View key={c.rol} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8, borderBottomWidth: i === t.habilidades.length - 1 ? 0 : 1, borderBottomColor: C.linea }}><Text style={{ color: C.tinta }}>{c.rol}</Text><Chip estado={c.estado} /></View>)}</Tarjeta>
       <SeccionT>Disponibilidad</SeccionT>
       <Tarjeta>{dias.length ? dias.map(([d, f], i) => <Dato key={d} etiqueta={fechaLarga(d)} valor={f.join(', ')} ultimo={i === dias.length - 1} />) : <Text style={{ color: C.tinta2 }}>No ha declarado disponibilidad.</Text>}</Tarjeta>
       <SeccionT>Próximos turnos</SeccionT>
@@ -127,19 +127,19 @@ export function FichaScreen({ route, navigation }) {
   );
 }
 
-/* Capacitaciones (CU-002) */
-export function CapacitacionesScreen({ navigation }) {
+/* Habilidades (CU-002) */
+export function HabilidadesScreen({ navigation }) {
   const api = useAlmacen(); const [rechazo, setRechazo] = useState(null); const [motivo, setMotivo] = useState('');
-  const pend = []; api.s.trabajadores.forEach(t => t.capacitaciones.forEach(c => { if (c.estado === 'Pendiente') pend.push({ t, c }); }));
+  const pend = []; api.s.trabajadores.forEach(t => t.habilidades.forEach(c => { if (c.estado === 'Pendiente') pend.push({ t, c }); }));
   return (
-    <Pantalla cabecera={<Cabecera titulo="Capacitaciones" sub="Solicitudes pendientes" onVolver={() => navigation.goBack()} />}>
+    <Pantalla cabecera={<Cabecera titulo="Habilidades" sub="Solicitudes pendientes" onVolver={() => navigation.goBack()} />}>
       {pend.length ? <Lista>{pend.map((x, i) => (
         <Fila key={x.t.id + x.c.rol} ultimo={i === pend.length - 1} titulo={x.t.nombre} detalle={`Solicita: ${x.c.rol}\n${x.c.experiencia || ''}`}>
-          <View style={{ flexDirection: 'row', gap: 8, justifyContent: 'flex-end' }}><Boton peq titulo="Rechazar" onPress={() => { setRechazo(x); setMotivo(''); }} /><Boton peq tipo="ok" titulo="Aprobar" onPress={() => api.resolverCapacitacion(x.t.id, x.c.rol, true)} /></View>
-        </Fila>))}</Lista> : <Vacio titulo="Todo al día" texto="No hay solicitudes de capacitación pendientes." />}
-      <Hoja visible={!!rechazo} titulo="Rechazar capacitación" onCerrar={() => setRechazo(null)}>
+          <View style={{ flexDirection: 'row', gap: 8, justifyContent: 'flex-end' }}><Boton peq titulo="Rechazar" onPress={() => { setRechazo(x); setMotivo(''); }} /><Boton peq tipo="ok" titulo="Aprobar" onPress={() => api.resolverHabilidad(x.t.id, x.c.rol, true)} /></View>
+        </Fila>))}</Lista> : <Vacio titulo="Todo al día" texto="No hay solicitudes de habilidad pendientes." />}
+      <Hoja visible={!!rechazo} titulo="Rechazar habilidad" onCerrar={() => setRechazo(null)}>
         <Text style={estUI.etq}>Motivo</Text><TextInput style={estUI.input} value={motivo} onChangeText={setMotivo} placeholder="Sin experiencia acreditada" placeholderTextColor={C.tinta3} />
-        <Boton tipo="urg" titulo="Rechazar" onPress={() => { if (!motivo.trim()) return Alert.alert('Indica el motivo'); api.resolverCapacitacion(rechazo.t.id, rechazo.c.rol, false, motivo.trim()); setRechazo(null); }} />
+        <Boton tipo="urg" titulo="Rechazar" onPress={() => { if (!motivo.trim()) return Alert.alert('Indica el motivo'); api.resolverHabilidad(rechazo.t.id, rechazo.c.rol, false, motivo.trim()); setRechazo(null); }} />
       </Hoja>
     </Pantalla>
   );
@@ -172,14 +172,14 @@ export function UsuariosScreen({ navigation }) {
 export function AuditoriaScreen({ navigation }) {
   const api = useAlmacen(); const regs = api.s.auditoria.slice(0, 40);
   return (
-    <Pantalla cabecera={<Cabecera titulo="Auditoría" sub="Últimas acciones" onVolver={() => navigation.goBack()} />}>
+    <Pantalla cabecera={<Cabecera titulo="Historial de actividad" sub="Últimas acciones" onVolver={() => navigation.goBack()} />}>
       <Lista>{regs.map((r, i) => <Fila key={i} ultimo={i === regs.length - 1} titulo={r.accion} detalle={`${r.elemento}\n${r.usuario}, ${fecha(r.fecha)} ${hora(r.fecha)}`} derecha={<Chip estado={r.resultado === 'Correcto' ? 'Correcto' : 'Fallido'} />} />)}</Lista>
     </Pantalla>
   );
 }
 export function SistemaScreen({ navigation }) {
   const m = [['99,96 %', 'Disponibilidad (30 días)'], ['194 ms', 'Respuesta media'], ['37', 'Usuarios conectados'], ['3', 'Errores en 24 h']];
-  const sv = [['Portal web', 'Operativo'], ['App móvil (API)', 'Operativo'], ['Notificaciones push', 'Operativo'], ['Correo electrónico', 'Degradado'], ['Base de datos', 'Operativo'], ['Copia de seguridad', 'Operativo']];
+  const sv = [['Portal web', 'Operativo'], ['App móvil', 'Operativo'], ['Avisos en el móvil', 'Operativo'], ['Correo electrónico', 'Con problemas'], ['Base de datos', 'Operativo'], ['Copia de seguridad', 'Operativo']];
   return (
     <Pantalla cabecera={<Cabecera titulo="Estado del sistema" onVolver={() => navigation.goBack()} />}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>{m.map(([v, t]) => <View key={t} style={{ width: '48%', flexGrow: 1, backgroundColor: '#fff', borderWidth: 1, borderColor: C.linea, borderRadius: 14, padding: 14 }}><Text style={{ fontSize: 24, fontWeight: '700', color: C.tinta }}>{v}</Text><Text style={{ color: C.tinta2, fontSize: 13.5 }}>{t}</Text></View>)}</View>

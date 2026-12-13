@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="0e3a4a26eb25" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">credenciales</stringProperty>
+    <stringProperty name="type" category="general">Credenciales</stringProperty>
+    <markdownProperty name="description" category="detail">Datos de acceso facilitados durante el alta.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="087b4b768131" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">datosSolicitud</stringProperty>
+    <stringProperty name="type" category="general">Datos de solicitud</stringProperty>
+    <markdownProperty name="description" category="detail">Fecha, horario, lugar, datos de contacto y funciones con sus cantidades.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="70ad0cf3bef2" classes="model-element system-operation" acceptedChildren="parameter" acceptedParents=":Proteus-any">
+  <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix>SYSOP-</prefix>
+      <number>003</number>
+      <suffix />
+    </codeProperty>
+    <stringProperty name=":Proteus-name" category="general">resolverHabilitacion</stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-13</dateProperty>
+    <stringProperty name="version" category="general">1.0</stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author" />
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source" />
+    <markdownProperty name="result-type" category="detail" tooltip="result-type">Resultado de la decisión</markdownProperty>
+    <markdownProperty name="description" category="detail">Aprueba o rechaza la habilitación solicitada y comunica el resultado al trabajador.</markdownProperty>
+    <markdownProperty name="precondition" category="pre-post">Existe una solicitud pendiente del trabajador para el rol indicado.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">Quedan registradas la decisión, la fecha y el responsable, y se actualiza el perfil de capacitaciones.</markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="iG5dF5YHTbbx" traceType=":Proteus-dependency" />
+      <trace target="7WaxGktjz5RQ" traceType=":Proteus-dependency" />
+    </traceProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children>
+    <child id="525ae0d7ca93" />
+    <child id="b0819e12f6f9" />
+    <child id="9f77fceb6a72" />
+    <child id="4e03779ccb03" />
+  </children>
+</object>

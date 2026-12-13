@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><object id="54099c45661d" classes="section" acceptedChildren=":Proteus-any" acceptedParents=":Proteus-document section">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[SUBS-001 · Gestión de perfiles y disponibilidad]]></stringProperty>
+    <markdownProperty name="comments" category="general"/>
+  </properties>
+  <children>
+    <child id="c9e3ac9a8c38"/>
+    <child id="99b6ab3b93ea"/>
+    <child id="070ab5d93b61"/>
+    <child id="70ad0cf3bef2"/>
+    <child id="2227d5ea3cd7"/>
+    <child id="be7047303274"/>
+    <child id="828197ed3ecc"/>
+    <child id="ebf67377a29a"/>
+    <child id="cd1abcab88ed"/>
+    <child id="d4cc557da7df"/>
+    <child id="a7921c5b84ec"/>
+  </children>
+</object>

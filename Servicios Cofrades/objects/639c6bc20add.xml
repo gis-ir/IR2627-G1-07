@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="639c6bc20add" classes="model-element system-operation" acceptedChildren="parameter" acceptedParents=":Proteus-any">
+  <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix>SYSOP-</prefix>
+      <number>012</number>
+      <suffix />
+    </codeProperty>
+    <stringProperty name=":Proteus-name" category="general">verificarCuenta</stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-13</dateProperty>
+    <stringProperty name="version" category="general">1.0</stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author" />
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source" />
+    <markdownProperty name="result-type" category="detail" tooltip="result-type">Resultado de verificación</markdownProperty>
+    <markdownProperty name="description" category="detail">Comprueba el dato de verificación recibido por correo y activa la cuenta cuando es válido.</markdownProperty>
+    <markdownProperty name="precondition" category="pre-post">Existe un alta pendiente de verificación o activación.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">La cuenta queda verificada o activada si el dato es válido.</markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="YEFHZEGTj2kp" traceType=":Proteus-dependency" />
+      <trace target="xpP6FsAUwbVB" traceType=":Proteus-dependency" />
+    </traceProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children>
+    <child id="a609ebbffd98" />
+  </children>
+</object>

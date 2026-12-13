@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="b21b6122132c" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">datosHermandad</stringProperty>
+    <stringProperty name="type" category="general">DatosHermandad</stringProperty>
+    <markdownProperty name="description" category="detail">Datos identificativos y de contacto necesarios para el registro.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

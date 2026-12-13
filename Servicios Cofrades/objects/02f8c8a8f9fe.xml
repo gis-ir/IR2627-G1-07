@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><object id="02f8c8a8f9fe" classes="section" acceptedChildren=":Proteus-any" acceptedParents=":Proteus-document section">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[SUBS-006 · Portal de hermandades]]></stringProperty>
+    <markdownProperty name="comments" category="general"/>
+  </properties>
+  <children>
+    <child id="f361ec27d734"/>
+    <child id="d11a2e464771"/>
+    <child id="639c6bc20add"/>
+    <child id="eacc8e0966b8"/>
+    <child id="8784f7740b8a"/>
+    <child id="e47c20bdf739"/>
+    <child id="92fdaa67922e"/>
+    <child id="dc4e65edfff3"/>
+    <child id="94e539ed5b33"/>
+    <child id="1437e3a67afa"/>
+    <child id="f7c8d1042dbd"/>
+    <child id="7c5dffcb8c49"/>
+  </children>
+</object>

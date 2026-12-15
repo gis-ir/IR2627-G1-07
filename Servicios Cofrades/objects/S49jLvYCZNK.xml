@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="S49jLvYCZNK" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">idsAsignacion</stringProperty>
+    <stringProperty name="type" category="general">Lista de IdAsignacion</stringProperty>
+    <markdownProperty name="description" category="detail">Turnos pendientes a los que se envía el recordatorio.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

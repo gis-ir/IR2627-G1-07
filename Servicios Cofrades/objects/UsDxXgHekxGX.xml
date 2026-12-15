@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="UsDxXgHekxGX" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[cambioAsignacion]]></stringProperty>
+    <stringProperty name="type" category="general"><![CDATA[CambioAsignacion]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Cambio a aplicar sobre la asignación (alta, modificación o eliminación).]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>

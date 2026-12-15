@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="rzwUMp4WQyx7" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[credenciales]]></stringProperty>
+    <stringProperty name="type" category="general"><![CDATA[Credenciales]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Identificador de usuario (correo/login) y contraseña.]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>

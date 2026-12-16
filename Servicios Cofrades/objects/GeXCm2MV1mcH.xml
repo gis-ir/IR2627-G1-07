@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="GeXCm2MV1mcH" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[cuadranteId]]></stringProperty>
+    <stringProperty name="type" category="general"><![CDATA[Identificador]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Identificador del cuadrante en borrador.]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>

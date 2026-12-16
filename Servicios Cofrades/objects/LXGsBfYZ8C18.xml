@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="LXGsBfYZ8C18" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[periodo]]></stringProperty>
+    <stringProperty name="type" category="general"><![CDATA[Rango de fechas]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Periodo opcional sobre el que consultar métricas.]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>

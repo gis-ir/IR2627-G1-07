@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="K2dpfmaJoXM" classes="model-element system-operation" acceptedChildren="parameter" acceptedParents=":Proteus-any">
+  <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix>SYSOP-</prefix>
+      <number>026</number>
+      <suffix />
+    </codeProperty>
+    <stringProperty name=":Proteus-name" category="general">consultarDetalleOferta</stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-14</dateProperty>
+    <stringProperty name="version" category="general">1.0</stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author" />
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source" />
+    <markdownProperty name="result-type" category="detail" tooltip="result-type">Detalle de la oferta</markdownProperty>
+    <markdownProperty name="description" category="detail">Muestra al trabajador el servicio, el puesto, el horario y la ubicación de la oferta de sustitución.</markdownProperty>
+    <markdownProperty name="precondition" category="pre-post">La oferta está pendiente y dirigida al trabajador autenticado.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">Se devuelve el detalle de la oferta.</markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency">
+      <trace target="wNsJjFiXcrsn" traceType=":Proteus-dependency"/>
+      <trace target="bSL9i4oEjuNd" traceType=":Proteus-dependency"/>
+    </traceProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children>
+    <child id="XHG5N8jJ9q7"/>
+  </children>
+</object>

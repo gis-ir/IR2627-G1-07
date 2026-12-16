@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="GoFiEzWISLP" classes="model-element system-operation" acceptedChildren="parameter" acceptedParents=":Proteus-any">
+  <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix>SYSOP-</prefix>
+      <number>024</number>
+      <suffix />
+    </codeProperty>
+    <stringProperty name=":Proteus-name" category="general">enviarAvisoSustitucion</stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-14</dateProperty>
+    <stringProperty name="version" category="general">1.0</stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author" />
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source" />
+    <markdownProperty name="result-type" category="detail" tooltip="result-type">Aviso registrado</markdownProperty>
+    <markdownProperty name="description" category="detail">Envía la alerta de sustitución a los candidatos seleccionados por notificación push y, si procede, por correo, y registra el envío.</markdownProperty>
+    <markdownProperty name="precondition" category="pre-post">Existe una propuesta de candidatos para el puesto.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">Quedan registrados la fecha, la hora y los destinatarios del aviso.</markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency">
+      <trace target="UuKkVcTHL4Qz" traceType=":Proteus-dependency"/>
+      <trace target="bSL9i4oEjuNd" traceType=":Proteus-dependency"/>
+    </traceProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children>
+    <child id="5bcDaZAo6Jh"/>
+    <child id="1scwi5pC6J7"/>
+    <child id="JW0HIVBrAwl"/>
+  </children>
+</object>

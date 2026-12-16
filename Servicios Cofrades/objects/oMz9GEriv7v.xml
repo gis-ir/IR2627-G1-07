@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="oMz9GEriv7v" classes="model-element system-operation" acceptedChildren="parameter" acceptedParents=":Proteus-any">
+  <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix>SYSOP-</prefix>
+      <number>027</number>
+      <suffix />
+    </codeProperty>
+    <stringProperty name=":Proteus-name" category="general">aceptarSustitucion</stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-14</dateProperty>
+    <stringProperty name="version" category="general">1.0</stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author" />
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source" />
+    <markdownProperty name="result-type" category="detail" tooltip="result-type">Asignación creada</markdownProperty>
+    <markdownProperty name="description" category="detail">Vuelve a comprobar la disponibilidad, la habilitación y los solapes del candidato, registra la aceptación y avisa al Coordinador.</markdownProperty>
+    <markdownProperty name="precondition" category="pre-post">La oferta está pendiente y el trabajador sigue disponible, habilitado y sin solapes.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">La oferta pasa a confirmada, se crea la nueva asignación y se avisa al Coordinador.</markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency">
+      <trace target="wNsJjFiXcrsn" traceType=":Proteus-dependency"/>
+      <trace target="bSL9i4oEjuNd" traceType=":Proteus-dependency"/>
+    </traceProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children>
+    <child id="8tMFQ8JYue8"/>
+  </children>
+</object>

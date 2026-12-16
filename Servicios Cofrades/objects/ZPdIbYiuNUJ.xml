@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="ZPdIbYiuNUJ" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">idServicio</stringProperty>
+    <stringProperty name="type" category="general">IdServicio</stringProperty>
+    <markdownProperty name="description" category="detail">Servicio por el que se filtra (opcional).</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

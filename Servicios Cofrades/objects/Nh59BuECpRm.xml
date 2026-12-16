@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="Nh59BuECpRm" classes="section" acceptedChildren=":Proteus-any" acceptedParents=":Proteus-document section">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[SUBS-004 · Comunicación y notificaciones]]></stringProperty>
+    <markdownProperty name="comments" category="general"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children>
+    <child id="hGdjPjazuPy"/>
+    <child id="YPHFIHWLhsx"/>
+    <child id="TK2f5brokMI"/>
+    <child id="7EV8DZFTgoH"/>
+    <child id="JitaKpEd0Bn"/>
+    <child id="oHk5ufbZLkn"/>
+    <child id="zmwCyYu7nJy"/>
+    <child id="Oh9OpWkuBq3"/>
+    <child id="8pphQYn2xt5"/>
+    <child id="UfxuKciFmSr"/>
+    <child id="Mc6ZS6l1Xom"/>
+    <child id="KrcBtLiyFxJ"/>
+    <child id="X4oXKWD7T8X"/>
+  </children>
+</object>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="Zqz3ES9jfSC" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">idPropuesta</stringProperty>
+    <stringProperty name="type" category="general">IdPropuesta</stringProperty>
+    <markdownProperty name="description" category="detail">Propuesta de sustitución confirmada por el Coordinador.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

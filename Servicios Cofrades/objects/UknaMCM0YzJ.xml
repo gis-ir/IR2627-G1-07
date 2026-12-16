@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="UknaMCM0YzJ" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">idAviso</stringProperty>
+    <stringProperty name="type" category="general">IdAviso</stringProperty>
+    <markdownProperty name="description" category="detail">Aviso que se marca como leído.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

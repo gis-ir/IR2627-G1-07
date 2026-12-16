@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="KrcBtLiyFxJ" classes="model-element system-operation" acceptedChildren="parameter" acceptedParents=":Proteus-any">
+  <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix>SYSOP-</prefix>
+      <number>041</number>
+      <suffix />
+    </codeProperty>
+    <stringProperty name=":Proteus-name" category="general">notificarTurnosPublicados</stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-15</dateProperty>
+    <stringProperty name="version" category="general">1.0</stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author" />
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source" />
+    <markdownProperty name="result-type" category="detail" tooltip="result-type">Notificación enviada</markdownProperty>
+    <markdownProperty name="description" category="detail">Envía a los trabajadores afectados la notificación del turno con la hermandad, el puesto, el lugar y la hora de citación cuando se cierra el cuadrante.</markdownProperty>
+    <markdownProperty name="precondition" category="pre-post">El cuadrante del servicio está cerrado y tiene asignaciones.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">Quedan enviadas y registradas las notificaciones a los trabajadores afectados.</markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency">
+      <trace target="GxRqTYZyKUvz" traceType=":Proteus-dependency"/>
+      <trace target="DfaSrASrbZaX" traceType=":Proteus-dependency"/>
+    </traceProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children>
+    <child id="1kvqfJUSZQh"/>
+  </children>
+</object>

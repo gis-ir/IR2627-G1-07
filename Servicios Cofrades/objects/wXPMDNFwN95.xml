@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="wXPMDNFwN95" classes="section" acceptedChildren=":Proteus-any" acceptedParents=":Proteus-document section">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[SUBS-003 · Vacantes y sustituciones urgentes]]></stringProperty>
+    <markdownProperty name="comments" category="general"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children>
+    <child id="OB6gI5eZoq6"/>
+    <child id="NNJrqsWo9If"/>
+    <child id="tDZcdzujpOK"/>
+    <child id="GoFiEzWISLP"/>
+    <child id="r4PxOaFUwTy"/>
+    <child id="K2dpfmaJoXM"/>
+    <child id="oMz9GEriv7v"/>
+    <child id="QRrX897CAR4"/>
+    <child id="lCqfCkf05Xg"/>
+    <child id="mR7rVImIszq"/>
+  </children>
+</object>

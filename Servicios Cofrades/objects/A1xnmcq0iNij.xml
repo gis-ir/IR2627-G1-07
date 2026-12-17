@@ -3,7 +3,7 @@
   <properties>
     <codeProperty name=":Proteus-code" category="general" inmutable="true">
       <prefix>SYSOP-</prefix>
-      <number>055</number>
+      <number>068</number>
       <suffix />
     </codeProperty>
     <stringProperty name=":Proteus-name" category="general">exportarPresupuestoContabilidad</stringProperty>

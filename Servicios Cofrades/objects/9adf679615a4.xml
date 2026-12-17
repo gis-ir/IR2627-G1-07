@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="9adf679615a4" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">correo</stringProperty>
+    <stringProperty name="type" category="general">Correo electrónico</stringProperty>
+    <markdownProperty name="description" category="detail">Correo de la cuenta.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

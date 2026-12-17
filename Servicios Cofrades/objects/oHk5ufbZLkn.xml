@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="oHk5ufbZLkn" classes="model-element system-operation" acceptedChildren="parameter" acceptedParents=":Proteus-any">
+  <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix>SYSOP-</prefix>
+      <number>035</number>
+      <suffix />
+    </codeProperty>
+    <stringProperty name=":Proteus-name" category="general">enviarRecordatorioTurnos</stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-15</dateProperty>
+    <stringProperty name="version" category="general">1.0</stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author" />
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source" />
+    <markdownProperty name="result-type" category="detail" tooltip="result-type">Recordatorio enviado</markdownProperty>
+    <markdownProperty name="description" category="detail">Envía un recordatorio por notificación push a los turnos pendientes seleccionados y registra el envío.</markdownProperty>
+    <markdownProperty name="precondition" category="pre-post">Existen turnos pendientes de confirmación.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">Queda registrado el envío del recordatorio a los turnos seleccionados.</markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency">
+      <trace target="dWprm3onJdd4" traceType=":Proteus-dependency"/>
+      <trace target="DfaSrASrbZaX" traceType=":Proteus-dependency"/>
+    </traceProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children>
+    <child id="S49jLvYCZNK"/>
+  </children>
+</object>

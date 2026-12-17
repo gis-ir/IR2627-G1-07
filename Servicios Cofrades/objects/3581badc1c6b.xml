@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="3581badc1c6b" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">idElemento</stringProperty>
+    <stringProperty name="type" category="general">IdElemento</stringProperty>
+    <markdownProperty name="description" category="detail">Identificador del elemento seleccionado.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

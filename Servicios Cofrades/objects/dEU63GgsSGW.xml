@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="dEU63GgsSGW" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">vigencia</stringProperty>
+    <stringProperty name="type" category="general">DateTime</stringProperty>
+    <markdownProperty name="description" category="detail">Fecha hasta la que el aviso está vigente (opcional).</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

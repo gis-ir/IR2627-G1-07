@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="9f77fceb6a72" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">aprobar</stringProperty>
+    <stringProperty name="type" category="general">Booleano</stringProperty>
+    <markdownProperty name="description" category="detail">Indica si se aprueba o se rechaza la solicitud.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

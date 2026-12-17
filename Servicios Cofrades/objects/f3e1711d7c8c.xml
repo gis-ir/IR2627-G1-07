@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="f3e1711d7c8c" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">clave</stringProperty>
+    <stringProperty name="type" category="general">Credencial</stringProperty>
+    <markdownProperty name="description" category="detail">Clave de acceso de la cuenta.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

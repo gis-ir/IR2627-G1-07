@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="fbef35e674dc" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">datosTrabajador</stringProperty>
+    <stringProperty name="type" category="general">DatosTrabajador</stringProperty>
+    <markdownProperty name="description" category="detail">Datos de identificación, contacto, uniformidad y documentación.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

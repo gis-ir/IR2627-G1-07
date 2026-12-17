@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="694fc0989198" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">idTrabajador</stringProperty>
+    <stringProperty name="type" category="general">IdTrabajador</stringProperty>
+    <markdownProperty name="description" category="detail">Identificador opcional de la ficha existente. Si se omite, se da de alta una ficha.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

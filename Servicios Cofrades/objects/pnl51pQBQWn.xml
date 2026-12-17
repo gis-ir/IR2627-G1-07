@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="pnl51pQBQWn" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">idPuesto</stringProperty>
+    <stringProperty name="type" category="general">IdPuesto</stringProperty>
+    <markdownProperty name="description" category="detail">Puesto cuya propuesta de sustitución se consulta.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

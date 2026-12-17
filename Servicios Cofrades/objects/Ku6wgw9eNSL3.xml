@@ -24,7 +24,7 @@
       <trace target="cvHKHyCgcFvb" traceType=":Proteus-dependency"/>
     </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[Objetivo de negocio de origen: OBJ-NEG-07, versión 1.0 (07/10/2026).
-- Subobjetivos: Ordenar a los candidatos según compatibilidad de puesto, inmediatez y cercanía geográfica. Enviar alertas de cobertura inmediata a los candidatos mejor clasificados.
+- Subobjetivos: Ordenar a los candidatos según compatibilidad de puesto, inmediatez y cercanía geográfica. Enviar avisos de sustitución inmediata a los candidatos mejor clasificados.
 - Comentarios: Es uno de los problemas principales identificados en la reunión inicial y en el protocolo actual. Se separa en un objetivo propio para poder seguirlo con detalle.]]></markdownProperty>
   </properties>
   <children/>

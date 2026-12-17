@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="8tMFQ8JYue8" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">idOferta</stringProperty>
+    <stringProperty name="type" category="general">IdOferta</stringProperty>
+    <markdownProperty name="description" category="detail">Oferta que el trabajador acepta.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

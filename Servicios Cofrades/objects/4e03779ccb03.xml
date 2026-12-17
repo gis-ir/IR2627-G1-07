@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="4e03779ccb03" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">motivo</stringProperty>
+    <stringProperty name="type" category="general">Texto</stringProperty>
+    <markdownProperty name="description" category="detail">Motivo opcional. Se indica cuando se rechaza la solicitud en el prototipo.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

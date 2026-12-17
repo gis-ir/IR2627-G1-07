@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="lu3QAMVDcVR" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">idAsignacion</stringProperty>
+    <stringProperty name="type" category="general">IdAsignacion</stringProperty>
+    <markdownProperty name="description" category="detail">Nueva asignación del trabajador sustituto.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

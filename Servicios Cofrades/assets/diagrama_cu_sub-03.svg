@@ -34,7 +34,7 @@
 <ellipse cx="520.0" cy="230.0" rx="140.0" ry="30.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
 <text x="520.0" y="234.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000"><tspan x="520.0">CU-012 Proponer candidatos a sustitución</tspan></text>
 <ellipse cx="520.0" cy="320.0" rx="140.0" ry="30.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
-<text x="520.0" y="324.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000"><tspan x="520.0">CU-013 Enviar alerta de cobertura urgente</tspan></text>
+<text x="520.0" y="324.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000"><tspan x="520.0">CU-013 Enviar aviso de sustitución urgente</tspan></text>
 <ellipse cx="520.0" cy="410.0" rx="140.0" ry="30.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>
 <text x="520.0" y="414.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#000000"><tspan x="520.0">CU-014 Aceptar sustitución</tspan></text>
 <ellipse cx="520.0" cy="500.0" rx="140.0" ry="30.0" fill="#ffffff" stroke="#000000" stroke-width="1"/>

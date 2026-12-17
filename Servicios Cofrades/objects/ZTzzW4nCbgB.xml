@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="ZTzzW4nCbgB" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">destinatarios</stringProperty>
+    <stringProperty name="type" category="general">Lista de Destinatario</stringProperty>
+    <markdownProperty name="description" category="detail">Roles o personas a los que se dirige el aviso.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

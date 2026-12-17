@@ -27,6 +27,8 @@
       <trace target="tE13hfxtLGe" traceType=":Proteus-dependency"/>
       <trace target="AoqQ1znbPnw" traceType=":Proteus-dependency"/>
       <trace target="enDUp3HFpBD" traceType=":Proteus-dependency"/>
+      <trace target="6WR2Hb8nQrXy" traceType=":Proteus-dependency"/>
+      <trace target="YHBNkGEZyrcD" traceType=":Proteus-dependency"/>
     </traceProperty>
     <markdownProperty name="comments" category="comments"><![CDATA[Excepción: si existe algún conflicto de solape, habilitación o desplazamiento, el sistema rechaza la asignación y muestra el motivo.]]></markdownProperty>
   </properties>

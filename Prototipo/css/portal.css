@@ -1,4 +1,4 @@
-/* Portal web: coordinador, administrador y hermandades */
+/* Portal web: coordinador, hermandades y trabajadores */
 .app { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; background: linear-gradient(to right, var(--morado) 233px, var(--oro) 233px, var(--oro) 236px, transparent 236px); }
 
 /* Barra lateral */

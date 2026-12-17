@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="21iR1tHrgyG" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">titulo</stringProperty>
+    <stringProperty name="type" category="general">Texto</stringProperty>
+    <markdownProperty name="description" category="detail">Título del aviso.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

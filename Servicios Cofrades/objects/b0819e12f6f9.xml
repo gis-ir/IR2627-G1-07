@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="b0819e12f6f9" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">rol</stringProperty>
+    <stringProperty name="type" category="general">Rol</stringProperty>
+    <markdownProperty name="description" category="detail">Rol de la solicitud pendiente.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

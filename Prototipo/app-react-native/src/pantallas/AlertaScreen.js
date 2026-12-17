@@ -1,7 +1,7 @@
-/* Alerta de cobertura urgente (MOCK-017, CU-014) */
+/* Aviso de sustitución urgente (MOCK-017, CU-014) */
 import React, { useEffect, useState } from 'react';
 import { View, Text, Alert } from 'react-native';
-import { useAlmacen, fechaLarga, citacion } from '../datos/Almacen';
+import { useAlmacen, fechaLarga, horaLlegada } from '../datos/Almacen';
 import { Pantalla, Cabecera, Tarjeta, Dato, Boton, Vacio } from '../componentes/UI';
 import { C, SERIF } from '../tema';
 
@@ -23,7 +23,7 @@ export default function AlertaScreen({ route, navigation }) {
   const b = api.s.bajas.find(x => x.id === route.params?.baja) || api.ofertasPendientes()[0];
   const o = b && b.ofertas.find(x => x.trabajador === api.yo.id);
   const reloj = useCuentaAtras(o && o.caduca);
-  const cab = <Cabecera titulo="Cobertura urgente" sub="Se busca sustituto" oscura={C.burdeos} onVolver={() => navigation.goBack()} />;
+  const cab = <Cabecera titulo="Sustitución urgente" sub="Se busca sustituto" oscura={C.burdeos} onVolver={() => navigation.goBack()} />;
   if (!b) return <Pantalla cabecera={cab} fondo={C.burdeos}><Vacio titulo="Sin alertas" texto="No tienes ofertas de sustitución pendientes." /></Pantalla>;
 
   const x = api.turno(b.puesto);
@@ -41,7 +41,7 @@ export default function AlertaScreen({ route, navigation }) {
         <Text style={{ color: C.tinta3, fontSize: 13 }}>{x.h.nombre}</Text>
         <Text style={{ fontSize: 22, fontWeight: '700', color: C.tinta, marginVertical: 6 }}>{x.a.funcion}</Text>
         <Dato etiqueta="Día" valor={fechaLarga(x.so.fecha)} />
-        <Dato etiqueta="Citación" valor={`${citacion(x.a.horario)} h`} />
+        <Dato etiqueta="Llegada" valor={`${horaLlegada(x.a.horario)} h`} />
         <Dato etiqueta="Lugar" valor={x.h.sede} />
         <Dato etiqueta="Distancia" valor={`${api.distancia(x.h).toFixed(1)} km`} ultimo />
       </Tarjeta>

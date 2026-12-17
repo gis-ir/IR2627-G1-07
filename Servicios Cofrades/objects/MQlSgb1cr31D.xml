@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="MQlSgb1cr31D" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[servicioId]]></stringProperty>
+    <stringProperty name="type" category="general"><![CDATA[Identificador]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Identificador del servicio para el que se genera el cuadrante.]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>

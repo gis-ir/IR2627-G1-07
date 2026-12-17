@@ -1,7 +1,7 @@
 /* Notificar baja urgente (MOCK-016, CU-011) */
 import React, { useState } from 'react';
 import { View, Text, TextInput, Pressable, Alert, StyleSheet } from 'react-native';
-import { useAlmacen, fechaLarga, citacion } from '../datos/Almacen';
+import { useAlmacen, fechaLarga, horaLlegada } from '../datos/Almacen';
 import { Pantalla, Cabecera, Tarjeta, Boton, SeccionT } from '../componentes/UI';
 import { C } from '../tema';
 
@@ -25,7 +25,7 @@ export default function BajaScreen({ route, navigation }) {
     <Pantalla cabecera={<Cabecera titulo="Comunicar baja" onVolver={() => navigation.goBack()} />}>
       <Tarjeta>
         <Text style={{ fontWeight: '700', color: C.tinta }}>{x.a.puesto}</Text>
-        <Text style={{ color: C.tinta3, fontSize: 13 }}>{x.h.nombre}, {fechaLarga(x.so.fecha)} a las {citacion(x.a.horario)}</Text>
+        <Text style={{ color: C.tinta3, fontSize: 13 }}>{x.h.nombre}, {fechaLarga(x.so.fecha)} a las {horaLlegada(x.a.horario)}</Text>
       </Tarjeta>
       <SeccionT>Motivo</SeccionT>
       <View accessibilityRole="radiogroup" style={{ gap: 8 }}>

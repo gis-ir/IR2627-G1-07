@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="a7921c5b84ec" classes="model-element system-operation" acceptedChildren="parameter" acceptedParents=":Proteus-any">
+  <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix>SYSOP-</prefix>
+      <number>010</number>
+      <suffix />
+    </codeProperty>
+    <stringProperty name=":Proteus-name" category="general">solicitarCapacitacion</stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-13</dateProperty>
+    <stringProperty name="version" category="general">1.0</stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author" />
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source" />
+    <markdownProperty name="result-type" category="detail" tooltip="result-type">Solicitud de capacitación</markdownProperty>
+    <markdownProperty name="description" category="detail">Registra una solicitud de capacitación para el rol indicado y avisa al coordinador.</markdownProperty>
+    <markdownProperty name="precondition" category="pre-post">El trabajador ha iniciado sesión y tiene ficha registrada.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">La solicitud queda pendiente de revisión.</markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="TEnfg7AMHxt8" traceType=":Proteus-dependency" />
+      <trace target="7WaxGktjz5RQ" traceType=":Proteus-dependency" />
+    </traceProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children>
+    <child id="a9b01cad82a9" />
+    <child id="8027048ad23b" />
+  </children>
+</object>

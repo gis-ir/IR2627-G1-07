@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="JW0HIVBrAwl" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">mensaje</stringProperty>
+    <stringProperty name="type" category="general">Texto</stringProperty>
+    <markdownProperty name="description" category="detail">Texto de la alerta revisado por el Coordinador.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

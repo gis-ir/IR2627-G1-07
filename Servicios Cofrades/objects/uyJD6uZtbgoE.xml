@@ -15,7 +15,7 @@
     <traceProperty name="superclass" category="detail" acceptedTargets="entity-class" traceType=":Proteus-dependency" maxTargetsNumber="1">
       <trace target="aENso2BUnDxX" traceType=":Proteus-dependency"/>
     </traceProperty>
-    <markdownProperty name="description" category="detail"><![CDATA[Representa al usuario encargado de organizar los servicios, revisar los cuadrantes y gestionar los cambios en las asignaciones. También resuelve las solicitudes de capacitación de los trabajadores.]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Representa al usuario encargado de organizar los servicios, revisar los cuadrantes y gestionar los cambios en las asignaciones. También resuelve las solicitudes de habilidad de los trabajadores y asume las tareas de administración: gestiona las cuentas, roles y permisos, consulta el historial de actividad y supervisa el estado del sistema.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency"/>
     <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
   </properties>

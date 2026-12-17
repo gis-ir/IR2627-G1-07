@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="Wd1Mx5MSIbu8" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[filtro]]></stringProperty>
+    <stringProperty name="type" category="general"><![CDATA[FiltroUsuario]]></stringProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Criterios opcionales de búsqueda (nombre, rol, estado).]]></markdownProperty>
+    <markdownProperty name="comments" category="comments"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children/>
+</object>

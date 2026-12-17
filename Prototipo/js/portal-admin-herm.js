@@ -1,19 +1,19 @@
-/* Portal web — administrador y hermandades */
+/* Portal web — usuarios y permisos (coordinador) y hermandades */
 (function () {
   const { esc, chip, fecha, euros } = UI;
   const S = () => DB.s;
-  const RA = ['Administrador'];
+  const RA = ['Coordinador'];
   const RH = ['Hermandad'];
 
   /* ================= Usuarios y permisos (MOCK-022, CU-030) ================= */
   let filtroU = { q: '', rol: '' };
-  P.ruta('admin-usuarios', {
-    roles: RA, nav: 'admin-usuarios', titulo: 'Usuarios y permisos',
+  P.ruta('coord-usuarios', {
+    roles: RA, nav: 'coord-usuarios', titulo: 'Usuarios y permisos',
     render() {
       const us = S().usuarios.filter(u => (!filtroU.rol || u.rol === filtroU.rol) && (!filtroU.q || (u.nombre + u.correo).toLowerCase().includes(filtroU.q.toLowerCase())));
-      return P.cabecera({ titulo: 'Usuarios y permisos', sub: 'Cuentas de acceso y su rol. Cada cambio queda en el registro de auditoría.', acciones: `<button class="btn btn-pri" data-act="crear-usuario">+ Crear usuario</button>` }) + `<div class="cuerpo">
+      return P.cabecera({ titulo: 'Usuarios y permisos', sub: 'Cuentas de acceso y su rol. Cada cambio queda en el historial de actividad.', acciones: `<button class="btn btn-pri" data-act="crear-usuario">+ Crear usuario</button>` }) + `<div class="cuerpo">
         <div class="filtros"><input class="input buscar" type="search" placeholder="Buscar por nombre o correo" value="${esc(filtroU.q)}" data-cambio="filtro-u" data-k="q" aria-label="Buscar">
-          <select data-cambio="filtro-u" data-k="rol" aria-label="Rol"><option value="">Todos los roles</option>${['Administrador', 'Coordinador', 'Hermandad', 'Trabajador'].map(r => `<option ${filtroU.rol === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
+          <select data-cambio="filtro-u" data-k="rol" aria-label="Rol"><option value="">Todos los roles</option>${['Coordinador', 'Hermandad', 'Trabajador'].map(r => `<option ${filtroU.rol === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
         <section class="bloque"><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr></thead><tbody>
         ${us.map(u => `<tr><td><b>${esc(u.nombre)}</b>${u.hermandad ? `<div class="tenue">${esc((DB.hermandad(u.hermandad) || {}).nombre || '')}</div>` : ''}</td><td>${esc(u.correo)}</td><td>${esc(u.rol)}</td><td>${chip(u.activo ? 'Activa' : 'Inactiva')}</td>
           <td class="acciones-celda"><button class="btn btn-peq" data-act="editar-usuario" data-id="${u.id}">Editar</button> ${u.id === P.sesion().id ? '' : `<button class="btn btn-peq ${u.activo ? 'btn-txt' : ''}" data-act="activar-usuario" data-id="${u.id}">${u.activo ? 'Desactivar' : 'Reactivar'}</button>`}</td></tr>`).join('')}
@@ -24,7 +24,7 @@
   const formUsuario = (u = {}) => `<div class="form-rejilla">
     <div class="campo ancho"><label for="fu1">Nombre</label><input id="fu1" name="nombre" value="${esc(u.nombre || '')}"></div>
     <div class="campo ancho"><label for="fu2">Correo</label><input id="fu2" name="correo" type="email" value="${esc(u.correo || '')}"></div>
-    <div class="campo"><label for="fu3">Rol</label><select id="fu3" name="rol">${['Coordinador', 'Administrador', 'Hermandad', 'Trabajador'].map(r => `<option ${u.rol === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
+    <div class="campo"><label for="fu3">Rol</label><select id="fu3" name="rol">${['Coordinador', 'Hermandad', 'Trabajador'].map(r => `<option ${u.rol === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
     <div class="campo"><label for="fu4">Hermandad (si aplica)</label><select id="fu4" name="hermandad"><option value="">—</option>${S().hermandades.map(h => `<option value="${h.id}" ${u.hermandad === h.id ? 'selected' : ''}>${esc(h.nombre)}</option>`).join('')}</select></div></div>`;
   const leerU = m => { const g = n => m.querySelector(`[name=${n}]`).value.trim(); return { nombre: g('nombre'), correo: g('correo'), rol: g('rol'), hermandad: g('hermandad') }; };
   P.accion('crear-usuario', () => UI.modal({ titulo: 'Crear usuario', cuerpo: formUsuario(), acciones: [{ texto: 'Cancelar' }, { texto: 'Crear usuario', clase: 'btn-pri', fn: m => {
@@ -35,16 +35,16 @@
     const d = leerU(m); const antes = u.rol; Object.assign(u, d); DB.auditar(antes !== d.rol ? 'Cambiar rol' : 'Editar cuenta', antes !== d.rol ? `${u.nombre}: ${antes} a ${d.rol}` : u.nombre); DB.guardar(); UI.toast('Cambios guardados'); P.pintar(); } }] }); });
   P.accion('activar-usuario', b => { const u = S().usuarios.find(x => x.id === b.dataset.id); u.activo = !u.activo; DB.auditar(u.activo ? 'Reactivar cuenta' : 'Desactivar cuenta', u.nombre); DB.guardar(); UI.toast(u.activo ? 'Cuenta reactivada' : 'Cuenta desactivada'); P.pintar(); });
 
-  /* ================= Registro de auditoría (CU-032) — pantalla nueva ================= */
+  /* ================= Historial de actividad (CU-032) — pantalla nueva ================= */
   let filtroA = { q: '', accion: '', resultado: '', desde: '', hasta: '' };
-  P.ruta('admin-auditoria', {
-    roles: RA, nav: 'admin-auditoria', titulo: 'Registro de auditoría',
+  P.ruta('coord-historial', {
+    roles: RA, nav: 'coord-historial', titulo: 'Historial de actividad',
     render() {
       const reg = S().auditoria;
       const acciones = [...new Set(reg.map(r => r.accion))].sort();
       const lista = reg.filter(r => (!filtroA.q || (r.usuario + r.elemento).toLowerCase().includes(filtroA.q.toLowerCase())) && (!filtroA.accion || r.accion === filtroA.accion)
         && (!filtroA.resultado || (filtroA.resultado === 'ok' ? r.resultado === 'Correcto' : r.resultado !== 'Correcto')) && (!filtroA.desde || r.fecha.slice(0, 10) >= filtroA.desde) && (!filtroA.hasta || r.fecha.slice(0, 10) <= filtroA.hasta));
-      return P.cabecera({ titulo: 'Registro de auditoría', sub: 'Acciones realizadas en el sistema: quién, cuándo, sobre qué y con qué resultado.', acciones: `<button class="btn" data-act="exportar-auditoria">Exportar CSV</button>` }) + `<div class="cuerpo">
+      return P.cabecera({ titulo: 'Historial de actividad', sub: 'Acciones realizadas en el sistema: quién, cuándo, sobre qué y con qué resultado.', acciones: `<button class="btn" data-act="exportar-historial">Exportar CSV</button>` }) + `<div class="cuerpo">
         <div class="filtros"><input class="input buscar" type="search" placeholder="Usuario o elemento" value="${esc(filtroA.q)}" data-cambio="filtro-a" data-k="q" aria-label="Buscar">
           <select data-cambio="filtro-a" data-k="accion" aria-label="Acción"><option value="">Todas las acciones</option>${acciones.map(a => `<option ${filtroA.accion === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
           <select data-cambio="filtro-a" data-k="resultado" aria-label="Resultado"><option value="">Cualquier resultado</option><option value="ok" ${filtroA.resultado === 'ok' ? 'selected' : ''}>Correcto</option><option value="ko" ${filtroA.resultado === 'ko' ? 'selected' : ''}>Fallido</option></select>
@@ -53,18 +53,18 @@
         ${lista.slice(0, 200).map(r => `<tr class="${r.resultado !== 'Correcto' ? 'fila-urgente' : ''}"><td class="num" style="white-space:nowrap">${fecha(r.fecha)} ${UI.hora(r.fecha)}</td><td>${esc(r.usuario)}</td><td>${esc(r.accion)}</td><td>${esc(r.elemento)}</td><td>${chip(r.resultado)}</td></tr>`).join('') || `<tr><td colspan="5">${P.vacia('Sin registros', 'Ningún registro coincide con los filtros.')}</td></tr>`}
         </tbody></table></div></section></div>`;
     },
-    despues() { if (P.entrada) { DB.auditar('Consultar registro de auditoría', 'Auditoría'); DB.guardar(); } }
+    despues() { if (P.entrada) { DB.auditar('Consultar historial de actividad', 'Historial de actividad'); DB.guardar(); } }
   });
   P.accion('filtro-a', el => { filtroA[el.dataset.k] = el.value; P.pintar(); });
-  P.accion('exportar-auditoria', () => { const csv = ['Fecha;Usuario;Acción;Elemento;Resultado', ...S().auditoria.map(r => [r.fecha, r.usuario, r.accion, r.elemento, r.resultado].map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'))].join('\n'); P.descargar('auditoria.csv', csv); DB.auditar('Exportar auditoría', 'auditoria.csv'); DB.guardar(); UI.toast('Registro exportado'); });
+  P.accion('exportar-historial', () => { const csv = ['Fecha;Usuario;Acción;Elemento;Resultado', ...S().auditoria.map(r => [r.fecha, r.usuario, r.accion, r.elemento, r.resultado].map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'))].join('\n'); P.descargar('historial-actividad.csv', csv); DB.auditar('Exportar historial', 'historial-actividad.csv'); DB.guardar(); UI.toast('Registro exportado'); });
 
   /* ================= Estado del sistema (CU-033) — pantalla nueva ================= */
-  P.ruta('admin-sistema', {
-    roles: RA, nav: 'admin-sistema', titulo: 'Estado del sistema',
+  P.ruta('coord-sistema', {
+    roles: RA, nav: 'coord-sistema', titulo: 'Estado del sistema',
     render() {
       const peticiones = [12, 8, 5, 3, 2, 2, 4, 15, 38, 52, 61, 58, 64, 70, 55, 49, 66, 88, 112, 96, 74, 51, 33, 20];
       const max = Math.max(...peticiones);
-      const servicios = [['Portal web', 'Operativo', 'Respuesta media 180 ms'], ['App móvil (API)', 'Operativo', 'Respuesta media 210 ms'], ['Notificaciones push', 'Operativo', '1.284 enviadas hoy'], ['Correo electrónico', 'Degradado', 'Cola de 14 mensajes, reintentando'], ['Base de datos', 'Operativo', 'Uso de disco 38 %'], ['Copia de seguridad', 'Operativo', 'Última completa hoy a las 04:00']];
+      const servicios = [['Portal web', 'Operativo', 'Respuesta media 180 ms'], ['App móvil', 'Operativo', 'Respuesta media 210 ms'], ['Avisos en el móvil', 'Operativo', '1.284 enviadas hoy'], ['Correo electrónico', 'Con problemas', 'Cola de 14 mensajes, reintentando'], ['Base de datos', 'Operativo', 'Uso de disco 38 %'], ['Copia de seguridad', 'Operativo', 'Última completa hoy a las 04:00']];
       const est = e => e === 'Operativo' ? chip('Correcto', 'Operativo') : chip('Pendiente', e);
       return P.cabecera({ titulo: 'Estado del sistema', sub: 'Disponibilidad y rendimiento en las últimas 24 horas.', acciones: `<button class="btn" data-act="refrescar-sistema">Actualizar</button>` }) + `<div class="cuerpo">
         <section class="bloque metricas"><div><div class="valor">99,96 %</div><div class="muted">Disponibilidad (30 días)</div><div class="barra" style="margin-top:8px"><i style="width:99.96%"></i></div></div>
@@ -121,9 +121,9 @@
           <div class="campo ancho"><label for="so1">Acto</label><input id="so1" name="acto" placeholder="Estación de penitencia, función principal, besamanos…"></div>
           <div class="campo"><label for="so2">Fecha</label><input id="so2" name="fecha" type="date" min="${S().hoy}"></div>
           <div class="campo"><label for="so5">Clase de acto</label><select id="so5" name="clase"><option>Salida procesional</option><option>Acto de culto</option><option>Otro acto</option></select></div>
-          <div class="campo"><label for="so3">Hora de citación</label><input id="so3" name="inicio" type="time" value="14:00"></div>
+          <div class="campo"><label for="so3">Hora de llegada</label><input id="so3" name="inicio" type="time" value="14:00"></div>
           <div class="campo"><label for="so4">Hora estimada de fin</label><input id="so4" name="fin" type="time" value="23:30"></div>
-          <div class="campo ancho"><label for="so6">Lugar de citación</label><input id="so6" name="lugar" value="${esc(h.sede)}"></div>
+          <div class="campo ancho"><label for="so6">Lugar de encuentro</label><input id="so6" name="lugar" value="${esc(h.sede)}"></div>
           <div class="campo ancho"><label for="so7">Observaciones</label><textarea id="so7" name="obs" placeholder="Uniformidad especial, recorrido, acceso al templo…"></textarea></div>
         </div></section>
         <section class="bloque"><div class="bloque-cab"><h2>Personal que necesitáis</h2></div><div class="bloque-cuerpo" style="display:flex;flex-direction:column;gap:14px">
@@ -147,7 +147,7 @@
     if (!d.acto.trim()) { P.errorCampo(f, 'acto', 'Indica el acto.'); ok = false; }
     if (!d.fecha) { P.errorCampo(f, 'fecha', 'Elige la fecha.'); ok = false; }
     else if (d.fecha < S().hoy) { P.errorCampo(f, 'fecha', 'La fecha ya ha pasado.'); ok = false; }
-    if (!d.inicio) { P.errorCampo(f, 'inicio', 'Indica la hora de citación.'); ok = false; }
+    if (!d.inicio) { P.errorCampo(f, 'inicio', 'Indica la hora de llegada.'); ok = false; }
     if (!borrador.funciones.length) { UI.toast('Añade al menos una función', 'urg'); ok = false; }
     if (!ok) return;
     const so = { id: DB.id('s'), hermandad: P.sesion().hermandad, evento: '', acto: d.acto.trim(), fecha: d.fecha, horario: `${d.inicio} – ${d.fin}`, funciones: borrador.funciones.map(x => ({ ...x })), estado: 'Pendiente de presupuesto', creada: S().hoy, lugar: d.lugar, obs: d.obs };
@@ -184,28 +184,28 @@
       acciones: [{ texto: 'Volver' }, { texto: 'Rechazar', clase: 'btn-urg', fn: m => { p.estado = 'Rechazado'; p.respuesta = S().hoy; p.motivo = m.querySelector('#rm').value; so.estado = 'Pendiente de presupuesto';
         DB.auditar('Rechazar presupuesto', p.codigo); DB.guardar(); UI.toast('Presupuesto rechazado'); P.pintar(); } }] }); });
 
-  /* ================= Hermandad: cuadrante del cortejo (MOCK-021, CU-024) ================= */
+  /* ================= Hermandad: personal del servicio (MOCK-021, CU-024) ================= */
   P.ruta('herm-cuadrante', {
-    roles: RH, nav: 'herm-cuadrante', titulo: 'Cuadrante del cortejo',
+    roles: RH, nav: 'herm-cuadrante', titulo: 'Personal del servicio',
     render() {
       const mios = S().cuadrantes.filter(c => c.estado === 'Publicado' && DB.solicitud(DB.presupuesto(c.presupuesto).solicitud).hermandad === P.sesion().hermandad);
       const c = mios.find(x => x.id === P.param) || mios[0];
-      if (!c) return P.cabecera({ titulo: 'Cuadrante del cortejo' }) + `<div class="cuerpo">${P.vacia('Sin cuadrante publicado', 'Cuando Chamorro publique el cuadrante de un servicio aceptado, veréis aquí el personal asignado.')}</div>`;
+      if (!c) return P.cabecera({ titulo: 'Personal del servicio' }) + `<div class="cuerpo">${P.vacia('Sin cuadrante publicado', 'Cuando Chamorro publique el cuadrante de un servicio aceptado, veréis aquí el personal asignado.')}</div>`;
       const so = DB.solicitud(DB.presupuesto(c.presupuesto).solicitud); const h = DB.hermandad(so.hermandad);
       const inc = S().incidencias.filter(i => i.hermandad === h.id);
       const conf = c.puestos.filter(a => a.acuse === 'Confirmado').length;
-      return P.cabecera({ titulo: 'Cuadrante del cortejo', sub: `${esc(so.acto)}, ${UI.fechaLarga(so.fecha)}. Citación ${esc(so.horario)} en ${esc(h.sede)}.`,
+      return P.cabecera({ titulo: 'Personal del servicio', sub: `${esc(so.acto)}, ${UI.fechaLarga(so.fecha)}. Llegada ${esc(so.horario)} en ${esc(h.sede)}.`,
         acciones: `<button class="btn" data-act="exportar-cuadrante-h" data-id="${c.id}">Descargar PDF</button><button class="btn btn-pri" data-act="incidencia" data-c="${c.id}">Comunicar incidencia</button>` }) + `<div class="cuerpo">
-        <section class="bloque"><div class="bloque-cab"><h2>${conf} de ${c.puestos.length} han confirmado</h2></div><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Puesto</th><th>Persona</th><th>Citación</th><th>Confirmación</th></tr></thead><tbody>
+        <section class="bloque"><div class="bloque-cab"><h2>${conf} de ${c.puestos.length} han confirmado</h2></div><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Puesto</th><th>Persona</th><th>Llegada</th><th>Confirmación</th></tr></thead><tbody>
           ${c.puestos.map(a => { const t = DB.trabajador(a.trabajador); const baja = a.acuse === 'Baja'; return `<tr><td><b>${esc(a.puesto)}</b></td><td>${baja ? '<span class="muted">Buscando sustituto</span>' : esc(t ? t.nombre : 'Por asignar')}</td><td class="num">${esc(a.horario.split(' – ')[0])}</td><td>${baja ? chip('Pendiente', 'Sustitución en curso') : chip(a.acuse)}</td></tr>`; }).join('')}
           </tbody></table></div></section>
         <section class="bloque"><div class="bloque-cab"><h2>Incidencias comunicadas</h2></div>${inc.length ? `<table class="tabla"><tbody>${inc.map(i => `<tr><td class="num">${fecha(i.fecha)}</td><td><b>${esc(i.tipo)}</b><div class="tenue">${esc(i.descripcion)}</div></td><td>${chip(i.estado)}</td></tr>`).join('')}</tbody></table>` : P.vacia('Sin incidencias', 'Si algo no va según lo contratado, comunicadlo desde aquí.')}</section></div>`;
     }
   });
-  P.accion('exportar-cuadrante-h', b => { const c = DB.cuadrante(b.dataset.id); UI.modal({ titulo: 'Cuadrante del cortejo', ancho: 700, cuerpo: P.cuadranteDoc(c, false), acciones: [{ texto: 'Cerrar' }, { texto: 'Descargar', clase: 'btn-pri', fn: () => { P.descargar('cuadrante-cortejo.html', `<!DOCTYPE html><meta charset="utf-8"><title>Cuadrante</title><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/portal.css"><body style="padding:30px">${P.cuadranteDoc(c, false)}`, 'text/html'); UI.toast('Cuadrante descargado'); } }] }); });
+  P.accion('exportar-cuadrante-h', b => { const c = DB.cuadrante(b.dataset.id); UI.modal({ titulo: 'Personal del servicio', ancho: 700, cuerpo: P.cuadranteDoc(c, false), acciones: [{ texto: 'Cerrar' }, { texto: 'Descargar', clase: 'btn-pri', fn: () => { P.descargar('personal-servicio.html', `<!DOCTYPE html><meta charset="utf-8"><title>Cuadrante</title><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/portal.css"><body style="padding:30px">${P.cuadranteDoc(c, false)}`, 'text/html'); UI.toast('Cuadrante descargado'); } }] }); });
   P.accion('incidencia', b => {
     const c = DB.cuadrante(b.dataset.c);
-    UI.modal({ titulo: 'Comunicar incidencia', cuerpo: `<div class="campo"><label for="it">Tipo</label><select id="it"><option>Retraso en la citación</option><option>Falta de personal</option><option>Uniformidad incorrecta</option><option>Comportamiento</option><option>Otra</option></select></div>
+    UI.modal({ titulo: 'Comunicar incidencia', cuerpo: `<div class="campo"><label for="it">Tipo</label><select id="it"><option>Retraso en la hora de llegada</option><option>Falta de personal</option><option>Uniformidad incorrecta</option><option>Comportamiento</option><option>Otra</option></select></div>
       <div class="campo"><label for="id">Qué ha pasado</label><textarea id="id" placeholder="Describe la incidencia con el puesto y la hora"></textarea></div>`,
       acciones: [{ texto: 'Cancelar' }, { texto: 'Enviar incidencia', clase: 'btn-pri', fn: m => { const d = m.querySelector('#id').value.trim(); if (!d) { UI.toast('Describe la incidencia', 'urg'); return false; }
         S().incidencias.unshift({ id: DB.id('i'), hermandad: P.sesion().hermandad, cuadrante: c.id, tipo: m.querySelector('#it').value, descripcion: d, fecha: S().hoy, estado: 'En revisión' });

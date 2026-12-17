@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="Y3WuxronIB3o" classes="model-element system-operation" acceptedChildren="parameter" acceptedParents=":Proteus-any">
+  <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix>SYSOP-</prefix>
+      <number>053</number>
+      <suffix />
+    </codeProperty>
+    <stringProperty name=":Proteus-name" category="general">registrarIncidencia</stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-17</dateProperty>
+    <stringProperty name="version" category="general">1.0</stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author" />
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source" />
+    <markdownProperty name="result-type" category="detail" tooltip="result-type">Incidencia registrada</markdownProperty>
+    <markdownProperty name="description" category="detail">Guarda la incidencia con su fecha y el ajuste confirmado, la vincula al servicio y actualiza su estado.</markdownProperty>
+    <markdownProperty name="precondition" category="pre-post">El Coordinador ha confirmado el ajuste que procede.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">La incidencia queda registrada y vinculada al servicio, y disponible para la exportación contable.</markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency">
+      <trace target="c2wo7qfog2YG" traceType=":Proteus-dependency"/>
+      <trace target="k6cLabjPzt3D" traceType=":Proteus-dependency"/>
+    </traceProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children>
+    <child id="B7XlPhUJzNSK"/>
+    <child id="z0wBZBOeH8Ls"/>
+    <child id="w4IQ0kM76FTB"/>
+  </children>
+</object>

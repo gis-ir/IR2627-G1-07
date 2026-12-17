@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="1kvqfJUSZQh" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">idServicio</stringProperty>
+    <stringProperty name="type" category="general">IdServicio</stringProperty>
+    <markdownProperty name="description" category="detail">Servicio cuyo cuadrante se ha cerrado.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

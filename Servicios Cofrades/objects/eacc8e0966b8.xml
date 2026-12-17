@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="eacc8e0966b8" classes="model-element system-operation" acceptedChildren="parameter" acceptedParents=":Proteus-any">
+  <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix>SYSOP-</prefix>
+      <number>013</number>
+      <suffix />
+    </codeProperty>
+    <stringProperty name=":Proteus-name" category="general">accederPortal</stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-13</dateProperty>
+    <stringProperty name="version" category="general">1.0</stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author" />
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source" />
+    <markdownProperty name="result-type" category="detail" tooltip="result-type">Sesión de hermandad</markdownProperty>
+    <markdownProperty name="description" category="detail">Autentica a la hermandad y obtiene acceso al panel con el rol de cliente.</markdownProperty>
+    <markdownProperty name="precondition" category="pre-post">La cuenta está registrada y habilitada.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">Se establece una sesión para la hermandad si las credenciales son válidas.</markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
+      <trace target="YEFHZEGTj2kp" traceType=":Proteus-dependency" />
+      <trace target="xpP6FsAUwbVB" traceType=":Proteus-dependency" />
+    </traceProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children>
+    <child id="9adf679615a4" />
+    <child id="f3e1711d7c8c" />
+  </children>
+</object>

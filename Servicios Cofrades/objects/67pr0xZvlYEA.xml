@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="67pr0xZvlYEA" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">idSolicitud</stringProperty>
+    <stringProperty name="type" category="general">IdSolicitud</stringProperty>
+    <markdownProperty name="description" category="detail">Solicitud a la que se vincula el presupuesto.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

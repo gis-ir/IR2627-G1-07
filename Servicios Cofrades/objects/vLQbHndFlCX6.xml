@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<object id="vLQbHndFlCX6" classes="section" acceptedChildren=":Proteus-any" acceptedParents=":Proteus-document section">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general"><![CDATA[SUBS-005 · Presupuestación y control contractual]]></stringProperty>
+    <markdownProperty name="comments" category="general"><![CDATA[]]></markdownProperty>
+  </properties>
+  <children>
+    <child id="99hShcAL5sgl"/>
+    <child id="4ioyrwGkCEmw"/>
+    <child id="NsmdGSFGazEp"/>
+    <child id="gw3iKsyCHXJ0"/>
+    <child id="36PM8t8nKVmI"/>
+    <child id="R5YkntHNrn1J"/>
+    <child id="TvTm5dVMeDiF"/>
+    <child id="4a0sysILrv0f"/>
+    <child id="ESupY5kxdMQU"/>
+    <child id="Z0R3YCNzrOlj"/>
+    <child id="pwNp4zMaf3Fu"/>
+    <child id="Y3WuxronIB3o"/>
+    <child id="mQOy1uCG6EBz"/>
+    <child id="A1xnmcq0iNij"/>
+  </children>
+</object>

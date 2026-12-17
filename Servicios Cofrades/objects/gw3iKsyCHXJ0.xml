@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="gw3iKsyCHXJ0" classes="model-element system-operation" acceptedChildren="parameter" acceptedParents=":Proteus-any">
+  <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix>SYSOP-</prefix>
+      <number>045</number>
+      <suffix />
+    </codeProperty>
+    <stringProperty name=":Proteus-name" category="general">guardarPresupuesto</stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-17</dateProperty>
+    <stringProperty name="version" category="general">1.0</stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author" />
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source" />
+    <markdownProperty name="result-type" category="detail" tooltip="result-type">Presupuesto en borrador</markdownProperty>
+    <markdownProperty name="description" category="detail">Guarda el presupuesto en estado borrador y lo vincula a la solicitud.</markdownProperty>
+    <markdownProperty name="precondition" category="pre-post">El presupuesto ha superado la validación y el Coordinador ha confirmado su elaboración.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">El presupuesto queda guardado en borrador y vinculado a la solicitud.</markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency">
+      <trace target="9psnPQBjma4q" traceType=":Proteus-dependency"/>
+      <trace target="k6cLabjPzt3D" traceType=":Proteus-dependency"/>
+    </traceProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children>
+    <child id="67pr0xZvlYEA"/>
+    <child id="duzJE5c1wSu2"/>
+  </children>
+</object>

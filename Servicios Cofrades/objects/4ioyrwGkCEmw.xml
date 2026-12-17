@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="4ioyrwGkCEmw" classes="model-element system-operation" acceptedChildren="parameter" acceptedParents=":Proteus-any">
+  <properties>
+    <codeProperty name=":Proteus-code" category="general" inmutable="true">
+      <prefix>SYSOP-</prefix>
+      <number>043</number>
+      <suffix />
+    </codeProperty>
+    <stringProperty name=":Proteus-name" category="general">calcularPresupuesto</stringProperty>
+    <dateProperty name=":Proteus-date" category="general">2026-12-17</dateProperty>
+    <stringProperty name="version" category="general">1.0</stringProperty>
+    <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author" />
+    <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source" />
+    <markdownProperty name="result-type" category="detail" tooltip="result-type">Presupuesto calculado</markdownProperty>
+    <markdownProperty name="description" category="detail">Recupera los puestos solicitados, el personal y las horas previstas, aplica a cada puesto la tarifa horaria de su función y calcula el importe de cada línea y los conceptos aplicables.</markdownProperty>
+    <markdownProperty name="precondition" category="pre-post">Existe una solicitud de servicio con fecha, horario y puestos por rol, y hay tarifas vigentes para cada función. El Coordinador ha iniciado sesión.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">Se devuelve el detalle calculado del presupuesto sin guardarlo.</markdownProperty>
+    <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency">
+      <trace target="9psnPQBjma4q" traceType=":Proteus-dependency"/>
+      <trace target="k6cLabjPzt3D" traceType=":Proteus-dependency"/>
+    </traceProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children>
+    <child id="jlt1zKClcNHy"/>
+  </children>
+</object>

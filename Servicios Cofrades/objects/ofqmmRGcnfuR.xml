@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="ofqmmRGcnfuR" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">lineas</stringProperty>
+    <stringProperty name="type" category="general">Lista de LineaPresupuesto</stringProperty>
+    <markdownProperty name="description" category="detail">Líneas del presupuesto con los ajustes del Coordinador.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

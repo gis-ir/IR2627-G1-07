@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="u87S9C2hhCcb" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">idPresupuesto</stringProperty>
+    <stringProperty name="type" category="general">IdPresupuesto</stringProperty>
+    <markdownProperty name="description" category="detail">Presupuesto que rechaza la hermandad.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

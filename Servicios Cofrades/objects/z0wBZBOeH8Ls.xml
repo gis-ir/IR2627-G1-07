@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<object id="z0wBZBOeH8Ls" classes="parameter" acceptedChildren=":Proteus-none" acceptedParents="system-operation">
+  <properties>
+    <stringProperty name=":Proteus-name" category="general">datosIncidencia</stringProperty>
+    <stringProperty name="type" category="general">DatosIncidencia</stringProperty>
+    <markdownProperty name="description" category="detail">Tipo, descripción y evidencias de la incidencia.</markdownProperty>
+    <markdownProperty name="comments" category="comments" />
+  </properties>
+  <children />
+</object>

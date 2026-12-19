@@ -7,7 +7,7 @@
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="text" category="detail"><![CDATA[**Quién usa la interfaz.** El trabajador consulta y actualiza su calendario y su perfil. El coordinador gestiona las fichas y habilitaciones y consulta la disponibilidad. SUBS-002 consulta la disponibilidad y las habilitaciones al generar cuadrantes (CU-006, CU-003).
 
-**Servicios que necesita.** Se propone que SUBS-002 proporcione los turnos asignados para mostrar el calendario y comprobar los solapes del CU-004. La operación concreta se acuerda con el responsable de SUBS-002. El aviso al coordinador se mantiene condicionado a que el cambio guardado afecte a un servicio planificado.]]></markdownProperty>
+**Servicios que necesita.** SUBS-002 proporciona los turnos asignados mediante la operación consultarCuadrante (SYSOP-044), que se usa para mostrar el calendario y comprobar los solapes del CU-004. El aviso al coordinador se mantiene condicionado a que el cambio guardado afecte a un servicio planificado.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object" traceType=":Proteus-dependency">
       <trace target="MqiEAHCsryoN" traceType=":Proteus-dependency"/>
       <trace target="7WaxGktjz5RQ" traceType=":Proteus-dependency"/>

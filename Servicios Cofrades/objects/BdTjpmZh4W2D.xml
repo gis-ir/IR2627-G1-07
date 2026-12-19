@@ -8,8 +8,8 @@
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="result-type" category="detail" tooltip="result-type"><![CDATA[Usuario]]></markdownProperty>
     <markdownProperty name="description" category="detail"><![CDATA[Crea, modifica, bloquea o desbloquea un usuario y asigna o actualiza su rol y permisos.]]></markdownProperty>
-    <markdownProperty name="precondition" category="pre-post"><![CDATA[El administrador ha iniciado sesión y tiene permisos de administración.]]></markdownProperty>
-    <markdownProperty name="postcondition" category="pre-post"><![CDATA[El usuario queda creado o actualizado con el rol y estado indicados, y el cambio queda registrado en auditoría.]]></markdownProperty>
+    <markdownProperty name="precondition" category="pre-post"><![CDATA[El coordinador ha iniciado sesión y tiene permisos de gestión de usuarios.]]></markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post"><![CDATA[El usuario queda creado o actualizado con el rol y estado indicados, y el cambio queda registrado en el historial de actividad.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="general-traceable-object" traceType=":Proteus-dependency">
       <trace target="uj8zuiEXAHRN" traceType=":Proteus-dependency"/>
       <trace target="A3wGVFM2uuDB" traceType=":Proteus-dependency"/>

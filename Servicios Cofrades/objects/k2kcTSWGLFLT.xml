@@ -23,7 +23,7 @@ La comunicación entre las capas se realiza mediante interfaces bien definidas:
 ### 2.2.2 Descripción de las Capas del Sistema
 
 #### 1. Capa de Presentación
-* **App Móvil:** aplicación para smartphone que usan todos los perfiles. Los trabajadores consultan sus turnos, confirman su recepción, declaran su disponibilidad, comunican bajas de última hora, aceptan sustituciones y leen el tablón de avisos; el coordinador atiende en la calle las bajas urgentes, las confirmaciones y los avisos, y consultal historial de actividad y el estado del sistema; las hermandades siguen sus solicitudes, responden a los presupuestos y consultan su servicio.
+* **App Móvil:** aplicación para smartphone que usan todos los perfiles. Los trabajadores consultan sus turnos, confirman su recepción, declaran su disponibilidad, comunican bajas de última hora, aceptan sustituciones y leen el tablón de avisos; el coordinador atiende en la calle las bajas urgentes, las confirmaciones y los avisos, y consulta el historial de actividad y el estado del sistema; las hermandades siguen sus solicitudes, responden a los presupuestos y consultan su servicio.
 * **Portal Web:** aplicación web única con una vista para cada rol. El coordinador registra eventos, confecciona y ajusta cuadrantes, activa sustituciones urgentes, gestiona presupuestos y el catálogo de trabajadores; tiene además la gestión de usuarios, el historial de actividad y el estado del sistema; las hermandades solicitan servicios, siguen sus presupuestos y ven el personal de su servicio; los trabajadores consultan sus turnos y los cuadrantes completos en pantalla grande. Las tareas largas de edición solo están en el portal.
 
 #### 2. Capa de Lógica de Negocio

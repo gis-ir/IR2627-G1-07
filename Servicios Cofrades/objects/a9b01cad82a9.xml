@@ -3,7 +3,7 @@
   <properties>
     <stringProperty name=":Proteus-name" category="general">rol</stringProperty>
     <stringProperty name="type" category="general">Rol</stringProperty>
-    <markdownProperty name="description" category="detail">Rol para el que se solicita la capacitación.</markdownProperty>
+    <markdownProperty name="description" category="detail">Rol para el que se solicita la habilidad.</markdownProperty>
     <markdownProperty name="comments" category="comments" />
   </properties>
   <children />

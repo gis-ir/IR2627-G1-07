@@ -14,7 +14,7 @@
     <markdownProperty name="result-type" category="detail" tooltip="result-type">Lista de trabajadores con disponibilidad y habilitaciones</markdownProperty>
     <markdownProperty name="description" category="detail">Busca trabajadores y muestra disponibilidad, habilitaciones validadas e incompatibilidades o habilitaciones pendientes.</markdownProperty>
     <markdownProperty name="precondition" category="pre-post">El coordinador ha iniciado sesión.</markdownProperty>
-    <markdownProperty name="postcondition" category="pre-post">Devuelve los trabajadores que coinciden con los criterios y registra la consulta en auditoría.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">Devuelve los trabajadores que coinciden con los criterios y registra la consulta en el historial de actividad.</markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
       <trace target="iHdYJkgiMmiT" traceType=":Proteus-dependency" />
       <trace target="7WaxGktjz5RQ" traceType=":Proteus-dependency" />

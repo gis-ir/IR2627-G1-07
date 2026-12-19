@@ -8,7 +8,7 @@
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="result-type" category="detail" tooltip="result-type"><![CDATA[EstadoSistema]]></markdownProperty>
     <markdownProperty name="description" category="detail"><![CDATA[Devuelve métricas y estado operativo del sistema para su supervisión.]]></markdownProperty>
-    <markdownProperty name="precondition" category="pre-post"><![CDATA[El administrador ha iniciado sesión.]]></markdownProperty>
+    <markdownProperty name="precondition" category="pre-post"><![CDATA[El coordinador ha iniciado sesión.]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[Se devuelve un resumen del estado y rendimiento actual del sistema.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="general-traceable-object" traceType=":Proteus-dependency">
       <trace target="43cnT82AkWQs" traceType=":Proteus-dependency"/>

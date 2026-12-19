@@ -8,7 +8,7 @@
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="result-type" category="detail" tooltip="result-type"><![CDATA[Lista de Usuario]]></markdownProperty>
     <markdownProperty name="description" category="detail"><![CDATA[Devuelve la lista de usuarios del sistema con su rol y estado, aplicando filtros opcionales.]]></markdownProperty>
-    <markdownProperty name="precondition" category="pre-post"><![CDATA[El administrador ha iniciado sesión.]]></markdownProperty>
+    <markdownProperty name="precondition" category="pre-post"><![CDATA[El coordinador ha iniciado sesión.]]></markdownProperty>
     <markdownProperty name="postcondition" category="pre-post"><![CDATA[Se devuelve el listado de usuarios que cumplen los filtros indicados.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="general-traceable-object" traceType=":Proteus-dependency">
       <trace target="uj8zuiEXAHRN" traceType=":Proteus-dependency"/>

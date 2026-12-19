@@ -14,7 +14,7 @@
     <markdownProperty name="result-type" category="detail" tooltip="result-type">Resultado de la decisión</markdownProperty>
     <markdownProperty name="description" category="detail">Aprueba o rechaza la habilitación solicitada y comunica el resultado al trabajador.</markdownProperty>
     <markdownProperty name="precondition" category="pre-post">Existe una solicitud pendiente del trabajador para el rol indicado.</markdownProperty>
-    <markdownProperty name="postcondition" category="pre-post">Quedan registradas la decisión, la fecha y el responsable, y se actualiza el perfil de capacitaciones.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">Quedan registradas la decisión, la fecha y el responsable, y se actualiza el perfil de habilidades.</markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
       <trace target="iG5dF5YHTbbx" traceType=":Proteus-dependency" />
       <trace target="7WaxGktjz5RQ" traceType=":Proteus-dependency" />

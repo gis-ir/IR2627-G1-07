@@ -7,9 +7,9 @@
     <traceProperty name="authors" category="general" acceptedTargets="stakeholder" traceType=":Proteus-author"/>
     <traceProperty name="sources" category="general" acceptedTargets="stakeholder" traceType=":Proteus-information-source"/>
     <markdownProperty name="result-type" category="detail" tooltip="result-type"><![CDATA[Lista de RegistroAuditoria]]></markdownProperty>
-    <markdownProperty name="description" category="detail"><![CDATA[Consulta los registros de auditoría filtrando por usuario, fecha, tipo de acción o entidad afectada.]]></markdownProperty>
-    <markdownProperty name="precondition" category="pre-post"><![CDATA[El administrador ha iniciado sesión.]]></markdownProperty>
-    <markdownProperty name="postcondition" category="pre-post"><![CDATA[Se devuelve la lista de eventos de auditoría que cumplen los filtros indicados.]]></markdownProperty>
+    <markdownProperty name="description" category="detail"><![CDATA[Consulta el historial de actividad filtrando por usuario, fecha, tipo de acción o entidad afectada.]]></markdownProperty>
+    <markdownProperty name="precondition" category="pre-post"><![CDATA[El coordinador ha iniciado sesión.]]></markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post"><![CDATA[Se devuelve la lista de eventos del historial de actividad que cumplen los filtros indicados.]]></markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="general-traceable-object" traceType=":Proteus-dependency">
       <trace target="GByC5nfbfX5Y" traceType=":Proteus-dependency"/>
       <trace target="A3wGVFM2uuDB" traceType=":Proteus-dependency"/>

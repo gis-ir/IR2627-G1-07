@@ -14,7 +14,7 @@
     <markdownProperty name="result-type" category="detail" tooltip="result-type">Detalle de solicitud o presupuesto</markdownProperty>
     <markdownProperty name="description" category="detail">Muestra los datos, el historial de estados y las acciones disponibles. La aceptación o el rechazo de un presupuesto se tramitan mediante el CU-023.</markdownProperty>
     <markdownProperty name="precondition" category="pre-post">El elemento pertenece a la hermandad autenticada.</markdownProperty>
-    <markdownProperty name="postcondition" category="pre-post">Devuelve el detalle y registra la consulta en auditoría.</markdownProperty>
+    <markdownProperty name="postcondition" category="pre-post">Devuelve el detalle y registra la consulta en el historial de actividad.</markdownProperty>
     <traceProperty name="dependencies" category="dependencies" acceptedTargets="traceable-object business-requirement software-requirement model-element" traceType=":Proteus-dependency">
       <trace target="xckYHaFEfD3B" traceType=":Proteus-dependency" />
       <trace target="xpP6FsAUwbVB" traceType=":Proteus-dependency" />
